@@ -1,57 +1,83 @@
-NAME := libft.a
-MODE ?= default
-PRETTY ?= 1
+NAME = libft.a
 
-CC := cc
-CWARNS := -Wall -Wextra
-CFLAGS := -Werror $(CWARNS) -Iinclude -MD -MP -DPRETTY=$(PRETTY)
+CC = cc
+CFLAGS = -Wall -Werror -Wextra -I$(INCLUDE_DIR)
 
-VPATH := src
+INCLUDE_DIR = include
+SRCS_DIR = srcs/
+BIN_DIR = bin/
 
-BUILD_DIR := .build-$(MODE)
+SRCS = ft_atoi.c		\
+		ft_bzero.c		\
+		ft_calloc.c		\
+		ft_isalnum.c	\
+		ft_isalpha.c	\
+		ft_isascii.c	\
+		ft_isdigit.c	\
+		ft_isprint.c	\
+		ft_itoa.c		\
+		ft_memchr.c		\
+		ft_memcmp.c		\
+		ft_memcpy.c		\
+		ft_memmove.c	\
+		ft_memset.c		\
+		ft_putchar_fd.c	\
+		ft_putendl_fd.c	\
+		ft_putnbr_fd.c	\
+		ft_putstr_fd.c	\
+		ft_split.c		\
+		ft_strchr.c		\
+		ft_strdup.c		\
+		ft_striteri.c	\
+		ft_strjoin.c	\
+		ft_strlcat.c	\
+		ft_strlcpy.c	\
+		ft_strlen.c		\
+		ft_strmapi.c	\
+		ft_strncmp.c	\
+		ft_strnstr.c	\
+		ft_strrchr.c	\
+		ft_strtrim.c	\
+		ft_substr.c		\
+		ft_tolower.c	\
+		ft_toupper.c
 
-SRCS := ft_strlen.c ft_strdup.c
+SRCS_BONUS = ft_lstadd_back_bonus.c	\
+		ft_lstadd_front_bonus.c		\
+		ft_lstclear_bonus.c			\
+		ft_lstdelone_bonus.c		\
+		ft_lstiter_bonus.c			\
+		ft_lstlast_bonus.c			\
+		ft_lstmap_bonus.c			\
+		ft_lstnew_bonus.c			\
+		ft_lstsize_bonus.c
 
-OBJS := $(addprefix $(BUILD_DIR)/, $(SRCS:.c=.o))
-DEPS := $(OBJS:.o=.d)
+OBJS = $(addprefix $(BIN_DIR), $(SRCS:.c=.o))
+OBJS_BONUS = $(addprefix $(BIN_DIR), $(SRCS:.c=.o) $(SRCS_BONUS:.c=.o))
 
-RESET	:= \033[0m
-GRAY	:= \033[90m
-RED 	:= \033[31m
-GREEN 	:= \033[32m
-YELLOW 	:= \033[33m
-BLUE 	:= \033[34m
+all: $(BIN_DIR) $(NAME)
 
-all: $(NAME)
+$(BIN_DIR):
+	mkdir -p $(BIN_DIR)
 
-$(NAME): $(OBJS) | $(BUILD_DIR)
-		rm -f $(NAME)
+$(NAME): $(OBJS)
 		ar rcs $(NAME) $(OBJS)
 
-$(BUILD_DIR):
-		mkdir -p $(BUILD_DIR)
+bonus: $(BIN_DIR).bonus
 
-$(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR)
+$(BIN_DIR).bonus: $(OBJS_BONUS)
+		ar rcs $(NAME) $(OBJS_BONUS)
+		touch $(BIN_DIR).bonus
+
+$(BIN_DIR)%.o: $(SRCS_DIR)%.c Makefile $(INCLUDE_DIR)/libft.h | $(BIN_DIR)
 		$(CC) $(CFLAGS) -c $< -o $@
-ifeq ($(PRETTY), 1)
-	printf "$(GRAY)compiling: $(BLUE)%-40s $(GRAY)[%d/%d]$(RESET)\n" "$<" "$$(ls $(BUILD_DIR) | grep -c '\.o')" "$(words $(SRCS))"
-endif
 
 clean:
-		rm -rf .build-* $(ARCHIVE_STAMP)
+		rm -rf $(BIN_DIR)
 
 fclean: clean
 		rm -f $(NAME)
 
-re:
-		$(MAKE) fclean
-		$(MAKE) all
+re: fclean all
 
-.PHONY: all clean fclean re
-
-ifeq ($(PRETTY), 1)
-.SILENT:
-MAKEFLAGS += --no-print-directory
-endif
-
--include $(DEPS)
+.PHONY: all bonus clean fclean re
