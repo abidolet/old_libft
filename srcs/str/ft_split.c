@@ -11,43 +11,21 @@
 /* ************************************************************************** */
 
 #include <stdlib.h>
+#include "str.h"
 
 static int	count_words(const char *s, char c)
 {
 	int	res;
-	int	in_word;
 
 	res = 0;
-	in_word = 0;
 	while (*s)
 	{
-		if (*s++ == c)
-			in_word = 0;
-		else if (!in_word)
-		{
-			res++;
-			in_word = 1;
-		}
+		res++;
+		while (*s != c)
+			s++;
+		while (*s == c)
+			s++;
 	}
-	return (res);
-}
-
-static char	*ft_strcdup(char **s, char c)
-{
-	const char	*start;
-	char		*res;
-	size_t		i;
-
-	start = *s;
-	while (**s && **s != c)
-		*s += 1;
-	res = malloc(*s - start + 1);
-	if (!res)
-		return (NULL);
-	i = 0;
-	while (start != *s)
-		res[i++] = *start++;
-	res[i] = 0;
 	return (res);
 }
 
@@ -55,6 +33,8 @@ void	free_arr(void **arr)
 {
 	size_t	i;
 
+	if (!arr)
+		return ;
 	i = 0;
 	while (arr[i])
 		free(arr[i]);
@@ -63,27 +43,28 @@ void	free_arr(void **arr)
 
 char	**ft_split(const char *s, char c)
 {
-	char	**res;
-	int		i;
+	char		**res;
+	int			i;
+	const char	*tmp;
 
 	if (!s)
 		return (NULL);
+	while (*s == c)
+		s++;
 	res = malloc(sizeof(char *) * (count_words(s, c) + 1));
 	if (!res)
 		return (NULL);
 	i = 0;
 	while (*s)
 	{
+		tmp = s;
+		while (*s && *s != c)
+			s++;
+		res[i] = ft_strndup(tmp, s - tmp);
+		if (!res[i++])
+			return (free_arr((void **)res), NULL);
 		while (*s == c)
 			s++;
-		if (!*s)
-			break ;
-		res[i] = ft_strcdup((char **)&s, c);
-		if (!res[i++])
-		{
-			free_arr((void **)res);
-			return (NULL);
-		}
 	}
 	res[i] = NULL;
 	return (res);

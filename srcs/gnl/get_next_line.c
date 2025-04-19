@@ -17,8 +17,6 @@ char	*set_line(int fd, char *buffer, char **line, char *newline)
 	ssize_t	bytes_read;
 	char	*tmp;
 
-	if (buffer[0] && !*line)
-		return (NULL);
 	while (!newline)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
@@ -34,8 +32,6 @@ char	*set_line(int fd, char *buffer, char **line, char *newline)
 		tmp = *line;
 		*line = ft_strjoin(*line, buffer);
 		free(tmp);
-		if (!*line)
-			return (NULL);
 		newline = ft_strchr(*line, '\n');
 	}
 	return (newline);
@@ -50,21 +46,16 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= FD_MAX)
 		return (NULL);
-	line = NULL;
-	if (buffer[fd][0])
-		line = ft_strdup(buffer[fd]);
-	if (line)
-		newline = set_line(fd, buffer[fd], &line, ft_strchr(line, '\n'));
-	else
-		newline = set_line(fd, buffer[fd], &line, NULL);
+	line = ft_strdup(buffer[fd]);
+	newline = set_line(fd, buffer[fd], &line, ft_strchr(line, '\n'));
 	if (newline)
 	{
-		ft_strlcpy(buffer[fd], newline + 1, BUFFER_SIZE + 1);
+		ft_strcpy(buffer[fd], newline + 1);
 		tmp = line;
-		line = ft_substr(line, 0, newline - line + 1);
+		line = ft_strndup(line, newline - line + 1);
 		free(tmp);
 	}
-	else
+	else if (line)
 		buffer[fd][0] = '\0';
 	return (line);
 }

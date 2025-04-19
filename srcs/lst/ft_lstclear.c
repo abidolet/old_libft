@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/15 23:10:57 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/07 22:00:02 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/04/19 23:18:57 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,16 @@
 
 void	ft_lstclear(t_list **lst, void (*del)(void *))
 {
-	t_list	*current;
-	t_list	*ptr;
+	t_list	*tmp;
 
-	if (lst && *lst && del)
+	if (lst && del)
 	{
-		current = *lst;
-		while (current)
+		while (*lst)
 		{
-			ptr = current->next;
-			del(current->content);
-			free(current);
-			current = ptr;
+			tmp = (*lst)->next;
+			del((*lst)->content);
+			free(*lst);
+			*lst = tmp;
 		}
-		*lst = NULL;
 	}
 }

@@ -3,18 +3,23 @@ NAME = libft.a
 CC = cc
 CFLAGS = -Wall -Werror -Wextra -Iincludes -MMD -MP
 
-VPATH = srcs:srcs/is:srcs/mem:srcs/str:srcs/to:srcs/lst:srcs/printf:srcs/gnl
+VPATH = srcs:srcs/is:srcs/mem:srcs/str:srcs/to:srcs/lst:srcs/math:srcs/algo:srcs/printf:srcs/gnl
 
 BIN_DIR = .bin
 
 SRCS =	ft_atoi.c			\
+		ft_atoi_base.c		\
 		ft_bzero.c			\
 		ft_calloc.c			\
 		ft_isalnum.c		\
 		ft_isalpha.c		\
 		ft_isascii.c		\
 		ft_isdigit.c		\
+		ft_isprime.c		\
 		ft_isprint.c		\
+		ft_isupper.c		\
+		ft_islower.c		\
+		ft_iswhitespace.c	\
 		ft_itoa.c			\
 		ft_memchr.c			\
 		ft_memcmp.c			\
@@ -23,6 +28,7 @@ SRCS =	ft_atoi.c			\
 		ft_memset.c			\
 		ft_split.c			\
 		ft_strchr.c			\
+		ft_strcpy.c			\
 		ft_strdup.c			\
 		ft_striteri.c		\
 		ft_strjoin.c		\
@@ -31,6 +37,7 @@ SRCS =	ft_atoi.c			\
 		ft_strlen.c			\
 		ft_strmapi.c		\
 		ft_strncmp.c		\
+		ft_strndup.c		\
 		ft_strnstr.c		\
 		ft_strrchr.c		\
 		ft_strtrim.c		\
@@ -46,6 +53,16 @@ SRCS =	ft_atoi.c			\
 		ft_lstmap.c			\
 		ft_lstnew.c			\
 		ft_lstsize.c		\
+		ft_lstsort.c		\
+		ft_abs.c			\
+		ft_clamp.c			\
+		ft_factorial.c		\
+		ft_max.c			\
+		ft_min.c			\
+		ft_pow.c			\
+		ft_sqrt.c			\
+		ft_swap.c			\
+		ft_sort_int_tab.c	\
 		ft_printf.c			\
 		ft_printf_utils.c	\
 		get_next_line.c		\

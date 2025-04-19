@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 22:16:16 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/07 22:16:25 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/04/20 00:50:03 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define TO_H
 
 int		ft_atoi(const char *nptr);
+int		ft_atoi_base(const char *str, int str_base);
 char	*ft_itoa(int n);
 int		ft_tolower(int c);
 int		ft_toupper(int c);

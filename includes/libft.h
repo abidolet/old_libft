@@ -18,6 +18,8 @@
 # include "str.h"
 # include "to.h"
 # include "lst.h"
+# include "math.h"
+# include "algo.h"
 # include "ft_printf.h"
 # include "get_next_line.h"
 

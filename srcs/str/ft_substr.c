@@ -15,19 +15,14 @@
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	size_t	i;
-	char	*res;
+	size_t	size;
 
 	if (!s)
 		return (NULL);
-	i = ft_strlen(s);
-	if (start >= i)
+	size = ft_strlen(s);
+	if (start >= size)
 		len = 0;
-	if (i - start < len)
-		len = i - start;
-	res = malloc(len + 1);
-	if (!res)
-		return (NULL);
-	ft_strlcpy(res, s + start, len + 1);
-	return (res);
+	if (size - start < len)
+		len = size - start;
+	return (ft_strndup(s + start, len));
 }

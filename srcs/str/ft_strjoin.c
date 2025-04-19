@@ -16,20 +16,17 @@
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char	*res;
-	char	*temp;
+	size_t	size;
 
 	if (!s1)
 		return (ft_strdup(s2));
 	else if (!s2)
 		return (ft_strdup(s1));
-	res = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
+	size = ft_strlen(s1);
+	res = malloc(size + ft_strlen(s2) + 1);
 	if (!res)
 		return (NULL);
-	temp = res;
-	while (*s1)
-		*temp++ = *s1++;
-	while (*s2)
-		*temp++ = *s2++;
-	*temp = 0;
+	ft_strcpy(res, s1);
+	ft_strcpy(res + size, s2);
 	return (res);
 }
