@@ -14,13 +14,10 @@
 
 size_t	ft_strlcpy(char *dest, const char *src, size_t size)
 {
-	size_t	size_src;
-
-	size_src = ft_strlen(src);
-	if (!size)
-		return (size_src);
+	if (!dest || !src)
+		return (ft_strlen(src));
 	while (*src && --size)
 		*dest++ = *src++;
 	*dest = 0;
-	return (size_src);
+	return (ft_strlen(src));
 }

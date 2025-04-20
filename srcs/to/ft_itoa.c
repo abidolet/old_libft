@@ -36,6 +36,6 @@ char	*ft_itoa(int n)
 		res[size--] = nb % 10 + '0';
 		nb /= 10;
 	}
-	res[size - 1] = nb + '0';
+	res[size] = nb + '0';
 	return (res);
 }

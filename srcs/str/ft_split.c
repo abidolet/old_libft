@@ -21,9 +21,9 @@ static int	count_words(const char *s, char c)
 	while (*s)
 	{
 		res++;
-		while (*s != c)
+		while (*s && *s != c)
 			s++;
-		while (*s == c)
+		while (*s && *s == c)
 			s++;
 	}
 	return (res);
@@ -37,19 +37,19 @@ void	free_arr(void **arr)
 		return ;
 	i = 0;
 	while (arr[i])
-		free(arr[i]);
+		free(arr[i++]);
 	free(arr);
 }
 
 char	**ft_split(const char *s, char c)
 {
 	char		**res;
-	int			i;
+	size_t		i;
 	const char	*tmp;
 
 	if (!s)
 		return (NULL);
-	while (*s == c)
+	while (*s && *s == c)
 		s++;
 	res = malloc(sizeof(char *) * (count_words(s, c) + 1));
 	if (!res)
@@ -63,7 +63,7 @@ char	**ft_split(const char *s, char c)
 		res[i] = ft_strndup(tmp, s - tmp);
 		if (!res[i++])
 			return (free_arr((void **)res), NULL);
-		while (*s == c)
+		while (*s && *s == c)
 			s++;
 	}
 	res[i] = NULL;

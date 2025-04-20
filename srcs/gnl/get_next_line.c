@@ -46,7 +46,9 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= FD_MAX)
 		return (NULL);
-	line = ft_strdup(buffer[fd]);
+	line = NULL;
+	if (buffer[fd][0])
+		line = ft_strdup(buffer[fd]);
 	newline = set_line(fd, buffer[fd], &line, ft_strchr(line, '\n'));
 	if (newline)
 	{
@@ -55,7 +57,7 @@ char	*get_next_line(int fd)
 		line = ft_strndup(line, newline - line + 1);
 		free(tmp);
 	}
-	else if (line)
+	else
 		buffer[fd][0] = '\0';
 	return (line);
 }

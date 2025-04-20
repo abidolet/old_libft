@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 21:58:44 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/20 01:02:13 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/04/20 14:42:43 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,6 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *));
 void	ft_lstclear(t_list **lst, void (*del)(void *));
 void	ft_lstiter(t_list *lst, void (*f)(void *));
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
-t_list	*lstsort(t_list *lst, int (*cmp)(int, int));
+t_list	*lstsort(t_list *lst, int (*cmp)(void *, void *));
 
 #endif

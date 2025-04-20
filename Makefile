@@ -62,6 +62,7 @@ SRCS =	ft_atoi.c			\
 		ft_pow.c			\
 		ft_sqrt.c			\
 		ft_swap.c			\
+		ft_rand.c			\
 		ft_sort_int_tab.c	\
 		ft_printf.c			\
 		ft_printf_utils.c	\

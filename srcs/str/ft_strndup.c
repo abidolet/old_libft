@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/19 23:37:34 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/19 23:51:15 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/04/20 14:54:24 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ char	*ft_strndup(const char *s, size_t n)
 
 	if (!s)
 		return (NULL);
-	n = ft_min(n, ft_strlen(s));
-	res = malloc(n + 1);
+	n = ft_min(ft_strlen(s), n) + 1;
+	res = malloc(n);
 	if (!res)
 		return (NULL);
 	ft_strlcpy(res, s, n);

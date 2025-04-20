@@ -22,6 +22,5 @@ char	*ft_strdup(const char *s)
 	res = malloc(ft_strlen(s) + 1);
 	if (!res)
 		return (NULL);
-	ft_strcpy(res, s);
-	return (res);
+	return (ft_strcpy(res, s));
 }

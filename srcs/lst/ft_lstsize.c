@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 20:18:35 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/19 13:28:08 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/04/20 12:42:18 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ int	ft_lstsize(t_list *lst)
 {
 	size_t	res;
 
+	res = 0;
 	while (lst)
 	{
 		lst = lst->next;
