@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 01:16:13 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/20 01:16:20 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/04/22 18:51:15 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@ int	ft_factorial(int n)
 {
 	if (n < 0)
 		return (0);
-	if (n == 0 || n == 1)
+	else if (n == 0 || n == 1)
 		return (1);
 	return (n * ft_factorial(n - 1));
 }

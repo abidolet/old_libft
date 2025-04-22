@@ -1,7 +1,7 @@
-NAME = libft.a
+NAME = libftprintf.a
 
 CC = cc
-CFLAGS = -Wall -Werror -Wextra -Iincludes -MMD -MP
+CFLAGS = -Wall -Werror -Wextra -Iincludes -MMD -MP -g3
 
 VPATH = srcs:srcs/is:srcs/mem:srcs/str:srcs/to:srcs/lst:srcs/math:srcs/algo:srcs/printf:srcs/gnl
 
@@ -72,6 +72,8 @@ OBJS = $(addprefix $(BIN_DIR)/, $(SRCS:.c=.o))
 DEPS = $(OBJS:.o=.d)
 
 all: $(BIN_DIR) $(NAME)
+
+bonus: all
 
 $(BIN_DIR):
 		mkdir -p $(BIN_DIR)

@@ -12,7 +12,7 @@
 
 #include "get_next_line.h"
 
-char	*set_line(int fd, char *buffer, char **line, char *newline)
+static char	*set_line(int fd, char *buffer, char **line, char *newline)
 {
 	ssize_t	bytes_read;
 	char	*tmp;
@@ -26,7 +26,7 @@ char	*set_line(int fd, char *buffer, char **line, char *newline)
 			*line = NULL;
 			return (NULL);
 		}
-		if (bytes_read == 0)
+		else if (bytes_read == 0)
 			break ;
 		buffer[bytes_read] = '\0';
 		tmp = *line;
