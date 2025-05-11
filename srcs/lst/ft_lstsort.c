@@ -6,11 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 01:00:17 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/20 14:41:35 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 16:02:46 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lst.h"
+#include "libft/lst.h"
 #include <stddef.h>
 
 t_list	*lstsort(t_list *lst, int (*cmp)(void *, void *))

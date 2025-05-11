@@ -1,7 +1,7 @@
 NAME = libftprintf.a
 
 CC = cc
-CFLAGS = -Wall -Werror -Wextra -Iincludes -MMD -MP -g3
+CFLAGS = -Wall -Werror -Wextra -Iincludes -MD
 
 VPATH = srcs:srcs/is:srcs/mem:srcs/str:srcs/to:srcs/lst:srcs/math:srcs/algo:srcs/printf:srcs/gnl
 
@@ -21,6 +21,7 @@ SRCS =	ft_atoi.c			\
 		ft_islower.c		\
 		ft_iswhitespace.c	\
 		ft_itoa.c			\
+		ft_strtoi.c			\
 		ft_memchr.c			\
 		ft_memcmp.c			\
 		ft_memcpy.c			\
@@ -62,7 +63,10 @@ SRCS =	ft_atoi.c			\
 		ft_pow.c			\
 		ft_sqrt.c			\
 		ft_swap.c			\
-		ft_rand.c			\
+		ft_round.c			\
+		ft_vec3_op_vec3.c	\
+		ft_vec3_op_d.c		\
+		ft_trigo.c			\
 		ft_sort_int_tab.c	\
 		ft_printf.c			\
 		ft_printf_utils.c	\
@@ -72,8 +76,6 @@ OBJS = $(addprefix $(BIN_DIR)/, $(SRCS:.c=.o))
 DEPS = $(OBJS:.o=.d)
 
 all: $(BIN_DIR) $(NAME)
-
-bonus: all
 
 $(BIN_DIR):
 		mkdir -p $(BIN_DIR)

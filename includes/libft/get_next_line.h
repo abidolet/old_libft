@@ -1,26 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_rand.c                                          :+:      :+:    :+:   */
+/*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/20 15:03:41 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/20 15:58:00 by abidolet         ###   ########.fr       */
+/*   Created: 2024/12/13 13:16:59 by abidolet          #+#    #+#             */
+/*   Updated: 2025/05/10 19:16:38 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-double ft_rand(void)
-{
-	// TODO
-	return (0.0);
-}
+#ifndef GET_NEXT_LINE_H
+# define GET_NEXT_LINE_H
 
-double ft_rand_range(double min, double max)
-{
-	// TODO
-	(void)min;
-	(void)max;
-	return (0.0);
-}
+# include <stdlib.h>
+# include <unistd.h>
+# include "str.h"
 
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
+
+# ifndef FD_MAX
+#  define FD_MAX 1024
+# endif
+
+char	*get_next_line(int fd);
+
+#endif

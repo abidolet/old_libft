@@ -6,11 +6,13 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 00:04:23 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/20 00:04:27 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/11 10:05:37 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_iswhitespace(char c)
+#include <stdbool.h>
+
+bool	ft_iswhitespace(char c)
 {
 	return (c == ' ' || (c >= 9 && c <= 13));
 }

@@ -6,11 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/19 23:53:42 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/19 23:53:48 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 19:49:04 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_min(int a, int b)
+double	ft_min(double a, double b)
 {
 	if (a < b)
 		return (a);

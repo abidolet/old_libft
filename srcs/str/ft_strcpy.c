@@ -6,11 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/19 22:58:53 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/19 23:03:58 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 16:01:11 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "str.h"
+#include "libft/str.h"
 
 char	*ft_strcpy(char *dest, const char *src)
 {

@@ -17,7 +17,9 @@ char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 	size_t	i;
 	size_t	j;
 
-	if (!*needle)
+	if (!haystack || !needle)
+		return (NULL);
+	else if (!*needle)
 		return ((char *)haystack);
 	i = -1;
 	while (++i < len && haystack[i])

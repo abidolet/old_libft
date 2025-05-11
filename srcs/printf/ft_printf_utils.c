@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 10:33:55 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/22 21:29:28 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 19:03:26 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,15 @@ int	ft_putchar_fd(char c, int fd)
 
 int	ft_putstr_fd(char *s, int fd)
 {
-	int	size;
+	size_t	size;
 
-	if (!s)
-		return (ft_putstr_fd("(null)", fd));
 	size = 0;
 	while (s[size])
 		size++;
 	return (write(fd, s, size));
 }
 
-int	ft_putnbr_fd(long n, int fd)
+int	ft_putnbr_fd(long long n, int fd)
 {
 	if (n < 0)
 		return (ft_putchar_fd('-', fd) + ft_putnbr_fd(-n, fd));
@@ -51,5 +49,5 @@ int	ft_putptr_fd(void *ptr, int fd)
 {
 	if (!ptr)
 		return (ft_putstr_fd("(nil)", fd));
-	return (ft_putstr_fd("0x", fd) + ft_puthex_fd((unsigned long long)ptr, 'x', fd));
+	return (ft_putstr_fd("0x", fd) + ft_puthex_fd((unsigned long)ptr, 'x', fd));
 }

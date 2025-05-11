@@ -17,10 +17,10 @@ char	*ft_strrchr(const char *s, int c)
 	char	*res;
 
 	res = NULL;
-	while (*s)
+	while (s && *s)
 		if (*s++ == (char)c)
 			res = (char *)(s - 1);
-	if (*s == (char)c)
+	if (s && *s == (char)c)
 		return ((char *)s);
 	return (res);
 }

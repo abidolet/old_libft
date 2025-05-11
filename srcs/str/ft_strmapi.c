@@ -10,13 +10,13 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "str.h"
+#include "libft/str.h"
 #include <stdlib.h>
 
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
-	char	*res;
-	int		i;
+	char			*res;
+	unsigned int	i;
 
 	if (!s || !f)
 		return (NULL);

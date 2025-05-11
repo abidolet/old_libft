@@ -6,11 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 00:48:31 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/20 14:52:11 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 16:00:53 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "is.h"
+#include "libft/is.h"
 
 int	ft_atoi_base(const char *str, int str_base)
 {

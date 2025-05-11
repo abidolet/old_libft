@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/27 13:23:44 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/20 21:08:54 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 18:18:00 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,10 @@ typedef struct s_flags
 	bool	zero;
 	bool	dot;
 	size_t	width;
-	size_t	precision;
 	bool	hash;
 	bool	space;
 	bool	plus;
+	size_t	precision;
 }	t_flags;
 
 int	ft_printf(const char *str, ...);

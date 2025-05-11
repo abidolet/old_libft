@@ -6,11 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 20:18:29 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/07 22:00:16 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 16:02:37 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lst.h"
+#include "libft/lst.h"
 #include <stdlib.h>
 
 t_list	*ft_lstnew(void *content)

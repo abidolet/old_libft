@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "libft/get_next_line.h"
 
 static char	*set_line(int fd, char *buffer, char **line, char *newline)
 {

@@ -6,15 +6,15 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/19 23:55:16 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/19 23:58:14 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 19:48:46 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_clamp(int n, int min, int max)
+double	ft_clamp(double n, double min, double max)
 {
 	if (n < min)
 		return (min);
-	if (n > max)
+	else if (n > max)
 		return (max);
 	return (n);
 }

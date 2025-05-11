@@ -6,15 +6,15 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 01:16:13 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/22 18:51:15 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 23:17:24 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_factorial(int n)
+#include <stddef.h>
+
+size_t	ft_factorial(size_t n)
 {
-	if (n < 0)
-		return (0);
-	else if (n == 0 || n == 1)
+	if (n < 2)
 		return (1);
 	return (n * ft_factorial(n - 1));
 }

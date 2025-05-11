@@ -10,12 +10,12 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "mem.h"
+#include "libft/mem.h"
 #include <stdlib.h>
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	unsigned char	*res;
+	void	*res;
 
 	if (nmemb != 0 && size > (size_t) - 1 / nmemb)
 		return (NULL);

@@ -6,20 +6,20 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 00:35:27 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/20 00:46:38 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/11 10:00:41 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "math.h"
+#include <stdbool.h>
+#include "libft/math.h"
 
-int	ft_isprime(int n)
+bool	ft_isprime(size_t n)
 {
-	int	max_divisor;
-	int	i;
+	const size_t	max_divisor = ft_sqrt(n) + 1;
+	size_t			i;
 
-	if (n < 2 || n % 2 == 0)
+	if (n % 2 == 0 || n < 2)
 		return (n == 2);
-	max_divisor = (int)ft_sqrt(n) + 1;
 	i = 3;
 	while (i <= max_divisor)
 	{

@@ -6,11 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/15 23:11:13 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/19 23:24:06 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 16:02:05 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "lst.h"
+#include "libft/lst.h"
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {

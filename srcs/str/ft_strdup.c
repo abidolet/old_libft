@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "str.h"
+#include "libft/str.h"
 #include <stdlib.h>
 
 char	*ft_strdup(const char *s)

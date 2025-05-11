@@ -6,11 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/19 23:53:58 by abidolet          #+#    #+#             */
-/*   Updated: 2025/04/19 23:54:00 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/10 19:48:58 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_max(int a, int b)
+double	ft_max(double a, double b)
 {
 	if (a > b)
 		return (a);
