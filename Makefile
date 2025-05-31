@@ -11,17 +11,22 @@ SRCS_ALGO =	ft_sort_int_tab.c	\
 			ft_swap.c			\
 
 SRCS_GNL =	get_next_line.c		\
-			ft_getline.c			\
+			ft_getline.c		\
 
 SRCS_IS =	ft_isalnum.c		\
 			ft_isalpha.c		\
 			ft_isascii.c		\
+			ft_isblank.c		\
+			ft_iscntrl.c		\
 			ft_isdigit.c		\
+			ft_isgraph.c		\
 			ft_islower.c		\
 			ft_isprime.c		\
 			ft_isprint.c		\
+			ft_ispunct.c		\
+			ft_isspace.c		\
 			ft_isupper.c		\
-			ft_iswhitespace.c	\
+			ft_isxdigit.c		\
 
 SRCS_LST =	ft_lstadd_back.c	\
 			ft_lstadd_front.c	\
@@ -53,6 +58,7 @@ SRCS_MEM =	ft_bzero.c			\
 			ft_memcpy.c			\
 			ft_memmove.c		\
 			ft_memset.c			\
+			ft_realloc.c		\
 
 SRCS_PRINTF =	ft_printf.c			\
 				ft_printf_utils.c	\
