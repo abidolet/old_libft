@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   getline.c                                          :+:      :+:    :+:   */
+/*   ft_getline.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 15:33:55 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/31 18:50:48 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/31 19:20:09 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ static ssize_t	process_result(char *delim_ptr, char *line, char *buffer,
 	return (size);
 }
 
-static char	*find_delim(const int fd, char *buffer, char **line, const int delim)
+static char	*find_delim(const int fd, char *buffer, char **line,
+	const int delim)
 {
 	char	*delim_ptr;
 	ssize_t	bytes_read;
@@ -87,7 +88,8 @@ static bool	init_line(char **line, size_t *restrict n, char *buffer)
 	return (0);
 }
 
-ssize_t	getdelim(char **restrict lineptr, size_t *restrict n, int delim, int fd)
+ssize_t	ft_getdelim(char **restrict lineptr, size_t *restrict n, int delim,
+	int fd)
 {
 	static char	buffer[FD_MAX][BUFFER_SIZE + 1];
 	char		*line;
@@ -101,10 +103,10 @@ ssize_t	getdelim(char **restrict lineptr, size_t *restrict n, int delim, int fd)
 	delim_ptr = find_delim(fd, buffer[fd], &line, delim);
 	if (!line)
 		return (-1);
-	return (process_result(lineptr, line, buffer[fd], delim_ptr));
+	return (process_result(delim_ptr, line, buffer[fd], lineptr));
 }
 
-inline ssize_t	getline(char **restrict lineptr, size_t *restrict n, int fd)
+inline ssize_t	ft_getline(char **restrict lineptr, size_t *restrict n, int fd)
 {
-	return (getdelim(lineptr, n, '\n', fd));
+	return (ft_getdelim(lineptr, n, '\n', fd));
 }

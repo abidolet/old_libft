@@ -12,7 +12,8 @@
 
 #include "libft/get_next_line.h"
 
-static char	*find_newline(int fd, char *buffer, char **line, char *newline)
+static char	*find_newline(const int fd, char *buffer, char **line,
+	char *newline)
 {
 	ssize_t	bytes_read;
 	char	*tmp;

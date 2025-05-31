@@ -7,70 +7,88 @@ VPATH = srcs:srcs/is:srcs/mem:srcs/str:srcs/to:srcs/lst:srcs/math:srcs/algo:srcs
 
 BIN_DIR = .bin
 
-SRCS =	ft_atoi.c			\
-		ft_atoi_base.c		\
-		ft_bzero.c			\
-		ft_calloc.c			\
-		ft_isalnum.c		\
-		ft_isalpha.c		\
-		ft_isascii.c		\
-		ft_isdigit.c		\
-		ft_isprime.c		\
-		ft_isprint.c		\
-		ft_isupper.c		\
-		ft_islower.c		\
-		ft_iswhitespace.c	\
-		ft_itoa.c			\
-		ft_strtoi.c			\
-		ft_memchr.c			\
-		ft_memcmp.c			\
-		ft_memcpy.c			\
-		ft_memmove.c		\
-		ft_memset.c			\
-		ft_split.c			\
-		ft_strchr.c			\
-		ft_strcpy.c			\
-		ft_strdup.c			\
-		ft_striteri.c		\
-		ft_strjoin.c		\
-		ft_strlcat.c		\
-		ft_strlcpy.c		\
-		ft_strlen.c			\
-		ft_strmapi.c		\
-		ft_strncmp.c		\
-		ft_strndup.c		\
-		ft_strnstr.c		\
-		ft_strrchr.c		\
-		ft_strtrim.c		\
-		ft_substr.c			\
-		ft_tolower.c		\
-		ft_toupper.c		\
-		ft_lstadd_back.c	\
-		ft_lstadd_front.c	\
-		ft_lstclear.c		\
-		ft_lstdelone.c		\
-		ft_lstiter.c		\
-		ft_lstlast.c		\
-		ft_lstmap.c			\
-		ft_lstnew.c			\
-		ft_lstsize.c		\
-		ft_lstsort.c		\
-		ft_abs.c			\
-		ft_clamp.c			\
-		ft_factorial.c		\
-		ft_max.c			\
-		ft_min.c			\
-		ft_pow.c			\
-		ft_sqrt.c			\
-		ft_swap.c			\
-		ft_round.c			\
-		ft_vec3_op_vec3.c	\
-		ft_vec3_op_d.c		\
-		ft_trigo.c			\
-		ft_sort_int_tab.c	\
-		ft_printf.c			\
-		ft_printf_utils.c	\
-		get_next_line.c		\
+SRCS_ALGO =	ft_sort_int_tab.c	\
+			ft_swap.c			\
+
+SRCS_GNL =	get_next_line.c		\
+			ft_getline.c			\
+
+SRCS_IS =	ft_isalnum.c		\
+			ft_isalpha.c		\
+			ft_isascii.c		\
+			ft_isdigit.c		\
+			ft_islower.c		\
+			ft_isprime.c		\
+			ft_isprint.c		\
+			ft_isupper.c		\
+			ft_iswhitespace.c	\
+
+SRCS_LST =	ft_lstadd_back.c	\
+			ft_lstadd_front.c	\
+			ft_lstclear.c		\
+			ft_lstdelone.c		\
+			ft_lstiter.c		\
+			ft_lstlast.c		\
+			ft_lstmap.c			\
+			ft_lstnew.c			\
+			ft_lstsize.c		\
+			ft_lstsort.c		\
+
+SRCS_MATH =	ft_abs.c			\
+			ft_clamp.c			\
+			ft_factorial.c		\
+			ft_max.c			\
+			ft_min.c			\
+			ft_pow.c			\
+			ft_round.c			\
+			ft_sqrt.c			\
+			ft_trigo.c			\
+			ft_vec3_op_d.c		\
+			ft_vec3_op_vec3.c	\
+
+SRCS_MEM =	ft_bzero.c			\
+			ft_calloc.c			\
+			ft_memchr.c			\
+			ft_memcmp.c			\
+			ft_memcpy.c			\
+			ft_memmove.c		\
+			ft_memset.c			\
+
+SRCS_PRINTF =	ft_printf.c			\
+				ft_printf_utils.c	\
+
+SRCS_STR =	ft_split.c			\
+			ft_strchr.c			\
+			ft_strcpy.c			\
+			ft_strdup.c			\
+			ft_striteri.c		\
+			ft_strjoin.c		\
+			ft_strlcat.c		\
+			ft_strlcpy.c		\
+			ft_strlen.c			\
+			ft_strmapi.c		\
+			ft_strncmp.c		\
+			ft_strndup.c		\
+			ft_strnstr.c		\
+			ft_strrchr.c		\
+			ft_strtrim.c		\
+			ft_substr.c			\
+
+SRCS_TO =	ft_atoi_base.c		\
+			ft_atoi.c			\
+			ft_itoa.c			\
+			ft_strtoi.c			\
+			ft_tolower.c		\
+			ft_toupper.c		\
+
+SRCS =	$(SRCS_ALGO)	\
+		$(SRCS_GNL)		\
+		$(SRCS_IS)		\
+		$(SRCS_LST)		\
+		$(SRCS_MATH)	\
+		$(SRCS_MEM)		\
+		$(SRCS_PRINTF)	\
+		$(SRCS_STR)		\
 
 OBJS = $(addprefix $(BIN_DIR)/, $(SRCS:.c=.o))
 DEPS = $(OBJS:.o=.d)
