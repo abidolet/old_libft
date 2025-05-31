@@ -12,7 +12,7 @@
 
 #include "libft/get_next_line.h"
 
-static char	*set_line(int fd, char *buffer, char **line, char *newline)
+static char	*find_newline(int fd, char *buffer, char **line, char *newline)
 {
 	ssize_t	bytes_read;
 	char	*tmp;
@@ -49,7 +49,7 @@ char	*get_next_line(int fd)
 	line = NULL;
 	if (buffer[fd][0])
 		line = ft_strdup(buffer[fd]);
-	newline = set_line(fd, buffer[fd], &line, ft_strchr(line, '\n'));
+	newline = find_newline(fd, buffer[fd], &line, ft_strchr(line, '\n'));
 	if (newline)
 	{
 		ft_strcpy(buffer[fd], newline + 1);
