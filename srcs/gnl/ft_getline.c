@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 15:33:55 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/31 19:20:09 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/06/01 11:36:16 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ static char	*find_delim(const int fd, char *buffer, char **line,
 			return (NULL);
 		}
 		else if (bytes_read == 0)
-			return (*line);
+			return (delim_ptr);
 		buffer[bytes_read] = '\0';
 		tmp = *line;
 		*line = ft_strjoin(*line, buffer);
@@ -95,7 +95,7 @@ ssize_t	ft_getdelim(char **restrict lineptr, size_t *restrict n, int delim,
 	char		*line;
 	char		*delim_ptr;
 
-	if (!lineptr || n == 0 || fd < 0 || fd >= FD_MAX)
+	if (!lineptr || !n || fd < 0 || fd >= FD_MAX || BUFFER_SIZE <= 0)
 		return (-1);
 	line = *lineptr;
 	if (init_line(&line, n, buffer[fd]))

@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 22:02:34 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/31 20:38:48 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/31 21:53:03 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 bool	ft_isalnum(int c);
 bool	ft_isalpha(int c);
 bool	ft_isascii(int c);
-bool	ft_isblanck(int c);
+bool	ft_isblank(int c);
 bool	ft_iscntrl(int c);
 bool	ft_isdigit(int c);
 bool	ft_isgraph(int c);

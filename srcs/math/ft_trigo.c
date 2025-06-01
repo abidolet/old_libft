@@ -6,11 +6,12 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/11 10:22:40 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/11 21:08:57 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/06/01 00:11:26 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/math.h"
+#include "libft/limits.h"
 
 double	ft_mod(double x, double y)
 {

@@ -45,7 +45,7 @@ char	*get_next_line(int fd)
 	char		*newline;
 	char		*tmp;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= FD_MAX)
+	if (fd < 0 || fd >= FD_MAX || BUFFER_SIZE <= 0)
 		return (NULL);
 	line = NULL;
 	if (buffer[fd][0])

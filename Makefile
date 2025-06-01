@@ -80,9 +80,13 @@ SRCS_STR =	ft_split.c			\
 			ft_strtrim.c		\
 			ft_substr.c			\
 
-SRCS_TO =	ft_atoi_base.c		\
+SRCS_TO =	ft_atod.c			\
+			ft_atoi_base.c		\
 			ft_atoi.c			\
+			ft_atol.c			\
+			ft_atoll.c			\
 			ft_itoa.c			\
+			ft_strtod.c			\
 			ft_strtoi.c			\
 			ft_tolower.c		\
 			ft_toupper.c		\
@@ -95,6 +99,8 @@ SRCS =	$(SRCS_ALGO)	\
 		$(SRCS_MEM)		\
 		$(SRCS_PRINTF)	\
 		$(SRCS_STR)		\
+		$(SRCS_TO)		\
+
 
 OBJS = $(addprefix $(BIN_DIR)/, $(SRCS:.c=.o))
 DEPS = $(OBJS:.o=.d)

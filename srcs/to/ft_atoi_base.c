@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 00:48:31 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/10 16:00:53 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/06/01 12:05:05 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,8 @@ int	ft_atoi_base(const char *str, int str_base)
 		return (0);
 	sign = 1;
 	if (*str == '+' || *str == '-')
-	{
-		if (*str == '-')
+		if (*str++ == '-')
 			sign = -1;
-		str++;
-	}
 	res = 0;
 	while (*str)
 	{

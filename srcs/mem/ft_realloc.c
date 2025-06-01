@@ -6,16 +6,16 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:06:52 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/31 20:19:44 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/05/31 23:27:38 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/mem.h"
 #include <stdlib.h>
 
-void *realloc(void *ptr, size_t size)
+void	*realloc(void *ptr, size_t size)
 {
-	void *res;
+	void	*res;
 
 	if (!ptr)
 		return (malloc(size));
