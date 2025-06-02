@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 22:16:16 by abidolet          #+#    #+#             */
-/*   Updated: 2025/06/01 11:57:37 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/06/02 12:26:01 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ long		ft_atol(const char *nptr);
 long long	ft_atoll(const char *nptr);
 double		ft_atod(const char *nptr);
 char		*ft_itoa(int n);
-int			ft_strtoi(const char *nptr, char **end);
+int			ft_strtoi(const char *nptr, char **end, int base);
 int			ft_tolower(int c);
 int			ft_toupper(int c);
 

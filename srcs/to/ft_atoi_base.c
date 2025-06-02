@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 00:48:31 by abidolet          #+#    #+#             */
-/*   Updated: 2025/06/01 12:05:05 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/06/02 12:30:40 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,10 +29,10 @@ int	ft_atoi_base(const char *str, int str_base)
 		res *= str_base;
 		if (ft_isdigit(*str))
 			res += *str - '0';
-		else if (ft_isupper(*str))
-			res += *str - 'A' + 10;
-		else if (ft_islower(*str))
-			res += *str - 'a' + 10;
+		else if (ft_isalpha(*str))
+			res += *str - ('A' + (ft_islower(*str)) * 32) + 10;
+		if (res * sign != (int)(res * sign))
+			return (-1);
 		str++;
 	}
 	return (res * sign);

@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/22 00:38:45 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/10 18:40:17 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/06/02 12:26:14 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -247,7 +247,7 @@ static char	*parse_flags(char *s, t_flags *flags)
 		else if (*s == '.')
 		{
 			flags->dot = true;
-			flags->precision = ft_strtoi(++s, &s);
+			flags->precision = ft_strtoi(++s, &s, 10);
 			continue ;
 		}
 		else if (*s == '#')
@@ -258,7 +258,7 @@ static char	*parse_flags(char *s, t_flags *flags)
 			flags->plus = true;
 		else if (ft_isdigit(*s))
 		{
-			flags->width = ft_strtoi(s, &s);
+			flags->width = ft_strtoi(s, &s, 10);
 			continue ;
 		}
 		else

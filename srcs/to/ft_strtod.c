@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 23:39:27 by abidolet          #+#    #+#             */
-/*   Updated: 2025/06/01 12:30:21 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/06/02 11:40:58 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "libft/limits.h"
 #include "libft/math.h"
 
-static void	get_exponent(char **end, double *res)
+static void	get_exponent(char **endptr, double *res)
 {
 	int				exponent;
 	const int		max_exponent = 308;
@@ -24,12 +24,12 @@ static void	get_exponent(char **end, double *res)
 
 	exponent = 0;
 	exp_sign = 1;
-	if (**end == '+' || **end == '-')
-		if (*(*end)++ == '-')
+	if (**endptr == '+' || **endptr == '-')
+		if (*(*endptr)++ == '-')
 			exp_sign = -1;
-	while (ft_isdigit(**end))
+	while (ft_isdigit(**endptr))
 	{
-		exponent = exponent * 10 + (*(*end)++ - '0');
+		exponent = exponent * 10 + (*(*endptr)++ - '0');
 		if (exponent > max_exponent)
 		{
 			*res = nan;
@@ -43,50 +43,50 @@ static void	get_exponent(char **end, double *res)
 		*res *= power;
 }
 
-static void	get_decimal(char **end, double *res)
+static void	get_decimal(char **endptr, double *res)
 {
 	double			fraction;
 	const int		precision = 15;
 	int				decimal;
 
-	(*end)++;
+	(*endptr)++;
 	fraction = 1.0;
 	decimal = 0;
-	while (ft_isdigit(**end) && decimal++ <= precision)
+	while (ft_isdigit(**endptr) && decimal++ <= precision)
 	{
 		fraction /= 10.0;
-		*res += (*(*end)++ - '0') * fraction;
+		*res += (*(*endptr)++ - '0') * fraction;
 	}
-	if (**end == 'e' || **end == 'E')
+	if (**endptr == 'e' || **endptr == 'E')
 	{
-		(*end)++;
-		get_exponent(end, res);
+		(*endptr)++;
+		get_exponent(endptr, res);
 	}
 }
 
-double	ft_strtod(const char *nptr, char **end)
+double	ft_strtod(const char *nptr, char **endptr)
 {
 	double			res;
 	int				sign;
 	const double	nan = 0.0 / 0.0;
 
-	if (!nptr || !end)
+	if (!nptr || !endptr)
 		return (nan);
-	*end = (char *)nptr;
+	*endptr = (char *)nptr;
 	res = 0.0;
 	sign = 1;
-	while (ft_isspace(**end))
-		(*end)++;
-	if (**end == '+' || **end == '-')
-		if (*(*end)++ == '-')
+	while (ft_isspace(**endptr))
+		(*endptr)++;
+	if (**endptr == '+' || **endptr == '-')
+		if (*(*endptr)++ == '-')
 			sign = -1;
-	while (ft_isdigit(**end))
+	while (ft_isdigit(**endptr))
 	{
-		if (res > (DBL_MAX - (**end - '0')) / 10.0)
+		if (res > (DBL_MAX - (**endptr - '0')) / 10.0)
 			return (nan);
-		res = res * 10 + *(*end)++ - '0';
+		res = res * 10 + *(*endptr)++ - '0';
 	}
-	if (**end == '.')
-		get_decimal(end, &res);
+	if (**endptr == '.')
+		get_decimal(endptr, &res);
 	return (res * sign);
 }
