@@ -1,7 +1,7 @@
-NAME = libftprintf.a
+NAME = libft.a
 
 CC = cc
-CFLAGS = -Wall -Werror -Wextra -Iincludes -MD
+CFLAGS = -Wall -Werror -Wextra -Iincludes -MD -g3
 
 VPATH = srcs:srcs/is:srcs/mem:srcs/str:srcs/to:srcs/lst:srcs/math:srcs/algo:srcs/printf:srcs/gnl
 
@@ -59,6 +59,7 @@ SRCS_MEM =	ft_bzero.c			\
 			ft_memmove.c		\
 			ft_memset.c			\
 			ft_realloc.c		\
+			ft_recalloc.c		\
 
 SRCS_PRINTF =	ft_printf.c			\
 				ft_printf_utils.c	\
@@ -75,6 +76,7 @@ SRCS_STR =	ft_split.c			\
 			ft_strmapi.c		\
 			ft_strncmp.c		\
 			ft_strndup.c		\
+			ft_strnjoin.c		\
 			ft_strnstr.c		\
 			ft_strrchr.c		\
 			ft_strtrim.c		\

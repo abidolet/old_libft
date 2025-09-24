@@ -13,7 +13,7 @@
 #include "libft/mem.h"
 #include <stdlib.h>
 
-void	*realloc(void *ptr, size_t size)
+void	*ft_realloc(void *ptr, size_t size)
 {
 	void	*res;
 
