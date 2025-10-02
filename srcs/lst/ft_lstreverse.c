@@ -1,33 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_recalloc.c                                      :+:      :+:    :+:   */
+/*   ft_lstreverse.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/31 20:06:52 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/31 23:27:38 by abidolet         ###   ########.fr       */
+/*   Created: 2025/07/03 23:40:52 by abidolet          #+#    #+#             */
+/*   Updated: 2025/07/05 11:26:25 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/mem.h"
-#include <stdlib.h>
+#include "libft/lst.h"
 
-void	*ft_recalloc(void *ptr, size_t size)
+void	ft_lstreverse(t_list **lst)
 {
-	void	*res;
+	t_list	*prev;
+	t_list	*current;
+	t_list	*next;
 
-	if (!ptr)
-		return (ft_calloc(size, 1));
-	else if (size == 0)
+	if (lst && *lst)
 	{
-		free(ptr);
-		return (NULL);
+		prev = 0x0;
+		current = *lst;
+		while (current != 0x0)
+		{
+			next = current->next;
+			current->next = prev;
+			prev = current;
+			current = next;
+		}
+		*lst = prev;
 	}
-	res = ft_calloc(size, 1);
-	if (!res)
-		return (NULL);
-	ft_memcpy(res, ptr, size);
-	free(ptr);
-	return (res);
 }

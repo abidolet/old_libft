@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strnjoin.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/15 20:35:20 by abidolet          #+#    #+#             */
-/*   Updated: 2025/02/15 20:35:20 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/09/25 18:47:58 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ char	*ft_strnjoin(char const *s1, char const *s2, size_t n)
 	char	*res;
 	size_t	len1;
 	size_t	len2;
-	size_t	size;
 
 	if (!s1)
 		return (ft_strndup(s2, n));
@@ -28,8 +27,7 @@ char	*ft_strnjoin(char const *s1, char const *s2, size_t n)
 	len2 = ft_strlen(s2);
 	if (n < len2)
 		len2 = n;
-	size = len1 + len2 + 1;
-	res = malloc(size);
+	res = malloc(len1 + len2 + 1);
 	if (!res)
 		return (NULL);
 	ft_strlcpy(res, s1, len1 + 1);

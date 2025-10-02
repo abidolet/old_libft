@@ -13,14 +13,15 @@
 #ifndef LIBFT_H
 # define LIBFT_H
 
+# include "libft/algo.h"
+# include "libft/get_next_line.h"
 # include "libft/is.h"
-# include "libft/mem.h"
-# include "libft/str.h"
-# include "libft/to.h"
+# include "libft/limits.h"
 # include "libft/lst.h"
 # include "libft/math.h"
-# include "libft/algo.h"
-# include "libft/ft_printf.h"
-# include "libft/get_next_line.h"
+# include "libft/mem.h"
+# include "libft/print.h"
+# include "libft/str.h"
+# include "libft/to.h"
 
 #endif

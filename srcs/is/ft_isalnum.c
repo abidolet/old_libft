@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isalnum.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 17:13:42 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/11 09:58:47 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/09/29 13:37:57 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdbool.h>
-
-bool	ft_isalnum(int c)
+_Bool	ft_isalnum(int c)
 {
 	return (('A' <= c && c <= 'Z') || ('a' <= c && c <= 'z')
 		|| ('0' <= c && c <= '9'));

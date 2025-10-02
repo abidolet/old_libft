@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isblank.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:37:11 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/31 21:52:51 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/09/29 13:38:05 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdbool.h>
-
-bool	ft_isblank(int c)
+_Bool	ft_isblank(int c)
 {
 	return (c == ' ' || c == '\t');
 }

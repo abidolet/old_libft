@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_iscntrl.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:26:45 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/31 20:31:21 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/09/29 13:38:07 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdbool.h>
-
-bool	ft_iscntrl(int c)
+_Bool	ft_iscntrl(int c)
 {
 	return ((c >= 0 && c <= 31) || c == 127);
 }

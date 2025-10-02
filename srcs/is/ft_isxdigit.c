@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isxdigit.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:34:53 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/31 20:35:29 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/09/29 13:38:25 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdbool.h>
-
-bool	ft_isxdigit(int c)
+_Bool	ft_isxdigit(int c)
 {
 	return ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')
 		|| (c >= 'A' && c <= 'F'));

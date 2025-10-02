@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isprint.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 20:17:24 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/11 10:05:42 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/09/29 13:38:17 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdbool.h>
-
-bool	ft_isprint(int c)
+_Bool	ft_isprint(int c)
 {
 	return (32 <= c && c <= 126);
 }
