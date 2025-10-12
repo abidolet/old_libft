@@ -6,31 +6,30 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 11:41:13 by abidolet          #+#    #+#             */
-/*   Updated: 2025/06/02 11:42:45 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/10/07 19:20:20 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/is.h"
+#include "libft/limits.h"
+#include <stdio.h>
 
 long	ft_strtol(const char *nptr, char **endptr, int base)
 {
-	long long	res;
-	int			sign;
+	long	res;
+	char	sign;
 
 	if (!nptr || !endptr || base < 2 || base > 36)
 		return (-1);
+	*endptr = (char *)nptr;
 	res = 0;
 	sign = 1;
-	while (ft_isspace(*nptr))
-		nptr++;
-	if (*nptr == '-' || *nptr == '+')
-		if (*nptr++ == '-')
+	while (ft_isspace(**endptr))
+		(*endptr)++;
+	if (**endptr == '-' || **endptr == '+')
+		if (*(*endptr)++ == '-')
 			sign = -1;
-	while (ft_isdigit(*nptr))
-	{
-		res = res * base + *nptr++ - '0';
-		if (res * sign != (long)(res * sign))
-			return (-1);
-	}
+	while (ft_isdigit(**endptr))
+		res = res * base + *(*endptr)++ - '0';
 	return (res * sign);
 }

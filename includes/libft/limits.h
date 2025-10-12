@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:55:53 by abidolet          #+#    #+#             */
-/*   Updated: 2025/06/01 00:11:00 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/10/08 19:20:32 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,18 +20,6 @@
 # define LONG_MIN -9223372036854775808L
 # define LONG_MAX 9223372036854775807L
 # define ULONG_MAX 18446744073709551615UL
-
-# define LLONG_MIN -9223372036854775808LL
-# define LLONG_MAX 9223372036854775807LL
-# define ULLONG_MAX 18446744073709551615ULL
-
-# define INT8_MIN -128
-# define INT8_MAX 127
-# define UINT8_MAX 255
-
-# define INT16_MIN -32768
-# define INT16_MAX 32767
-# define UINT16_MAX 65535
 
 # define CHAR_MIN -128
 # define CHAR_MAX 127
@@ -47,7 +35,7 @@
 # define DBL_MIN 2.2250738585072014e-308
 # define DBL_MAX 1.7976931348623157e+308
 
-# define LNMIN	-708.396418532264
-# define LNMAX	709.782712893384
+# define LN_MIN	-708.396418532264
+# define LN_MAX	709.782712893384
 
 #endif

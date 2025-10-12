@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_do_nothing.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 13:44:51 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:57:52 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/10/12 16:23:23 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-void	*ft_do_nothing(void *ptr)
+void	ft_do_nothing(void *ptr)
 {
-	return (ptr);
+	(void)ptr;
 }

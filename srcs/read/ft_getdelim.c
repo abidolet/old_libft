@@ -3,29 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   ft_getdelim.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 16:03:38 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:37:43 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/10/06 17:37:48 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include "libft/get_next_line.h"
+#include "libft/read.h"
+#include "libft/str.h"
 
-static ssize_t	process_result(char *delim_ptr, char *line, char *buffer,
-	char **restrict lineptr)
+static ssize_t	process_result(char *delim, char *line, char *buffer,
+	char **lineptr)
 {
 	size_t	size;
 	char	*tmp;
 
-	if (!delim_ptr)
+	if (!delim)
 	{
 		*lineptr = line;
 		return (-1);
 	}
-	size = delim_ptr - line + 1;
-	ft_strlcpy(buffer, delim_ptr + 1, BUFFER_SIZE + 1);
+	size = delim - line + 1;
+	ft_strlcpy(buffer, delim + 1, BUFFER_SIZE + 1);
 	tmp = ft_strndup(line, size);
 	free(line);
 	if (!tmp)
@@ -64,7 +64,7 @@ static char	*find_delim(const int fd, char *buffer, char **line,
 	return (delim_ptr);
 }
 
-static _Bool	init_line(char **line, size_t *restrict n, char *buffer)
+static _Bool	init_line(char **line, size_t *n, char *buffer)
 {
 	char	*tmp;
 
@@ -87,8 +87,7 @@ static _Bool	init_line(char **line, size_t *restrict n, char *buffer)
 	return (0);
 }
 
-ssize_t	ft_getdelim(char **restrict lineptr, size_t *restrict n, int delim,
-	int fd)
+ssize_t	ft_getdelim(char **lineptr, size_t *n, int delim, int fd)
 {
 	static char	buffer[FD_MAX][BUFFER_SIZE + 1];
 	char		*line;

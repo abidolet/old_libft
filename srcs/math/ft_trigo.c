@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/11 10:22:40 by abidolet          #+#    #+#             */
-/*   Updated: 2025/06/01 00:11:26 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/10/06 17:25:38 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,9 +66,9 @@ double	ft_exp(double x)
 	double	res;
 	size_t	i;
 
-	if (x > LNMAX)
+	if (x > LN_MAX)
 		return (1.0 / 0.0);
-	else if (x < LNMIN)
+	else if (x < LN_MIN)
 		return (0.0);
 	if (x < 0.0)
 		return (1.0 / ft_exp(-x));

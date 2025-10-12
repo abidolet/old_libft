@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   str.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 22:09:58 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/26 17:01:46 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/10/09 12:14:56 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef STR_H
 # define STR_H
 
-# include <stddef.h>
+# include <sys/types.h>
 
 char	**ft_split(const char *s, char c);
 void	*free_arr(void **arr);

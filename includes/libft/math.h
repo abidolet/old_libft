@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/19 23:51:25 by abidolet          #+#    #+#             */
-/*   Updated: 2025/06/01 00:10:52 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/10/09 21:33:49 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,27 +28,27 @@ typedef struct s_vec3
 	double	z;
 }	t_vec3;
 
-double		ft_abs(double n);
-double		ft_clamp(double n, double min, double max);
-size_t		ft_factorial(size_t n);
-double		ft_max(double a, double b);
-double		ft_min(double a, double b);
-double		ft_pow(double base, double exp);
-double		ft_sqrt(double n);
-long long	ft_round(double x);
-long long	ft_floor(double x);
-long long	ft_ceil(double x);
-long long	ft_trunc(double x);
-long long	ft_round_even(double x);
-double		ft_exp(double x);
-double		ft_log(double x);
-t_vec3		ft_vec3_addv(const t_vec3 v1, const t_vec3 v2);
-t_vec3		ft_vec3_subv(const t_vec3 v1, const t_vec3 v2);
-t_vec3		ft_vec3_mulv(const t_vec3 v1, const t_vec3 v2);
-t_vec3		ft_vec3_divv(const t_vec3 v1, const t_vec3 v2);
-t_vec3		ft_vec3_addd(const t_vec3 v, double d);
-t_vec3		ft_vec3_subd(const t_vec3 v, double d);
-t_vec3		ft_vec3_muld(const t_vec3 v, double d);
-t_vec3		ft_vec3_divd(const t_vec3 v, double d);
+double	ft_abs(double n);
+double	ft_clamp(double n, double min, double max);
+size_t	ft_factorial(size_t n);
+double	ft_max(double a, double b);
+double	ft_min(double a, double b);
+double	ft_pow(double base, double exp);
+double	ft_sqrt(double n);
+long	ft_round(double x);
+long	ft_floor(double x);
+long	ft_ceil(double x);
+long	ft_trunc(double x);
+long	ft_round_even(double x);
+double	ft_exp(double x);
+double	ft_log(double x);
+t_vec3	ft_vec3_addv(const t_vec3 v1, const t_vec3 v2);
+t_vec3	ft_vec3_subv(const t_vec3 v1, const t_vec3 v2);
+t_vec3	ft_vec3_mulv(const t_vec3 v1, const t_vec3 v2);
+t_vec3	ft_vec3_divv(const t_vec3 v1, const t_vec3 v2);
+t_vec3	ft_vec3_addd(const t_vec3 v, double d);
+t_vec3	ft_vec3_subd(const t_vec3 v, double d);
+t_vec3	ft_vec3_muld(const t_vec3 v, double d);
+t_vec3	ft_vec3_divd(const t_vec3 v, double d);
 
 #endif

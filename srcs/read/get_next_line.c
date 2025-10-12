@@ -10,7 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/get_next_line.h"
+#include "libft/read.h"
+#include "libft/str.h"
+#include <stdlib.h>
+#include <unistd.h>
 
 static char	*find_newline(const int fd, char *buffer, char **line,
 	char *newline)

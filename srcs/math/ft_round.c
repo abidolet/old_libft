@@ -6,31 +6,31 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/10 19:55:15 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/11 00:05:47 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/10/09 21:32:42 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-inline long long	ft_round(double x)
+inline long	ft_round(double x)
 {
 	return (x - 0.5 + (x >= 0));
 }
 
-inline long long	ft_floor(double x)
+inline long	ft_floor(double x)
 {
-	return (x - !(x >= 0 || x == (long long)x));
+	return (x - !(x >= 0 || x == (long)x));
 }
 
-inline long long	ft_ceil(double x)
+inline long	ft_ceil(double x)
 {
-	return (x + (x >= 0 && x != (long long)x));
+	return (x + (x >= 0 && x != (long)x));
 }
 
-inline long long	ft_trunc(double x)
+inline long	ft_trunc(double x)
 {
-	return (x - (x >= 0 && x != (long long)x) + !(x < 0 || x == (long long)x));
+	return (x - (x >= 0 && x != (long)x) + !(x < 0 || x == (long)x));
 }
 
-long long	ft_round_even(double x)
+long	ft_round_even(double x)
 {
 	if (x >= 0)
 	{

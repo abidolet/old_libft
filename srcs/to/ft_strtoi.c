@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/10 15:41:19 by abidolet          #+#    #+#             */
-/*   Updated: 2025/06/02 13:22:00 by abidolet         ###   ########.fr       */
+/*   Updated: 2025/10/07 18:41:14 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,31 +15,27 @@
 
 int	ft_strtoi(const char *nptr, char **endptr, int base)
 {
-	long long	res;
-	int			sign;
+	const int	max = INT_MAX / base;
+	const int	min = -INT_MAX - 1 / base;
+	int			res;
+	char		sign;
 
-	if (!nptr || base < 2 || base > 36)
-		return (0);
-	endptr = (char **)&nptr;
+	if (!nptr || !endptr || base < 2 || base > 36)
+		return (-1);
+	*endptr = (char *)nptr;
 	res = 0;
 	sign = 1;
 	while (ft_isspace(**endptr))
 		(*endptr)++;
-	sign = 1;
-	if (**endptr == '+' || **endptr == '-')
-		if (**endptr++ == '-')
+	if (**endptr == '-' || **endptr == '+')
+		if (*(*endptr)++ == '-')
 			sign = -1;
-	res = 0;
-	while (ft_isxdigit(**endptr))
+	while (ft_isdigit(**endptr))
 	{
-		res *= base;
-		if (ft_isdigit(**endptr))
-			res += **endptr - '0';
-		else
-			res += **endptr - ('A' + (ft_islower(**endptr)) * 32) + 10;
-		if (res * sign > LONG_MIN || res * sign < LONG_MAX)
+		if (res * sign > max + **endptr - '0'
+			|| res * sign < min + **endptr - '0')
 			return (-1);
-		(*endptr)++;
+		res = res * base + *(*endptr)++ - '0';
 	}
 	return (res * sign);
 }
