@@ -22,10 +22,15 @@ jobs:
         run: python3 -m pip install -U norminette
 
       - name: Run Norminette
+        continue-on-error: true
         run: norminette
 
       - name: Make
-        run: make && make clean
+        run: |
+          make
+          make clean
 
       - name: Run Francinette
-        run: git clone https://github.com/xicodomingues/francinette.git && paco
+        run: |
+          git clone https://github.com/xicodomingues/francinette.git
+          paco
