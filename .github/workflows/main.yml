@@ -1,0 +1,25 @@
+on:
+  push:
+    branches:
+    - main
+    - workflow
+
+  pull_request:
+    branches:
+    - main
+    - workflow
+
+name: libft
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Norminette
+        run: python3 -m pip install -U norminette
+
+      - name: Run Norminette
+        run: run norminette
