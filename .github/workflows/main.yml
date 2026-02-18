@@ -23,3 +23,9 @@ jobs:
 
       - name: Run Norminette
         run: norminette
+
+      - name: Make
+        run: make && make clean
+
+      - name: Run Francinette
+        run: git clone https://github.com/xicodomingues/francinette.git && paco
