@@ -26,11 +26,10 @@ jobs:
         run: norminette
 
       - name: Make
-        run: |
-          make
-          make clean
+        run: make
 
+      - name: Install Francinette
+        run: bash -c "$(curl -fsSL https://raw.github.com/xicodomingues/francinette/master/bin/install.sh)"
+        
       - name: Run Francinette
-        run: |
-          bash -c "$(curl -fsSL https://raw.github.com/xicodomingues/francinette/master/bin/install.sh)"
-          ~/francinette/tester.sh
+        run: ~/francinette/tester.sh
