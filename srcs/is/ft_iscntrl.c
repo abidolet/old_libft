@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_iscntrl.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:26:45 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:38:07 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/16 00:21:47 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-_Bool	ft_iscntrl(int c)
+#include "libft/is.h"
+
+bool	ft_iscntrl(int c)
 {
-	return ((c >= 0 && c <= 31) || c == 127);
+	return (ft_isascii(c) && !ft_isprint(c));
 }

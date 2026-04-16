@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isdigit.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 20:17:16 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:38:08 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:39:07 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-_Bool	ft_isdigit(int c)
+#include "libft/is.h"
+
+bool	ft_isdigit(int c)
 {
 	return ('0' <= c && c <= '9');
 }

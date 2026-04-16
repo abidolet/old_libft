@@ -1,33 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_vec3_op_d.c                                     :+:      :+:    :+:   */
+/*   ft_zumin.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/05/11 09:44:27 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/11 09:55:36 by abidolet         ###   ########.fr       */
+/*   Created: 2026/04/15 20:26:40 by abidolet          #+#    #+#             */
+/*   Updated: 2026/04/15 20:26:41 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/math.h"
 
-inline t_vec3	ft_vec3_addd(const t_vec3 v, double d)
+size_t	ft_zumin(size_t a, size_t b)
 {
-	return ((t_vec3){v.x + d, v.y + d, v.z + d});
-}
-
-inline t_vec3	ft_vec3_subd(const t_vec3 v, double d)
-{
-	return ((t_vec3){v.x - d, v.y - d, v.z - d});
-}
-
-inline t_vec3	ft_vec3_muld(const t_vec3 v, double d)
-{
-	return ((t_vec3){v.x * d, v.y * d, v.z * d});
-}
-
-inline t_vec3	ft_vec3_divd(const t_vec3 v, double d)
-{
-	return ((t_vec3){v.x / d, v.y / d, v.z / d});
+	if (a < b)
+		return (a);
+	return (b);
 }

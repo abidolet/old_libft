@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_islower.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 01:09:29 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:38:12 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:39:10 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-_Bool	ft_islower(int c)
+#include "libft/is.h"
+
+bool	ft_islower(int c)
 {
 	return (c >= 'a' && c <= 'z');
 }

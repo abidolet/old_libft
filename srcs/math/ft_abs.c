@@ -6,15 +6,15 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/19 23:54:27 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/10 19:48:37 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 20:55:39 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stddef.h>
+#include "libft/math.h"
 
-double	ft_abs(double n)
+unsigned int	ft_abs(int n)
 {
 	if (n < 0)
-		return (-n);
-	return (n);
+		return ((unsigned int)-n);
+	return ((unsigned int)n);
 }

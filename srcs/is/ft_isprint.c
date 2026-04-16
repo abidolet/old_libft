@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isprint.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 20:17:24 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:38:17 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:39:14 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-_Bool	ft_isprint(int c)
+#include "libft/is.h"
+
+bool	ft_isprint(int c)
 {
 	return (32 <= c && c <= 126);
 }

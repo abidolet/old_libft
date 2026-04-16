@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 16:02:30 by abidolet          #+#    #+#             */
-/*   Updated: 2025/10/08 20:08:52 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 22:04:12 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	ft_vasprintf(char **strp, const char *fmt, va_list ap)
 		return (-1);
 	ft_bzero(&data, sizeof(t_data));
 	data.fmt = (char *)fmt;
-	data.size = -1;
+	data.size = (size_t)-1;
 	va_copy(data.arg, ap);
 	run(&data);
 	va_end(data.arg);

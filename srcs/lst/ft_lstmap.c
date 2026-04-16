@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 20:18:22 by abidolet          #+#    #+#             */
-/*   Updated: 2025/07/06 16:36:51 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/16 00:25:00 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,15 +18,15 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	t_list	*tmp;
 
 	if (!f || !del)
-		return (0x0);
-	res = 0x0;
+		return (NULL);
+	res = NULL;
 	while (lst)
 	{
 		tmp = ft_lstnew(f(lst->content));
 		if (!tmp)
 		{
 			ft_lstclear(&res, del);
-			return (0x0);
+			return (NULL);
 		}
 		ft_lstadd_back(&res, tmp);
 		lst = lst->next;

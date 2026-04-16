@@ -1,31 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_pow.c                                           :+:      :+:    :+:   */
+/*   ft_usmax.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/20 00:18:38 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/11 16:22:28 by abidolet         ###   ########.fr       */
+/*   Created: 2026/04/15 20:26:11 by abidolet          #+#    #+#             */
+/*   Updated: 2026/04/15 20:26:13 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/math.h"
 
-double	ft_pow(double base, double exp)
+unsigned short	ft_usmax(unsigned short a, unsigned short b)
 {
-	if (base == 0.0)
-		return (0.0);
-	else if (exp == 0)
-		return (1.0);
-	else if (exp < 0)
-		return (1.0 / ft_pow(base, -exp));
-	else if (exp == (int)exp)
-	{
-		if ((int)exp % 2 == 0)
-			return (ft_pow(base * base, exp * 0.5));
-		else
-			return (base * ft_pow(base * base, (exp - 1) * 0.5));
-	}
-	return (ft_exp(exp * ft_log(base)));
+	if (a > b)
+		return (a);
+	return (b);
 }

@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "libft/str.h"
+#include "libft/math.h"
 #include <stdlib.h>
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
@@ -22,7 +23,6 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	size = ft_strlen(s);
 	if (start >= size)
 		len = 0;
-	if (size - start < len)
-		len = size - start;
+	len = ft_zumin(len, size - start);
 	return (ft_strndup(s + start, len));
 }

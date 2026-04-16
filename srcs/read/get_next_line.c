@@ -58,7 +58,7 @@ char	*get_next_line(int fd)
 	{
 		ft_strcpy(buffer[fd], newline + 1);
 		tmp = line;
-		line = ft_strndup(line, newline - line + 1);
+		line = ft_strndup(line, (size_t)(newline - line + 1));
 		free(tmp);
 	}
 	else

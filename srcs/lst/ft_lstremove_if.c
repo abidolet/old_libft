@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/04 00:02:47 by abidolet          #+#    #+#             */
-/*   Updated: 2025/10/08 20:51:35 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/16 00:25:51 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,24 +30,24 @@ static void	remove_node(t_list **lst, t_list **current, t_list **prev,
 	}
 }
 
-void	ft_lstremove_if(t_list **lst, int (*cmp)(), void (*free_fct)(void *))
+void	ft_lstremove_if(
+	t_list **lst, int (*cmp)(void *), void (*free_fct)(void *))
 {
 	t_list	*current;
 	t_list	*prev;
 
-	if (lst && *lst && cmp)
+	if (!lst || !*lst || !cmp)
+		return ;
+	current = *lst;
+	prev = NULL;
+	while (current != NULL)
 	{
-		current = *lst;
-		prev = NULL;
-		while (current != NULL)
+		if (cmp(current->content) == 0)
+			remove_node(lst, &current, &prev, free_fct);
+		else
 		{
-			if (cmp(current->content) == 0)
-				remove_node(lst, &current, &prev, free_fct);
-			else
-			{
-				prev = current;
-				current = current->next;
-			}
+			prev = current;
+			current = current->next;
 		}
 	}
 }

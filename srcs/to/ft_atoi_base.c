@@ -3,13 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi_base.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 00:48:31 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/24 22:51:08 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 18:00:53 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/to.h"
 #include "libft/is.h"
 
 int	ft_atoi_base(const char *str, int str_base)
@@ -35,5 +36,5 @@ int	ft_atoi_base(const char *str, int str_base)
 			return (-1);
 		str++;
 	}
-	return (res * sign);
+	return ((int)(res * sign));
 }

@@ -6,15 +6,15 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 20:18:35 by abidolet          #+#    #+#             */
-/*   Updated: 2025/07/06 14:53:33 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:41:02 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/lst.h"
 
-int	ft_lstsize(t_list *lst)
+size_t	ft_lstsize(t_list *lst)
 {
-	unsigned long long	res;
+	size_t	res;
 
 	res = 0;
 	while (lst)

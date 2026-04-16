@@ -1,20 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_factorial.c                                     :+:      :+:    :+:   */
+/*   ft_trunc.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/20 01:16:13 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/10 23:17:24 by abidolet         ###   ########.fr       */
+/*   Created: 2026/04/15 23:26:02 by abidolet          #+#    #+#             */
+/*   Updated: 2026/04/15 23:55:08 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stddef.h>
+#include "libft/math.h"
+#include "libft/limits.h"
 
-size_t	ft_factorial(size_t n)
+double	ft_trunc(double x)
 {
-	if (n < 2)
-		return (1);
-	return (n * ft_factorial(n - 1));
+	double	res;
+
+	if (x >= 0)
+	{
+		res = x + DBL_MAX_53 - DBL_MAX_53;
+		res -= (res > x);
+	}
+	else
+	{
+		res = x - DBL_MAX_53 + DBL_MAX_53;
+		res += (res < x);
+	}
+	return (res);
 }

@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 15:59:41 by abidolet          #+#    #+#             */
-/*   Updated: 2025/10/08 20:55:13 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 22:19:09 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,5 @@ int	ft_vsnprintf(char *str, size_t size, const char *format, va_list ap)
 	run(&data);
 	va_end(data.arg);
 	str[data.n] = 0;
-	return (data.n);
+	return ((int)data.n);
 }

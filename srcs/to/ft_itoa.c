@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/to.h"
 #include <stdlib.h>
 
 char	*ft_itoa(int n)
@@ -33,9 +34,9 @@ char	*ft_itoa(int n)
 	res[size--] = 0;
 	while (nb > 9)
 	{
-		res[size--] = nb % 10 + '0';
+		res[size--] = (char)(nb % 10) + '0';
 		nb /= 10;
 	}
-	res[size] = nb + '0';
+	res[size] = (char)(nb + '0');
 	return (res);
 }

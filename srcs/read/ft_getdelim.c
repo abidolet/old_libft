@@ -6,15 +6,17 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 16:03:38 by abidolet          #+#    #+#             */
-/*   Updated: 2025/10/06 17:37:48 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 16:38:55 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/read.h"
 #include "libft/str.h"
+#include <stddef.h>
+#include <stdbool.h>
 
-static ssize_t	process_result(char *delim, char *line, char *buffer,
-	char **lineptr)
+static ssize_t	process_result(
+	char *delim, char *line, char *buffer, char **lineptr)
 {
 	size_t	size;
 	char	*tmp;
@@ -34,8 +36,8 @@ static ssize_t	process_result(char *delim, char *line, char *buffer,
 	return (size);
 }
 
-static char	*find_delim(const int fd, char *buffer, char **line,
-	const int delim)
+static char	*find_delim(
+	const int fd, char *buffer, char **line, const int delim)
 {
 	char	*delim_ptr;
 	ssize_t	bytes_read;
@@ -64,7 +66,7 @@ static char	*find_delim(const int fd, char *buffer, char **line,
 	return (delim_ptr);
 }
 
-static _Bool	init_line(char **line, size_t *n, char *buffer)
+static bool	init_line(char **line, size_t *n, char *buffer)
 {
 	char	*tmp;
 

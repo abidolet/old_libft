@@ -1,16 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_do_nothing.c                                    :+:      :+:    :+:   */
+/*   ft_ucclamp.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/29 13:44:51 by abidolet          #+#    #+#             */
-/*   Updated: 2025/10/12 16:23:23 by abidolet         ###   ########.fr       */
+/*   Created: 2026/04/15 20:25:42 by abidolet          #+#    #+#             */
+/*   Updated: 2026/04/16 00:10:06 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-void	ft_do_nothing(void *ptr)
+#include "libft/math.h"
+
+unsigned char	ft_ucclamp(
+	unsigned char n, unsigned char min, unsigned char max)
 {
-	(void)ptr;
+	if (n < min)
+		return (min);
+	else if (n > max)
+		return (max);
+	return (n);
 }

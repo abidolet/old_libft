@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/15 23:11:03 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/10 16:02:11 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/16 00:22:47 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,8 @@
 
 void	ft_lstadd_front(t_list **lst, t_list *new)
 {
-	if (lst)
-	{
-		new->next = *lst;
-		*lst = new;
-	}
+	if (!lst)
+		return ;
+	new->next = *lst;
+	*lst = new;
 }

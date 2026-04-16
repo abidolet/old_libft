@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isalnum.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 17:13:42 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:37:57 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/16 00:18:09 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-_Bool	ft_isalnum(int c)
+#include "libft/is.h"
+
+bool	ft_isalnum(int c)
 {
-	return (('A' <= c && c <= 'Z') || ('a' <= c && c <= 'z')
-		|| ('0' <= c && c <= '9'));
+	return (ft_isalpha(c) || ft_isdigit(c));
 }

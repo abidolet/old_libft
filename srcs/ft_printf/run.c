@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 20:27:47 by abidolet          #+#    #+#             */
-/*   Updated: 2025/10/12 15:25:20 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 22:19:58 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 #include "libft/math.h"
 #include <stdlib.h>
 
-static void	putch(t_data *data, int c)
+static void	putch(t_data *data, char c)
 {
 	if (data->n < data->size)
 	{
@@ -33,9 +33,9 @@ static void	puthex(char *s, size_t n, char c, size_t len)
 	while (len--)
 	{
 		if (n % 16 < 10)
-			s[len] = n % 16 + '0';
+			s[len] = (char)(n % 16 + '0');
 		else
-			s[len] = n % 16 - 10 + c;
+			s[len] = (char)(n % 16 - 10) + c;
 		n /= 16;
 	}
 }
@@ -51,16 +51,19 @@ static void	putunbr(char *s, size_t n, size_t len)
 {
 	while (len--)
 	{
-		s[len] = n % 10 + '0';
+		s[len] = (char)(n % 10 + '0');
 		n /= 10;
 	}
 }
 
-static void	put_padding(t_data *data, int len)
+static void	put_padding(t_data *data, size_t len)
 {
 	size_t	min;
 
-	min = ft_min(ft_max(0, data->flags.width - len), data->size - data->n);
+	if (data->flags.width > len)
+		min = data->flags.width - len;
+	else
+		min = 0;
 	if (data->str)
 	{
 		if (data->flags.type & ZERO && !(data->flags.type & DOT))
@@ -73,14 +76,14 @@ static void	put_padding(t_data *data, int len)
 
 static void	puthex_flags(t_data *data, size_t n, char c)
 {
-	int	len;
+	size_t	len;
 
 	len = nbrlen(n, 16);
 	if (data->flags.type & DOT && data->flags.precision == 0 && n == 0)
 		len = 0;
 	else if (data->flags.type & DOT && data->flags.precision > len)
 		len = data->flags.precision;
-	len = ft_min(len, data->size - data->n);
+	len = ft_zumin(len, data->size - data->n);
 	if (!(data->flags.type & MINUS))
 		put_padding(data, len);
 	if (data->flags.type & HASH && n != 0)
@@ -97,14 +100,14 @@ static void	puthex_flags(t_data *data, size_t n, char c)
 
 static void	putunbr_flags(t_data *data, size_t n)
 {
-	int	len;
+	size_t	len;
 
 	len = nbrlen(n, 10);
 	if (data->flags.type & DOT && data->flags.precision == 0 && n == 0)
 		len = 0;
 	else if (data->flags.type & DOT && data->flags.precision > len)
 		len = data->flags.precision;
-	len = ft_min(len, data->size - data->n);
+	len = ft_zumin(len, data->size - data->n);
 	if (!(data->flags.type & MINUS))
 		put_padding(data, len);
 	if (data->str)
@@ -114,7 +117,7 @@ static void	putunbr_flags(t_data *data, size_t n)
 		put_padding(data, len);
 }
 
-static void	putnbr_flags_padding(t_data *data, _Bool is_neg, int len)
+static void	putnbr_flags_padding(t_data *data, _Bool is_neg, size_t len)
 {
 	if (is_neg)
 	{
@@ -138,17 +141,17 @@ static void	putnbr_flags_padding(t_data *data, _Bool is_neg, int len)
 
 static void	putnbr_flags(t_data *data, ssize_t n)
 {
-	int	len;
+	size_t	len;
 
-	len = nbrlen(ft_abs(n), 10);
+	len = nbrlen(ft_zdabs(n), 10);
 	if (data->flags.type & DOT && data->flags.precision == 0 && n == 0)
 		len = 0;
 	else if (data->flags.type & DOT && data->flags.precision > len)
 		len = data->flags.precision;
-	len = ft_min(len, data->size - data->n);
+	len = ft_zumin(len, data->size - data->n);
 	putnbr_flags_padding(data, n < 0, len);
 	if (data->str)
-		putunbr(data->str + data->n, ft_abs(n), len);
+		putunbr(data->str + data->n, ft_zdabs(n), len);
 	data->n += len;
 	if (data->flags.type & MINUS)
 		put_padding(data, len + (n < 0));
@@ -164,14 +167,14 @@ static void	putdouble_flags(t_data *data, double n, char type)
 
 static void	putstr_flags(t_data *data, char *s)
 {
-	int	len;
+	size_t	len;
 
 	if (!s && !(data->flags.type & DOT && data->flags.precision < 6))
 		s = "(null)";
 	len = ft_strlen(s);
 	if (data->flags.type & DOT && data->flags.precision < len)
 		len = data->flags.precision;
-	len = ft_min(len, data->size - data->n);
+	len = ft_zumin(len, data->size - data->n);
 	if (!(data->flags.type & MINUS))
 		put_padding(data, len);
 	if (data->str)
@@ -183,13 +186,13 @@ static void	putstr_flags(t_data *data, char *s)
 
 static void	putptr_flags(t_data *data, void *ptr)
 {
-	int	len;
+	size_t	len;
 
 	if (!ptr)
 		putstr_flags(data, "(nil)");
 	else
 	{
-		len = ft_min(nbrlen((size_t)ptr, 16), data->size - data->n);
+		len = ft_zumin(nbrlen((size_t)ptr, 16), data->size - data->n);
 		if (!(data->flags.type & MINUS))
 			put_padding(data, len + 2);
 		if (data->str)
@@ -203,7 +206,7 @@ static void	putptr_flags(t_data *data, void *ptr)
 	}
 }
 
-static void	putchar_flags(t_data *data, int c)
+static void	putchar_flags(t_data *data, char c)
 {
 	if (!(data->flags.type & MINUS))
 		put_padding(data, 1);
@@ -253,7 +256,7 @@ static void	handle_length(t_data *data)
 static void	handle_type(t_data *data)
 {
 	if (*data->fmt == 'c')
-		putchar_flags(data, va_arg(data->arg, int));
+		putchar_flags(data, (char)va_arg(data->arg, int));
 	else if (*data->fmt == 's')
 		putstr_flags(data, va_arg(data->arg, char *));
 	else if (*data->fmt == 'd' || *data->fmt == 'i')
@@ -273,7 +276,7 @@ static void	handle_type(t_data *data)
 	else if (*data->fmt == '%')
 		putch(data, '%');
 	else if (*data->fmt == 'n')
-		*(va_arg(data->arg, int *)) = data->n;
+		*(va_arg(data->arg, int *)) = (int)data->n;
 	else
 		handle_length(data);
 	data->fmt++;
@@ -291,7 +294,7 @@ static void	parse_flags(char *str, t_data *data)
 		else if (*str == '.')
 		{
 			data->flags.type |= DOT;
-			data->flags.precision = ft_strtol(++str, &str, 10);
+			data->flags.precision = (size_t)ft_strtol(++str, &str, 10);
 			continue ;
 		}
 		else if (*str == '#')
@@ -302,7 +305,7 @@ static void	parse_flags(char *str, t_data *data)
 			data->flags.type |= PLUS;
 		else if (ft_isdigit(*str))
 		{
-			data->flags.width = ft_strtol(str, &str, 10);
+			data->flags.width = (size_t)ft_strtol(str, &str, 10);
 			continue ;
 		}
 		else
@@ -325,10 +328,10 @@ void	run(t_data *data)
 			if (data->str)
 				ft_strlcpy(data->str + data->n, data->fmt,
 					data->size - data->n + 1);
-			data->n = ft_min(data->size, data->n + ft_strlen(data->fmt));
+			data->n = ft_zumin(data->size, data->n + ft_strlen(data->fmt));
 			break ;
 		}
-		min = ft_min(data->size - data->n, tmp - data->fmt);
+		min = ft_zumin(data->size - data->n, (size_t)(tmp - data->fmt));
 		if (data->str)
 			ft_strlcpy(data->str + data->n, data->fmt, min + 1);
 		data->n += min;

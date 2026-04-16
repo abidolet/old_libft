@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 01:00:17 by abidolet          #+#    #+#             */
-/*   Updated: 2025/07/05 01:24:01 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/16 01:29:05 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ t_list	*ft_lstsort(t_list *lst, int (*cmp)(void *, void *))
 
 	if (!lst || !cmp)
 		return (lst);
-	res = 0x0;
+	res = NULL;
 	while (lst)
 	{
 		current = lst;

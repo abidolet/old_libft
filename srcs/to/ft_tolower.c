@@ -10,7 +10,12 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/to.h"
+#include "libft/is.h"
+
 int	ft_tolower(int c)
 {
-	return (c + (65 <= c && c <= 90) * 32);
+	if (ft_isupper(c))
+		return (c + 32);
+	return (c);
 }

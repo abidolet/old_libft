@@ -6,10 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 17:12:57 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/31 20:50:21 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 18:01:07 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/to.h"
 #include "libft/is.h"
 
 int	ft_atoi(const char *nptr)
@@ -32,5 +33,5 @@ int	ft_atoi(const char *nptr)
 		if (res * sign != (int)(res * sign))
 			return (-1);
 	}
-	return (res * sign);
+	return ((int)(res * sign));
 }

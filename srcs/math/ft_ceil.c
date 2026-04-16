@@ -1,36 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_sort_int_tab.c                                  :+:      :+:    :+:   */
+/*   ft_ceil.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/20 00:57:08 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/10 16:03:03 by abidolet         ###   ########.fr       */
+/*   Created: 2026/04/15 23:25:28 by abidolet          #+#    #+#             */
+/*   Updated: 2026/04/15 23:48:18 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/algo.h"
+#include "libft/math.h"
 
-void	sort_int_tab(int *tab, unsigned int size)
+double	ft_ceil(double x)
 {
-	unsigned int	i;
-	unsigned int	j;
-	int				*min;
+	const double	t = ft_trunc(x);
 
-	if (tab && size > 1)
-	{
-		i = 0;
-		while (i < size)
-		{
-			j = i;
-			min = &tab[i];
-			while (++j < size)
-				if (*min > tab[j])
-					min = &tab[j++];
-			if (min != &tab[i])
-				ft_swap((void **)min, (void **)&tab[i]);
-			i++;
-		}
-	}
+	if (x > t)
+		return (t + 1.0);
+	return (t);
 }

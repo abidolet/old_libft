@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 22:09:58 by abidolet          #+#    #+#             */
-/*   Updated: 2025/10/09 12:14:56 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 18:33:00 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 char	**ft_split(const char *s, char c);
 void	*free_arr(void **arr);
 char	*ft_strchr(const char *str, int c);
+int		ft_strcmp(const char *s1, const char *s2);
 char	*ft_strcpy(char *dest, const char *src);
 char	*ft_strdup(const char *s);
 void	ft_striteri(char *s, void (*f)(unsigned int, char*));

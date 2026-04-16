@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isgraph.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:28:31 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:38:10 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/16 00:18:46 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-_Bool	ft_isgraph(int c)
+#include "libft/is.h"
+
+bool	ft_isgraph(int c)
 {
-	return ((c >= 33 && c <= 126));
+	return (c >= 33 && c <= 126);
 }

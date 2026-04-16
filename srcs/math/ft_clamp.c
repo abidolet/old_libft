@@ -5,12 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/19 23:55:16 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/10 19:48:46 by abidolet         ###   ########.fr       */
+/*   Created: 2026/04/15 20:22:45 by abidolet          #+#    #+#             */
+/*   Updated: 2026/04/15 20:22:47 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-double	ft_clamp(double n, double min, double max)
+#include "libft/math.h"
+
+int	ft_clamp(int n, int min, int max)
 {
 	if (n < min)
 		return (min);

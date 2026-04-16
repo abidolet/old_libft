@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_vdprintf.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 15:16:28 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:32:53 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 21:38:18 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	ft_vdprintf(int fd, const char *str, va_list ap)
 	size = ft_vasprintf(&strp, str, ap);
 	if (size != -1)
 	{
-		size = write(fd, strp, size);
+		size = (int)write(fd, strp, (size_t)size);
 		free(strp);
 	}
 	return (size);

@@ -13,9 +13,9 @@
 #include <stdlib.h>
 #include "libft/str.h"
 
-static int	count_words(const char *s, char c)
+static size_t	count_words(const char *s, char c)
 {
-	int	res;
+	size_t	res;
 
 	res = 0;
 	while (*s)
@@ -33,14 +33,13 @@ void	*free_arr(void **arr)
 {
 	size_t	i;
 
-	if (arr)
-	{
-		i = 0;
-		while (arr[i])
-			free(arr[i++]);
-		free(arr);
-		arr = NULL;
-	}
+	if (!arr)
+		return (NULL);
+	i = 0;
+	while (arr[i])
+		free(arr[i++]);
+	free(arr);
+	arr = NULL;
 	return (NULL);
 }
 
@@ -63,7 +62,7 @@ char	**ft_split(const char *s, char c)
 		tmp = s;
 		while (*s && *s != c)
 			s++;
-		res[i] = ft_strndup(tmp, s - tmp);
+		res[i] = ft_strndup(tmp, (size_t)(s - tmp));
 		if (!res[i++])
 			return (free_arr((void **)res));
 		while (*s && *s == c)

@@ -1,30 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isprime.c                                       :+:      :+:    :+:   */
+/*   ft_vecend.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/20 00:35:27 by abidolet          #+#    #+#             */
-/*   Updated: 2025/10/06 17:29:53 by abidolet         ###   ########.fr       */
+/*   Created: 2026/04/15 15:59:37 by abidolet          #+#    #+#             */
+/*   Updated: 2026/04/16 01:59:45 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/math.h"
+#include "libft/vec.h"
 
-_Bool	ft_isprime(unsigned long n)
+void	*ft_vecend(t_vector *vec)
 {
-	const unsigned long	max_divisor = ft_sqrt(n) + 1;
-	unsigned long		i;
+	const char	*data = (const char*)vec->data;
 
-	if (n % 2 == 0 || n < 2)
-		return (n == 2);
-	i = 3;
-	while (i <= max_divisor)
-	{
-		if (n % i == 0)
-			return (0);
-		i += 2;
-	}
-	return (1);
+	if (!vec)
+		return (NULL);
+	return ((void *)(data + vec->size * vec->elt_size));
 }

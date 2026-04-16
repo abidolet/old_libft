@@ -3,15 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isxdigit.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:34:53 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:38:25 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/16 00:19:22 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-_Bool	ft_isxdigit(int c)
+#include "libft/is.h"
+
+bool	ft_isxdigit(int c)
 {
-	return ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')
+	return (ft_isdigit(c) || (c >= 'a' && c <= 'f')
 		|| (c >= 'A' && c <= 'F'));
 }

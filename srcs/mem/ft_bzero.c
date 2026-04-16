@@ -6,11 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 17:13:09 by abidolet          #+#    #+#             */
-/*   Updated: 2025/02/15 22:31:59 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:41:13 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stddef.h>
+#include "libft/mem.h"
 
 void	ft_bzero(void *s, size_t n)
 {

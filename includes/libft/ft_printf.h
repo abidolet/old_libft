@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 20:06:46 by abidolet          #+#    #+#             */
-/*   Updated: 2025/10/09 12:18:48 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 17:32:25 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ enum e_flags_type
 typedef struct flags
 {
 	char	type;
-	int		width;
-	int		precision;
+	size_t	width;
+	size_t	precision;
 }	t_flags;
 
 typedef struct data

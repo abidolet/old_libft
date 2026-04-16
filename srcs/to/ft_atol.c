@@ -6,10 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:41:40 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/31 20:50:11 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/15 18:01:18 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/to.h"
 #include "libft/is.h"
 
 long	ft_atol(const char *nptr)
@@ -32,5 +33,5 @@ long	ft_atol(const char *nptr)
 		if (res * sign != (long)(res * sign))
 			return (-1);
 	}
-	return (res * sign);
+	return ((long)(res * sign));
 }

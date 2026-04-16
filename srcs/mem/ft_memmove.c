@@ -10,20 +10,24 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stddef.h>
+#include "libft/mem.h"
 
 void	*ft_memmove(void *dest, const void *src, size_t n)
 {
-	void	*res;
+	unsigned char	*src_ptr;
+	unsigned char	*dest_ptr;
+	void			*res;
 
+	src_ptr = (unsigned char *)src;
 	if (!dest && !src)
 		return (NULL);
 	res = dest;
+	dest_ptr = (unsigned char *)dest;
 	if (dest < src || (unsigned char *)dest >= (unsigned char *)src + n)
 		while (n--)
-			*(unsigned char *)dest++ = *(unsigned char *)src++;
+			*dest_ptr++ = *src_ptr++;
 	else
 		while (n--)
-			*((unsigned char *)dest + n) = *((unsigned char *)src + n);
+			*(dest_ptr + n) = *(src_ptr + n);
 	return (res);
 }
