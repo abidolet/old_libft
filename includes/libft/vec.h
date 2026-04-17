@@ -6,12 +6,12 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 22:30:00 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 02:28:31 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/17 00:10:38 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef VECT_H
-# define VECT_H
+#ifndef VEC_H
+# define VEC_H
 
 # include <stddef.h>
 # include <sys/types.h>

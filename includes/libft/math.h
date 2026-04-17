@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/19 23:51:25 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 00:02:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/17 00:54:53 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,6 @@
 # define MATH_H
 
 # include <sys/types.h>
-
-typedef struct s_vec3
-{
-	double	x;
-	double	y;
-	double	z;
-}	t_vec3;
 
 unsigned char	ft_cabs(char n);
 unsigned short	ft_sabs(short n);
@@ -30,13 +23,16 @@ size_t			ft_zdabs(ssize_t n);
 float			ft_fabs(float n);
 double			ft_dabs(double n);
 char			ft_cclamp(char n, char min, char max);
-unsigned char	ft_ucclamp(unsigned char n, unsigned char min, unsigned char max);
+unsigned char	ft_ucclamp(
+					unsigned char n, unsigned char min, unsigned char max);
 short			ft_sclamp(short n, short min, short max);
-unsigned short	ft_usclamp(unsigned short n, unsigned short min, unsigned short max);
+unsigned short	ft_usclamp(
+					unsigned short n, unsigned short min, unsigned short max);
 int				ft_clamp(int n, int min, int max);
 unsigned int	ft_uclamp(unsigned int n, unsigned int min, unsigned int max);
 long			ft_lclamp(long n, long min, long max);
-unsigned long	ft_luclamp(unsigned long n, unsigned long min, unsigned long max);
+unsigned long	ft_luclamp(
+					unsigned long n, unsigned long min, unsigned long max);
 size_t			ft_zuclamp(size_t n, size_t min, size_t max);
 ssize_t			ft_zdclamp(ssize_t n, ssize_t min, ssize_t max);
 float			ft_fclamp(float n, float min, float max);

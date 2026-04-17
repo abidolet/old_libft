@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/27 13:23:44 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/15 18:33:15 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/17 00:13:15 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,8 @@ typedef struct s_log
 void	ft_log(t_log log, const char *format, ...)
 		__attribute__((format(printf, 2, 3)));
 
-# define LOG(level, ...)	ft_log((t_log){level, __LINE__, __func__, __FILE__}, __VA_ARGS__)
+# define LOG_INIT(level)	(t_log){level, __LINE__, __func__, __FILE__}
+# define LOG(level, ...)	ft_log(LOG_INIT(level), __VA_ARGS__)
 # define DEBUG(...)			LOG(DEBUG_LEVEL, __VA_ARGS__)
 # define INFO(...)			LOG(INFO_LEVEL, __VA_ARGS__)
 # define WARNING(...)		LOG(WARNING_LEVEL, __VA_ARGS__)
