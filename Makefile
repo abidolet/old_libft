@@ -11,7 +11,7 @@ ifeq ($(MODE), debug)
 	CFLAGS := $(CWARNS) -Iincludes -MD -DPRETTY=$(PRETTY) -DLOG_LEVEL=$(LOG_LEVEL) -g3
 endif
 
-VPATH := srcs/algo:srcs/ft_printf:srcs/is:srcs/lst:srcs/math:srcs/mem:srcs/print:srcs/read:srcs/str:srcs/to:srcs/vec
+VPATH := srcs/algo:srcs/ft_printf:srcs/is:srcs/lst:srcs/math:srcs/mem:srcs/node:srcs/print:srcs/rbn:srcs/rbt:srcs/read:srcs/str:srcs/to:srcs/vec
 
 BUILD_DIR := .build-$(MODE)
 
@@ -51,15 +51,6 @@ SRCS_LST :=		ft_lstadd_back.c		\
 				ft_lstreverse.c			\
 				ft_lstsize.c			\
 				ft_lstsort.c			\
-
-SRCS_MEM :=		ft_bzero.c				\
-				ft_calloc.c				\
-				ft_memchr.c				\
-				ft_memcmp.c				\
-				ft_memcpy.c				\
-				ft_memmove.c			\
-				ft_memset.c				\
-				ft_realloc.c			\
 
 SRCS_MATH :=	ft_abs.c				\
 				ft_cabs.c				\
@@ -113,6 +104,19 @@ SRCS_MATH :=	ft_abs.c				\
 				ft_zumax.c				\
 				ft_zumin.c				\
 
+SRCS_MEM :=		ft_bzero.c				\
+				ft_calloc.c				\
+				ft_memchr.c				\
+				ft_memcmp.c				\
+				ft_memcpy.c				\
+				ft_memmove.c			\
+				ft_memset.c				\
+				ft_realloc.c			\
+
+SRCS_NODE :=	ft_nodeis_leaf.c		\
+				ft_nodeis_root.c		\
+				ft_nodenew.c			\
+
 SRCS_PRINT :=	ft_asprintf.c			\
 				ft_dprintf.c			\
 				ft_log.c				\
@@ -128,6 +132,36 @@ SRCS_PRINT :=	ft_asprintf.c			\
 				ft_vprintf.c			\
 				ft_vsnprintf.c			\
 				ft_vsprintf.c			\
+
+SRCS_RBN :=		ft_node_to_rbn.c		\
+				ft_rbnget_grandparent.c	\
+				ft_rbnget_left.c		\
+				ft_rbnget_parent.c		\
+				ft_rbnget_right.c		\
+				ft_rbnget_sibling.c		\
+				ft_rbnget_uncle.c		\
+				ft_rbnis_black.c		\
+				ft_rbnis_leaf.c			\
+				ft_rbnis_left_child.c	\
+				ft_rbnis_line.c			\
+				ft_rbnis_nil.c			\
+				ft_rbnis_red.c			\
+				ft_rbnis_right_child.c	\
+				ft_rbnis_root.c			\
+				ft_rbnis_triangle.c		\
+				ft_rbnnew.c				\
+				ft_rbnrecolor.c			\
+				ft_rbnrotate_left.c		\
+				ft_rbnrotate_right.c	\
+				ft_rbnrotate.c			\
+				ft_rbnset_color.c		\
+				ft_rbnset_data.c		\
+				ft_rbnset_left.c		\
+				ft_rbnset_parent.c		\
+				ft_rbnset_right.c		\
+
+SRCS_RBT :=		ft_rbtinit.c			\
+				ft_rbtnew.c				\
 
 SRCS_STR :=		ft_split.c				\
 				ft_strchr.c				\
@@ -189,7 +223,10 @@ SRCS :=	$(SRCS_ALGO)	\
 		$(SRCS_LST)		\
 		$(SRCS_MATH)	\
 		$(SRCS_MEM)		\
+		$(SRCS_NODE)	\
 		$(SRCS_PRINT)	\
+		$(SRCS_RBN)		\
+		$(SRCS_RBT)		\
 		$(SRCS_STR)		\
 		$(SRCS_TO)		\
 		$(SRCS_VEC)		\
@@ -204,16 +241,16 @@ GREEN 	:= \033[32m
 YELLOW 	:= \033[33m
 BLUE 	:= \033[34m
 
-all: $(BUILD_DIR) $(NAME)
+all: $(NAME)
 
 debug:
 		$(MAKE) MODE=debug
 
+$(NAME): $(BUILD_DIR) $(OBJS)
+		ar rcs $(NAME) $(OBJS)
+
 $(BUILD_DIR):
 		mkdir -p $(BUILD_DIR)
-
-$(NAME): $(OBJS)
-		ar rcs $(NAME) $(OBJS)
 
 $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR)
 		$(CC) $(CFLAGS) -c $< -o $@
