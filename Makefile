@@ -134,6 +134,11 @@ SRCS_PRINT :=	ft_asprintf.c			\
 				ft_vsprintf.c			\
 
 SRCS_RBN :=		ft_node_to_rbn.c		\
+				ft_rbnattach.c			\
+				ft_rbndel.c				\
+				ft_rbndetach.c			\
+				ft_rbnget_color.c		\
+				ft_rbnget_data.c		\
 				ft_rbnget_grandparent.c	\
 				ft_rbnget_left.c		\
 				ft_rbnget_parent.c		\
@@ -151,6 +156,7 @@ SRCS_RBN :=		ft_node_to_rbn.c		\
 				ft_rbnis_triangle.c		\
 				ft_rbnnew.c				\
 				ft_rbnrecolor.c			\
+				ft_rbnreplace.c			\
 				ft_rbnrotate_left.c		\
 				ft_rbnrotate_right.c	\
 				ft_rbnrotate.c			\
@@ -160,8 +166,14 @@ SRCS_RBN :=		ft_node_to_rbn.c		\
 				ft_rbnset_parent.c		\
 				ft_rbnset_right.c		\
 
-SRCS_RBT :=		ft_rbtinit.c			\
+SRCS_RBT :=		ft_rbtclear.c			\
+				ft_rbtfind.c			\
+				ft_rbtinit.c			\
+				ft_rbtinsert.c			\
+				ft_rbtmax.c				\
+				ft_rbtmin.c				\
 				ft_rbtnew.c				\
+				ft_rbtsize.c			\
 
 SRCS_STR :=		ft_split.c				\
 				ft_strchr.c				\

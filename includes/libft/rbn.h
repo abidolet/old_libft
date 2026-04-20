@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 15:48:28 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/19 21:59:13 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/20 18:11:57 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ typedef struct s_rbn
 }	t_rbn;
 
 t_rbn	*ft_rbnnew(t_rbn *nil, void *data);
-void	ft_rbndel(t_rbn *rbn, void (*del)(void *));
+void	ft_rbndel(t_rbn *node, void (*del)(void *));
 bool	ft_rbnis_root(t_rbn *rbn);
 bool	ft_rbnis_leaf(t_rbn *rbn);
 bool	ft_rbnis_nil(t_rbn *rbn);
@@ -49,6 +49,8 @@ bool	ft_rbnis_line(t_rbn *rbn);
 t_rbn	*ft_rbnget_left(t_rbn *rbn);
 t_rbn	*ft_rbnget_right(t_rbn *rbn);
 t_rbn	*ft_rbnget_parent(t_rbn *rbn);
+void	*ft_rbnget_data(t_rbn *rbn);
+t_color	ft_rbnget_color(t_rbn *rbn);
 t_rbn	*ft_rbnget_grandparent(t_rbn *rbn);
 t_rbn	*ft_rbnget_sibling(t_rbn *rbn);
 t_rbn	*ft_rbnget_uncle(t_rbn *rbn);
@@ -62,5 +64,8 @@ void	ft_rbnrotate_left(t_rbn **root, t_rbn *node);
 void	ft_rbnrotate_right(t_rbn **root, t_rbn *node);
 t_rbn	*ft_node_to_rbn(t_node *node);
 void	ft_rbnrecolor(t_rbn *rbn);
+void	ft_rbnattach(t_rbn *parent, t_rbn *child, t_side side);
+void	ft_rbndetach(t_rbn *node, t_rbn *nil);
+void	ft_rbnreplace(t_rbn *old, t_rbn *new);
 
 #endif

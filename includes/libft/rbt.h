@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 18:29:03 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/19 21:35:00 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/20 18:07:25 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,12 @@ t_rbt	*ft_rbtnew(
 			int (*cmp)(const void *, const void *), void (*del)(void *));
 void	ft_rbtinit(t_rbt *tree, t_rbn *nil,
 			int (*cmp)(const void *, const void *), void (*del)(void *));
-void	ft_rbtattach(t_rbt *tree, t_rbn *node, t_rbn *pos);
-void	ft_rbtdetach(t_rbt *tree, t_rbn *node, t_rbn *pos);
 void	ft_rbtclear(t_rbt *tree);
 void	ft_rbtinsert(t_rbt *rbt, void *data);
 void	ft_rbtdelete(t_rbt *tree, void *data);
+t_rbn	*ft_rbtfind(t_rbt *tree, const void *data);
 void	*ft_rbtmin(t_rbt *tree);
 void	*ft_rbtmax(t_rbt *tree);
-t_rbn	*ft_rbtfind(t_rbt *tree, const void *data);
+size_t	ft_rbtsize(t_rbt *tree);
 
 #endif

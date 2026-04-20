@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:54:22 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/18 16:54:23 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/20 09:12:17 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,5 @@
 
 t_rbn	*ft_node_to_rbn(t_node *node)
 {
-	return ((t_rbn *)((char *)node - (size_t) &((t_rbn *)0)->node));
+	return ((t_rbn *)((char *)node - (char *)&((t_rbn *)0)->node));
 }

@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 15:58:14 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/19 22:00:59 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/20 18:51:50 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,23 +48,56 @@ static void	fixup(t_rbt *rbt, t_rbn **node, t_side side)
 	}
 }
 
+static void	attach_to_tree(t_rbt *rbt, t_rbn *new)
+{
+	t_rbn	*current;
+	t_rbn	*parent;
+	int		cmp;
+
+	current = rbt->root;
+	parent = rbt->nil;
+	while (current != rbt->nil)
+	{
+		parent = current;
+		cmp = rbt->cmp(ft_rbnget_data(new), ft_rbnget_data(current));
+		if (cmp < 0)
+			current = ft_rbnget_left(current);
+		else
+			current = ft_rbnget_right(current);
+	}
+	if (parent == rbt->nil)
+		rbt->root = new;
+	else if (cmp < 0)
+		ft_rbnattach(parent, new, LEFT);
+	else
+		ft_rbnattach(parent, new, RIGHT);
+}
+
 void	ft_rbtinsert(t_rbt *rbt, void *data)
 {
-	t_rbn	*node;
+	t_rbn	*pos;
+	t_rbn	*new;
 
-	node = ft_rbn_new(rbt->nil, data);
-	if (!node)
+	pos = ft_rbtfind(rbt, data);
+	if (!ft_rbnis_nil(pos))
+	{
+		ft_rbnset_data(pos, data);
+		return ;
+	}
+	new = ft_rbnnew(rbt->nil, data);
+	if (!new)
 	{
 		ft_rbtclear(rbt);
 		return ;
 	}
-	ft_rbt_attach(rbt, node, ft_rbtfind(rbt, data));
-	while (!ft_rbnis_root(node) && ft_rbnis_red(ft_rbnget_parent(node)))
+	attach_to_tree(rbt, new);
+	while (!ft_rbnis_root(new) && ft_rbnis_red(ft_rbnget_parent(new)))
 	{
-		if (ft_rbnis_left_child(ft_rbnget_parent(node)))
-			fixup(rbt, &node, LEFT);
+		if (ft_rbnis_left_child(ft_rbnget_parent(new)))
+			fixup(rbt, &new, LEFT);
 		else
-			fixup(rbt, &node, RIGHT);
+			fixup(rbt, &new, RIGHT);
 	}
 	ft_rbnset_color(rbt->root, BLACK);
+	rbt->size++;
 }
