@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/16 02:17:56 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 02:44:30 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/22 09:37:03 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_veciter(t_vector *vec, void (*f)(void *))
 	char	*data;
 	size_t	i;
 
-	if (!f)
+	if (!vec || !f)
 		return ;
 	data = (char *)vec->data;
 	i = 0;

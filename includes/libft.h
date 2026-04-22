@@ -21,7 +21,9 @@
 # include "libft/mem.h"
 # include "libft/print.h"
 # include "libft/read.h"
+# include "libft/set.h"
 # include "libft/str.h"
 # include "libft/to.h"
+# include "libft/vec.h"
 
 #endif

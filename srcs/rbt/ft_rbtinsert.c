@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 15:58:14 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/20 18:51:50 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/22 08:52:20 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	update_relatives(t_rbn *node, t_rbn **parent, t_rbn **grandparent,
 	*uncle = ft_rbnget_uncle(node);
 }
 
-static void	fixup(t_rbt *rbt, t_rbn **node, t_side side)
+static void	fixup(t_rbt *tree, t_rbn **node, t_side side)
 {
 	t_rbn	*parent;
 	t_rbn	*grandparent;
@@ -29,8 +29,8 @@ static void	fixup(t_rbt *rbt, t_rbn **node, t_side side)
 	update_relatives(*node, &parent, &grandparent, &uncle);
 	if (ft_rbnis_red(uncle))
 	{
-		ft_rbnset_color(parent, BLACK);
-		ft_rbnset_color(grandparent, RED);
+		ft_rbnset_color(parent, B);
+		ft_rbnset_color(grandparent, R);
 		ft_rbnrecolor(uncle);
 		*node = grandparent;
 	}
@@ -39,65 +39,75 @@ static void	fixup(t_rbt *rbt, t_rbn **node, t_side side)
 		if (ft_rbnis_triangle(*node))
 		{
 			*node = parent;
-			ft_rbnrotate(&rbt->root, *node, side);
+			ft_rbnrotate(&tree->root, *node, side);
 			update_relatives(*node, &parent, &grandparent, &uncle);
 		}
-		ft_rbnset_color(parent, BLACK);
-		ft_rbnset_color(grandparent, RED);
-		ft_rbnrotate(&rbt->root, grandparent, !side);
+		ft_rbnset_color(parent, B);
+		ft_rbnset_color(grandparent, R);
+		ft_rbnrotate(&tree->root, grandparent, !side);
 	}
 }
 
-static void	attach_to_tree(t_rbt *rbt, t_rbn *new)
+static void	find_pos(t_rbt *tree, void *data, t_rbn **current, t_rbn **parent)
 {
-	t_rbn	*current;
-	t_rbn	*parent;
 	int		cmp;
 
-	current = rbt->root;
-	parent = rbt->nil;
-	while (current != rbt->nil)
+	*current = tree->root;
+	*parent = tree->nil;
+	while (*current != tree->nil)
 	{
-		parent = current;
-		cmp = rbt->cmp(ft_rbnget_data(new), ft_rbnget_data(current));
-		if (cmp < 0)
-			current = ft_rbnget_left(current);
+		*parent = *current;
+		cmp = tree->cmp(data, ft_rbnget_data(*current));
+		if (cmp == 0)
+			break ;
+		else if (cmp < 0)
+			*current = ft_rbnget_left(*current);
 		else
-			current = ft_rbnget_right(current);
+			*current = ft_rbnget_right(*current);
 	}
-	if (parent == rbt->nil)
-		rbt->root = new;
-	else if (cmp < 0)
+}
+
+static t_rbn	*attach_to_tree(t_rbt *tree, void *data)
+{
+	t_rbn	*new;
+	t_rbn	*current;
+	t_rbn	*parent;
+
+	find_pos(tree, data, &current, &parent);
+	if (current != tree->nil)
+	{
+		ft_rbnset_data(current, data);
+		return (tree->nil);
+	}
+	new = ft_rbnnew(tree->nil, data);
+	if (!new)
+	{
+		ft_rbtclear(tree);
+		return (tree->nil);
+	}
+	if (parent == tree->nil)
+		tree->root = new;
+	else if (tree->cmp(data, ft_rbnget_data(parent)) < 0)
 		ft_rbnattach(parent, new, LEFT);
 	else
 		ft_rbnattach(parent, new, RIGHT);
+	return (new);
 }
 
-void	ft_rbtinsert(t_rbt *rbt, void *data)
+void	ft_rbtinsert(t_rbt *tree, void *data)
 {
-	t_rbn	*pos;
 	t_rbn	*new;
 
-	pos = ft_rbtfind(rbt, data);
-	if (!ft_rbnis_nil(pos))
-	{
-		ft_rbnset_data(pos, data);
+	new = attach_to_tree(tree, data);
+	if (new == tree->nil)
 		return ;
-	}
-	new = ft_rbnnew(rbt->nil, data);
-	if (!new)
-	{
-		ft_rbtclear(rbt);
-		return ;
-	}
-	attach_to_tree(rbt, new);
 	while (!ft_rbnis_root(new) && ft_rbnis_red(ft_rbnget_parent(new)))
 	{
 		if (ft_rbnis_left_child(ft_rbnget_parent(new)))
-			fixup(rbt, &new, LEFT);
+			fixup(tree, &new, LEFT);
 		else
-			fixup(rbt, &new, RIGHT);
+			fixup(tree, &new, RIGHT);
 	}
-	ft_rbnset_color(rbt->root, BLACK);
-	rbt->size++;
+	ft_rbnset_color(tree->root, B);
+	tree->size++;
 }

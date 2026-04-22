@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:47:38 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/18 16:48:05 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/22 08:52:55 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,5 @@
 
 bool	ft_rbnis_black(t_rbn *rbn)
 {
-	return (rbn->color == BLACK);
+	return (rbn->color == B);
 }

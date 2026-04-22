@@ -26,6 +26,6 @@ t_rbn	*ft_rbnnew(t_rbn *nil, void *data)
 	rbn->node.right = &nil->node;
 	rbn->node.parent = &nil->node;
 	rbn->data = data;
-	rbn->color = RED;
+	rbn->color = R;
 	return (rbn);
 }

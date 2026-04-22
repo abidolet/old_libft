@@ -6,14 +6,14 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 18:04:31 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/20 18:53:09 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/21 10:20:22 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbn.h"
 #include <stdlib.h>
 
-void	ft_rbnreplace(t_rbn *old, t_rbn *new)
+void	ft_rbnreplace(t_rbn *old, t_rbn *new, void (*del)(void *))
 {
 	t_rbn	*parent;
 
@@ -27,5 +27,6 @@ void	ft_rbnreplace(t_rbn *old, t_rbn *new)
 		else
 			ft_rbnset_right(parent, new);
 	}
-	free(old);
+	if (!ft_rbnis_nil(new))
+		ft_rbndel(old, del);
 }

@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 15:48:28 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/20 18:11:57 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/22 08:51:41 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ typedef enum e_side
 
 typedef enum e_color
 {
-	RED = 0,
-	BLACK
+	R = 0,
+	B
 }	t_color;
 
 typedef struct s_rbn
@@ -37,6 +37,7 @@ typedef struct s_rbn
 
 t_rbn	*ft_rbnnew(t_rbn *nil, void *data);
 void	ft_rbndel(t_rbn *node, void (*del)(void *));
+void	ft_rbnclear(t_rbn *node, void (*del)(void *));
 bool	ft_rbnis_root(t_rbn *rbn);
 bool	ft_rbnis_leaf(t_rbn *rbn);
 bool	ft_rbnis_nil(t_rbn *rbn);
@@ -66,6 +67,9 @@ t_rbn	*ft_node_to_rbn(t_node *node);
 void	ft_rbnrecolor(t_rbn *rbn);
 void	ft_rbnattach(t_rbn *parent, t_rbn *child, t_side side);
 void	ft_rbndetach(t_rbn *node, t_rbn *nil);
-void	ft_rbnreplace(t_rbn *old, t_rbn *new);
+void	ft_rbnreplace(t_rbn *old, t_rbn *new, void (*del)(void *));
+t_rbn	*ft_rbnmin(t_rbn *node);
+t_rbn	*ft_rbnmax(t_rbn *node);
+t_rbn	*ft_rbnnext(t_rbn *node);
 
 #endif

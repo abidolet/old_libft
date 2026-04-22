@@ -11,7 +11,22 @@ ifeq ($(MODE), debug)
 	CFLAGS := $(CWARNS) -Iincludes -MD -DPRETTY=$(PRETTY) -DLOG_LEVEL=$(LOG_LEVEL) -g3
 endif
 
-VPATH := srcs/algo:srcs/ft_printf:srcs/is:srcs/lst:srcs/math:srcs/mem:srcs/node:srcs/print:srcs/rbn:srcs/rbt:srcs/read:srcs/str:srcs/to:srcs/vec
+VPATH :=	srcs/algo		\
+			:srcs/ft_printf	\
+			:srcs/is		\
+			:srcs/lst		\
+			:srcs/map		\
+			:srcs/math		\
+			:srcs/mem		\
+			:srcs/node		\
+			:srcs/print		\
+			:srcs/rbn		\
+			:srcs/rbt		\
+			:srcs/read		\
+			:srcs/set		\
+			:srcs/str		\
+			:srcs/to		\
+			:srcs/vec		\
 
 BUILD_DIR := .build-$(MODE)
 
@@ -51,6 +66,17 @@ SRCS_LST :=		ft_lstadd_back.c		\
 				ft_lstreverse.c			\
 				ft_lstsize.c			\
 				ft_lstsort.c			\
+
+SRCS_MAP :=		ft_mapat.c				\
+				ft_mapclear.c			\
+				ft_mapcontains.c		\
+				ft_mapempty.c			\
+				ft_maperase.c			\
+				ft_mapfind.c			\
+				ft_mapinsert.c			\
+				ft_mapiter.c			\
+				ft_mapnew.c				\
+				ft_mapsize.c			\
 
 SRCS_MATH :=	ft_abs.c				\
 				ft_cabs.c				\
@@ -135,6 +161,7 @@ SRCS_PRINT :=	ft_asprintf.c			\
 
 SRCS_RBN :=		ft_node_to_rbn.c		\
 				ft_rbnattach.c			\
+				ft_rbnclear.c			\
 				ft_rbndel.c				\
 				ft_rbndetach.c			\
 				ft_rbnget_color.c		\
@@ -154,7 +181,10 @@ SRCS_RBN :=		ft_node_to_rbn.c		\
 				ft_rbnis_right_child.c	\
 				ft_rbnis_root.c			\
 				ft_rbnis_triangle.c		\
+				ft_rbnmax.c				\
+				ft_rbnmin.c				\
 				ft_rbnnew.c				\
+				ft_rbnnext.c			\
 				ft_rbnrecolor.c			\
 				ft_rbnreplace.c			\
 				ft_rbnrotate_left.c		\
@@ -166,14 +196,32 @@ SRCS_RBN :=		ft_node_to_rbn.c		\
 				ft_rbnset_parent.c		\
 				ft_rbnset_right.c		\
 
-SRCS_RBT :=		ft_rbtclear.c			\
+SRCS_RBT :=		ft_rbtat.c				\
+				ft_rbtclear.c			\
+				ft_rbtdelete.c			\
 				ft_rbtfind.c			\
 				ft_rbtinit.c			\
 				ft_rbtinsert.c			\
+				ft_rbtiter.c			\
 				ft_rbtmax.c				\
 				ft_rbtmin.c				\
 				ft_rbtnew.c				\
+				ft_rbtempty.c			\
 				ft_rbtsize.c			\
+				ft_rbterase.c			\
+
+SRCS_SET := 	ft_setat.c				\
+				ft_setback.c			\
+				ft_setclear.c			\
+				ft_setcontains.c		\
+				ft_setempty.c			\
+				ft_seterase.c			\
+				ft_setfind.c			\
+				ft_setfront.c			\
+				ft_setinsert.c			\
+				ft_setiter.c			\
+				ft_setnew.c				\
+				ft_setsize.c			\
 
 SRCS_STR :=		ft_split.c				\
 				ft_strchr.c				\
@@ -230,15 +278,17 @@ SRCS_VEC :=		ft_vecassign.c			\
 
 SRCS :=	$(SRCS_ALGO)	\
 		$(SRCS_PRINTF)	\
-		$(SRCS_READ)	\
 		$(SRCS_IS)		\
 		$(SRCS_LST)		\
+		$(SRCS_MAP)		\
 		$(SRCS_MATH)	\
 		$(SRCS_MEM)		\
 		$(SRCS_NODE)	\
 		$(SRCS_PRINT)	\
 		$(SRCS_RBN)		\
 		$(SRCS_RBT)		\
+		$(SRCS_READ)	\
+		$(SRCS_SET)		\
 		$(SRCS_STR)		\
 		$(SRCS_TO)		\
 		$(SRCS_VEC)		\

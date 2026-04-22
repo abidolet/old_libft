@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 18:41:29 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/19 18:18:15 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/22 09:16:49 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,13 @@ void	ft_rbtinit(t_rbt *tree, t_rbn *nil,
 {
 	if (!tree || !nil)
 		return ;
-	tree->nil->node.left = &tree->nil->node;
-	tree->nil->node.right = &tree->nil->node;
-	tree->nil->node.parent = &tree->nil->node;
-	tree->nil->data = NULL;
-	tree->nil->color = BLACK;
-	tree->root = tree->nil;
+	nil->node.left = &nil->node;
+	nil->node.right = &nil->node;
+	nil->node.parent = &nil->node;
+	nil->data = NULL;
+	nil->color = B;
+	tree->nil = nil;
+	tree->root = nil;
 	tree->size = 0;
 	tree->cmp = cmp;
 	tree->del = del;
