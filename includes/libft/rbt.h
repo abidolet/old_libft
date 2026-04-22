@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 18:29:03 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 12:25:47 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/22 14:07:04 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,5 +39,6 @@ size_t	ft_rbtsize(t_rbt *tree);
 bool	ft_rbtempty(t_rbt *tree);
 void	ft_rbtiter(t_rbt *tree, void (*f)(void *));
 t_rbn	*ft_rbtat(t_rbt *tree, size_t index);
+void	ft_rbttransplant(t_rbt *tree, t_rbn *old, t_rbn *new);
 
 #endif

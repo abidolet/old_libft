@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 15:58:14 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 08:52:20 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/22 17:18:37 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ static t_rbn	*attach_to_tree(t_rbt *tree, void *data)
 		ft_rbtclear(tree);
 		return (tree->nil);
 	}
-	if (parent == tree->nil)
+	if (ft_rbnis_nil(parent))
 		tree->root = new;
 	else if (tree->cmp(data, ft_rbnget_data(parent)) < 0)
 		ft_rbnattach(parent, new, LEFT);
@@ -99,7 +99,7 @@ void	ft_rbtinsert(t_rbt *tree, void *data)
 	t_rbn	*new;
 
 	new = attach_to_tree(tree, data);
-	if (new == tree->nil)
+	if (ft_rbnis_nil(new))
 		return ;
 	while (!ft_rbnis_root(new) && ft_rbnis_red(ft_rbnget_parent(new)))
 	{

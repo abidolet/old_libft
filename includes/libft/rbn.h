@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 15:48:28 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 08:51:41 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/22 16:21:36 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ t_rbn	*ft_rbnget_right(t_rbn *rbn);
 t_rbn	*ft_rbnget_parent(t_rbn *rbn);
 void	*ft_rbnget_data(t_rbn *rbn);
 t_color	ft_rbnget_color(t_rbn *rbn);
+t_rbn	*ft_rbnget_child(t_rbn *node, t_side side);
 t_rbn	*ft_rbnget_grandparent(t_rbn *rbn);
 t_rbn	*ft_rbnget_sibling(t_rbn *rbn);
 t_rbn	*ft_rbnget_uncle(t_rbn *rbn);

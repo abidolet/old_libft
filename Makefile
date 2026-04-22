@@ -164,6 +164,7 @@ SRCS_RBN :=		ft_node_to_rbn.c		\
 				ft_rbnclear.c			\
 				ft_rbndel.c				\
 				ft_rbndetach.c			\
+				ft_rbnget_child.c		\
 				ft_rbnget_color.c		\
 				ft_rbnget_data.c		\
 				ft_rbnget_grandparent.c	\
@@ -199,6 +200,8 @@ SRCS_RBN :=		ft_node_to_rbn.c		\
 SRCS_RBT :=		ft_rbtat.c				\
 				ft_rbtclear.c			\
 				ft_rbtdelete.c			\
+				ft_rbtempty.c			\
+				ft_rbterase.c			\
 				ft_rbtfind.c			\
 				ft_rbtinit.c			\
 				ft_rbtinsert.c			\
@@ -206,9 +209,8 @@ SRCS_RBT :=		ft_rbtat.c				\
 				ft_rbtmax.c				\
 				ft_rbtmin.c				\
 				ft_rbtnew.c				\
-				ft_rbtempty.c			\
 				ft_rbtsize.c			\
-				ft_rbterase.c			\
+				ft_rbttransplant.c		\
 
 SRCS_SET := 	ft_setat.c				\
 				ft_setback.c			\
