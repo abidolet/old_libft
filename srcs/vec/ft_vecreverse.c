@@ -15,18 +15,13 @@
 
 void	ft_vecreverse(t_vector *vec)
 {
-	size_t	i;
-	size_t	j;
-
-	if (!vec || vec->size <= 1)
+	if (!vec || !vec->data || vec->size <= 1)
 		return ;
-	i = 0;
-	j = vec->size - 1;
-	while (i < j)
+	ft_reverse((t_algo)
 	{
-		ft_swap((char *)vec->data + i * vec->elt_size,
-			(char *)vec->data + j * vec->elt_size, vec->elt_size);
-		i++;
-		j--;
-	}
+		vec->data,
+		vec->size,
+		vec->elt_size,
+		NULL
+	}, 0, vec->size - 1);
 }

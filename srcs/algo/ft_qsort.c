@@ -6,37 +6,57 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 17:14:14 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/15 17:28:05 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 10:18:18 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/algo.h"
 
-void	ft_qsort(
-	void *base, size_t n, size_t size, int (*cmp)(const void *, const void *))
+static void	partition(
+	t_algo algo, size_t *i, size_t *j, char **base_ptr)
+{
+	char	*pivot;
+
+	pivot = *base_ptr + (algo.n / 2) * algo.size;
+	*base_ptr = (char *)algo.base;
+	pivot = *base_ptr + (algo.n / 2) * algo.size;
+	*i = 0;
+	*j = algo.n - 1;
+	while (*i <= *j)
+	{
+		while (algo.cmp(base_ptr + *i * algo.size, pivot) < 0)
+			(*i)++;
+		while (algo.cmp(base_ptr + *j * algo.size, pivot) > 0)
+			(*j)--;
+		if (*i <= *j)
+		{
+			ft_swap(base_ptr + algo.size * *i, base_ptr + algo.size * *j,
+				algo.size);
+			(*i)++;
+			(*j)--;
+		}
+	}
+}
+
+void	ft_qsort(t_algo algo)
 {
 	char	*base_ptr;
-	char	*pivot;
 	size_t	i;
 	size_t	j;
 
-	if (!base || size == 0 || n <= 1 || !cmp)
+	if (!algo.base || algo.size == 0 || algo.n <= 1 || !algo.cmp)
 		return ;
-	base_ptr = (char *)base;
-	pivot = base_ptr + (n / 2) * size;
-	i = 0;
-	j = n - 1;
-	while (i <= j)
-	{
-		while (cmp(base_ptr + i * size, pivot) < 0)
-			i++;
-		while (cmp(base_ptr + j * size, pivot) > 0)
-			j--;
-		if (i <= j)
-			ft_swap(base_ptr + size * i++, base_ptr + size * j--, size);
-	}
+	partition(algo, &i, &j, &base_ptr);
 	if (j > 0)
-		ft_qsort(base_ptr, j + 1, size, cmp);
-	if (i < n)
-		ft_qsort(base_ptr + i * size, n - i, size, cmp);
+	{
+		algo.base = base_ptr;
+		algo.n = j + 1;
+		ft_qsort(algo);
+	}
+	if (i < algo.n)
+	{
+		algo.base = base_ptr + i * algo.size;
+		algo.n = algo.n - i;
+		ft_qsort(algo);
+	}
 }

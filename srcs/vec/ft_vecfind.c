@@ -11,22 +11,18 @@
 /* ************************************************************************** */
 
 #include "libft/vec.h"
+#include "libft/algo.h"
 
 ssize_t	ft_vecfind(t_vector *vec, const void *key,
 	int (*cmp)(const void *, const void *))
 {
-	size_t		i;
-	const char	*data;
-
 	if (!vec || !key || !cmp)
 		return (-1);
-	data = (const char *)vec->data;
-	i = 0;
-	while (i < vec->size)
+	return (ft_linear_search((t_algo)
 	{
-		if (!cmp(data + i * vec->elt_size, key))
-			return ((ssize_t)i);
-		i++;
-	}
-	return (-1);
+		vec->data,
+		vec->size,
+		vec->elt_size,
+		cmp
+	}, key));
 }

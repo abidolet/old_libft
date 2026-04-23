@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/10 22:30:00 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 09:34:02 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 11:26:50 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ t_vector	*ft_vecclone(t_vector *vec);
 bool		ft_vecempty(t_vector *vec);
 void		*ft_vecend(t_vector *vec);
 void		ft_vecerase(t_vector *vec, size_t index);
+ssize_t		ft_vecfind_sorted(t_vector *vec, const void *key,
+				int (*cmp)(const void *, const void *));
 ssize_t		ft_vecfind(t_vector *vec, const void *key,
 				int (*cmp)(const void *, const void *));
 void		*ft_vecfront(t_vector *vec);
@@ -49,8 +51,10 @@ void		ft_vecremove_if(t_vector *vec, int (*cmp)(void *));
 void		ft_vecreserve(t_vector *vec, size_t new_capacity);
 void		ft_vecresize(t_vector *vec, size_t new_size);
 void		ft_vecreverse(t_vector *vec);
+void		ft_vecrotate(t_vector *vec, size_t k, int direction);
 void		ft_vecshrink_to_fit(t_vector *vec);
 size_t		ft_vecsize(t_vector *vec);
 void		ft_vecsort(t_vector *vec, int (*cmp)(const void *, const void *));
+void		ft_vecunique(t_vector *vec, int (*cmp)(const void *, const void *));
 
 #endif

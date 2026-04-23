@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:46:35 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 17:55:01 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 08:29:11 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,4 +121,5 @@ void	ft_rbterase(t_rbt *tree, t_rbn *z)
 	ft_rbndel(z, tree->del);
 	if (original_color == B)
 		fixup(&tree->root, x);
+	tree->size--;
 }

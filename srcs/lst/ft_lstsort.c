@@ -6,30 +6,63 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 01:00:17 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 01:29:05 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 09:00:45 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/lst.h"
 
-t_list	*ft_lstsort(t_list *lst, int (*cmp)(void *, void *))
+static t_list	*merge(t_list *a, t_list *b, int (*cmp)(void *, void *))
 {
 	t_list	*res;
-	t_list	*current;
-	t_list	**insert;
 
-	if (!lst || !cmp)
-		return (lst);
-	res = NULL;
-	while (lst)
+	if (!a)
+		return (b);
+	else if (!b)
+		return (a);
+	if (cmp(a->content, b->content) <= 0)
 	{
-		current = lst;
-		lst = lst->next;
-		insert = &res;
-		while (*insert && cmp(current->content, (*insert)->content) > 0)
-			insert = &(*insert)->next;
-		current->next = *insert;
-		*insert = current;
+		res = a;
+		res->next = merge(a->next, b, cmp);
+	}
+	else
+	{
+		res = b;
+		res->next = merge(a, b->next, cmp);
 	}
 	return (res);
+}
+
+static void	split(t_list *lst, t_list **front, t_list **back)
+{
+	t_list	*slow;
+	t_list	*fast;
+
+	slow = lst;
+	fast = lst->next;
+	while (fast)
+	{
+		fast = fast->next;
+		if (fast)
+		{
+			slow = slow->next;
+			fast = fast->next;
+		}
+	}
+	*front = lst;
+	*back = slow->next;
+	slow->next = NULL;
+}
+
+void	ft_lstsort(t_list **lst, int (*cmp)(void *, void *))
+{
+	t_list	*a;
+	t_list	*b;
+
+	if (!lst || !cmp || ft_lstsize(*lst) < 2)
+		return ;
+	split(*lst, &a, &b);
+	ft_lstsort(&a, cmp);
+	ft_lstsort(&b, cmp);
+	*lst = merge(a, b, cmp);
 }

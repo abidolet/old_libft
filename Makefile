@@ -30,8 +30,13 @@ VPATH :=	srcs/algo		\
 
 BUILD_DIR := .build-$(MODE)
 
-SRCS_ALGO :=	ft_qsort.c				\
+SRCS_ALGO :=	ft_binary_search.c		\
+				ft_linear_search.c		\
+				ft_qsort.c				\
+				ft_reverse.c			\
+				ft_rotate.c				\
 				ft_swap.c				\
+				ft_unique.c				\
 
 SRCS_PRINTF :=	run.c					\
 
@@ -260,6 +265,7 @@ SRCS_VEC :=		ft_vecassign.c			\
 				ft_vecempty.c			\
 				ft_vecend.c				\
 				ft_vecerase.c			\
+				ft_vecfind_sorted.c		\
 				ft_vecfind.c			\
 				ft_vecfront.c			\
 				ft_vecinit.c			\
@@ -274,9 +280,11 @@ SRCS_VEC :=		ft_vecassign.c			\
 				ft_vecreserve.c			\
 				ft_vecresize.c			\
 				ft_vecreverse.c			\
+				ft_vecrotate.c			\
 				ft_vecshrink_to_fit.c	\
 				ft_vecsize.c			\
 				ft_vecsort.c			\
+				ft_vecunique.c			\
 
 SRCS :=	$(SRCS_ALGO)	\
 		$(SRCS_PRINTF)	\

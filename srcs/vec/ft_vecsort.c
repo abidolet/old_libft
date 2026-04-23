@@ -15,6 +15,13 @@
 
 void	ft_vecsort(t_vector *vec, int (*cmp)(const void *, const void *))
 {
-	if (vec && cmp)
-		ft_qsort(vec->data, vec->size, vec->elt_size, cmp);
+	if (!vec || !cmp)
+		return ;
+	ft_qsort((t_algo)
+	{
+		.base = vec->data,
+		.n = vec->size,
+		.size = vec->elt_size,
+		.cmp = cmp
+	});
 }

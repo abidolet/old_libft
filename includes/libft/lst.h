@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 21:58:44 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/15 17:40:59 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 08:57:16 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,6 @@ void	ft_lstremove_if(
 			t_list **lst, int (*cmp)(void *), void (*free_fct)(void *));
 t_list	*ft_lstreverse(t_list *lst);
 size_t	ft_lstsize(t_list *lst);
-t_list	*ft_lstsort(t_list *lst, int (*cmp)(void *, void *));
+void	ft_lstsort(t_list **lst, int (*cmp)(void *, void *));
 
 #endif
