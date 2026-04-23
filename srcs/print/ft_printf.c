@@ -3,15 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/22 00:38:45 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:40:14 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
+/**
+ * @brief Prints formatted output to stdout.
+ * 
+ * @param format The format string.
+ * @return The number of characters printed.
+ */
 int	ft_printf(const char *format, ...)
 {
 	va_list	ap;

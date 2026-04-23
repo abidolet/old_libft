@@ -12,6 +12,12 @@
 
 #include "libft/is.h"
 
+/**
+ * @brief Checks if a character is a space character.
+ * 
+ * @param c The character to check.
+ * @return true if the character is a space character, false otherwise.
+ */
 bool	ft_isspace(char c)
 {
 	return (c == ' ' || (c >= 9 && c <= 13));

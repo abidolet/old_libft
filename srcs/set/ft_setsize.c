@@ -6,12 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:30:31 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/21 19:34:30 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:27:12 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/set.h"
 
+/**
+ * @brief Returns the number of elements in the set.
+ * 
+ * @param set The set to evaluate.
+ * @return The number of elements in the set.
+ */
 size_t	ft_setsize(t_set *set)
 {
 	if (!set || !set->tree)

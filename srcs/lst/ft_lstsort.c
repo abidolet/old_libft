@@ -6,12 +6,20 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 01:00:17 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 09:00:45 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:27:11 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/lst.h"
 
+/**
+ * @brief Helper function to merge two sorted lists.
+ * @internal
+ * @param a The first sorted list.
+ * @param b The second sorted list.
+ * @param cmp The comparison function to determine the order.
+ * @return t_list* Returns the combined sorted list.
+ */
 static t_list	*merge(t_list *a, t_list *b, int (*cmp)(void *, void *))
 {
 	t_list	*res;

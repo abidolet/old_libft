@@ -6,12 +6,19 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 10:20:47 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 11:06:41 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 17:57:46 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/algo.h"
 
+/**
+ * @brief Performs a linear search on an array.
+ * 
+ * @param algo	Struct containing the array information and comparison function.
+ * @param key	The value to search for.
+ * @return ssize_t The index of the found element, or -1 if not found.
+ */
 ssize_t	ft_linear_search(t_algo algo, const void *key)
 {
 	size_t	i;

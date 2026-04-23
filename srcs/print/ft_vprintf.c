@@ -3,15 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   ft_vprintf.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 15:15:44 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:32:53 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/print.h"
 
+/**
+ * @brief Write formatted output to stdout using a va_list
+ * 
+ * @param str Format string
+ * @param ap Variadic argument list
+ * @return Number of characters printed, or -1 on error
+ */
 int	ft_vprintf(const char *str, va_list ap)
 {
 	return (ft_vdprintf(1, str, ap));

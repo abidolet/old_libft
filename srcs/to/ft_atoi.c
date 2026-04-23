@@ -6,13 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 17:12:57 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/15 18:01:07 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:27:12 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/to.h"
 #include "libft/is.h"
 
+/**
+ * @brief Convert a string to an integer.
+ * @param nptr The string to convert.
+ * @return The converted integer, or -1 on error.
+ */
 int	ft_atoi(const char *nptr)
 {
 	long long	res;

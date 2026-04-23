@@ -13,6 +13,11 @@
 #include "libft/to.h"
 #include <stdlib.h>
 
+/**
+ * @brief Convert an integer to a string.
+ * @param n ...
+ * @return A newly allocated string representing the integer.
+ */
 char	*ft_itoa(int n)
 {
 	long	nb;

@@ -6,12 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 16:47:38 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 08:52:55 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:34:52 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbn.h"
 
+/**
+ * @brief Checks if a red-black tree node is black.
+ * 
+ * @param rbn Pointer to the red-black tree node.
+ * @return True if black, otherwise false.
+ */
 bool	ft_rbnis_black(t_rbn *rbn)
 {
 	return (rbn->color == B);

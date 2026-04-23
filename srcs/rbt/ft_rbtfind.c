@@ -6,12 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 19:03:26 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/19 19:54:13 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbt.h"
 
+/**
+ * @brief [Desc]
+ * 
+ * @param [param] [Desc]
+ * @return [Return]
+ */
 t_rbn	*ft_rbtfind(t_rbt *tree, const void *data)
 {
 	t_rbn	*current;

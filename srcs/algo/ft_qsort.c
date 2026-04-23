@@ -6,31 +6,38 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/08 17:14:14 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 10:18:18 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:04:17 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/algo.h"
 
+/**
+ * @brief Partitions the array using Hoare's scheme.
+ * @internal
+ * @param algo	Struct containing the array information and comparison function.
+ * @param i 	Pointer to the index for the left partition.
+ * @param j		Pointer to the index for the right partition.
+ * @param base	Pointer to the base of the array.
+ */
 static void	partition(
-	t_algo algo, size_t *i, size_t *j, char **base_ptr)
+	t_algo algo, size_t *i, size_t *j, char **base)
 {
 	char	*pivot;
 
-	pivot = *base_ptr + (algo.n / 2) * algo.size;
-	*base_ptr = (char *)algo.base;
-	pivot = *base_ptr + (algo.n / 2) * algo.size;
+	*base = (char *)algo.base;
+	pivot = *base + (algo.n / 2) * algo.size;
 	*i = 0;
 	*j = algo.n - 1;
 	while (*i <= *j)
 	{
-		while (algo.cmp(base_ptr + *i * algo.size, pivot) < 0)
+		while (algo.cmp(base + *i * algo.size, pivot) < 0)
 			(*i)++;
-		while (algo.cmp(base_ptr + *j * algo.size, pivot) > 0)
+		while (algo.cmp(base + *j * algo.size, pivot) > 0)
 			(*j)--;
 		if (*i <= *j)
 		{
-			ft_swap(base_ptr + algo.size * *i, base_ptr + algo.size * *j,
+			ft_swap(base + algo.size * *i, base + algo.size * *j,
 				algo.size);
 			(*i)++;
 			(*j)--;
@@ -38,6 +45,11 @@ static void	partition(
 	}
 }
 
+/**
+ * @brief Sorts an array using the quicksort algorithm.
+ * 
+ * @param algo	Struct containing the array information and comparison function.
+ */
 void	ft_qsort(t_algo algo)
 {
 	char	*base_ptr;

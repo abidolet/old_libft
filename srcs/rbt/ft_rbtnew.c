@@ -6,13 +6,19 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/18 18:38:45 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 09:17:32 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbt.h"
 #include <stdlib.h>
 
+/**
+ * @brief [Desc]
+ * 
+ * @param [param] [Desc]
+ * @return [Return]
+ */
 t_rbt	*ft_rbtnew(
 	int (*cmp)(const void *, const void *), void (*del)(void *))
 {

@@ -6,14 +6,17 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:06:46 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 12:25:37 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:27:12 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/map.h"
 #include <stdlib.h>
-
-void	ft_mapclear(t_map *map)
+/**
+ * @brief Clears and frees all elements in the map.
+ * 
+ * @param map The map to clear.
+ */void	ft_mapclear(t_map *map)
 {
 	t_rbn	*node;
 	t_pair	*pair;

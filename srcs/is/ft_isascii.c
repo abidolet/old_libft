@@ -12,6 +12,12 @@
 
 #include "libft/is.h"
 
+/**
+ * @brief Checks if a character is a 7-bit ASCII character.
+ * 
+ * @param c The character to check.
+ * @return true if the character is in the ASCII character set, false otherwise.
+ */
 bool	ft_isascii(int c)
 {
 	return (0 <= c && c <= 127);

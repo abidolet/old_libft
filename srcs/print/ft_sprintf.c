@@ -3,15 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   ft_sprintf.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 15:14:20 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/29 13:32:53 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/print.h"
 
+/**
+ * @brief Write formatted output to a string
+ * 
+ * @param str Buffer to write to
+ * @param format Format string
+ * @return Number of characters printed
+ */
 int	ft_sprintf(char *str, const char *format, ...)
 {
 	va_list	ap;

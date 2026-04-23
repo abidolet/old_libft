@@ -6,14 +6,20 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:14:29 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 11:49:23 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:27:12 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/map.h"
 #include <stdlib.h>
-
-t_map	*ft_mapnew(int (*cmp)(const void *, const void *),
+/**
+ * @brief Creates a new map.
+ * 
+ * @param cmp The comparison function for keys.
+ * @param del_key The deletion function for keys.
+ * @param del_value The deletion function for values.
+ * @return The new map, or NULL if allocation fails.
+ */t_map	*ft_mapnew(int (*cmp)(const void *, const void *),
 	void (*del_key)(void *), void (*del_value)(void *))
 {
 	t_map	*map;

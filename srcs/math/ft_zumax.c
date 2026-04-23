@@ -6,12 +6,19 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 20:26:36 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/15 20:26:38 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:27:12 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/math.h"
 
+/**
+ * @brief Returns the maximum of two size_t values.
+ * 
+ * @param a The first value.
+ * @param b The second value.
+ * @return size_t The largest of the two values.
+ */
 size_t	ft_zumax(size_t a, size_t b)
 {
 	if (a > b)

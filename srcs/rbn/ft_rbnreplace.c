@@ -6,14 +6,20 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 18:04:31 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/21 10:20:22 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:34:52 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbn.h"
 #include <stdlib.h>
-
-void	ft_rbnreplace(t_rbn *old, t_rbn *new, void (*del)(void *))
+/**
+ * @brief Replace a node with another node
+ * 
+ * @param old The old node to replace
+ * @param new The new node
+ * @param del Function to delete the old node's data
+ * @return void
+ */void	ft_rbnreplace(t_rbn *old, t_rbn *new, void (*del)(void *))
 {
 	t_rbn	*parent;
 

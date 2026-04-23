@@ -6,12 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 20:26:18 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 00:11:28 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:27:11 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/math.h"
 
+/**
+ * @brief Computes the absolute value of a ssize_t.
+ * 
+ * @param n The ssize_t value.
+ * @return size_t The absolute value of n.
+ */
 size_t	ft_zdabs(ssize_t n)
 {
 	if (n < 0)

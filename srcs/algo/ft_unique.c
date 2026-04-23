@@ -6,13 +6,19 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 10:44:50 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 11:26:11 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:30:38 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/algo.h"
 #include "libft/mem.h"
 
+/**
+ * @brief Removes duplicates from a sorted array in place.
+ * 
+ * @param algo The algorithm structure containing the array and its properties.
+ * @return ssize_t The new length of the array or -1 on error.
+ */
 ssize_t	ft_unique(t_algo algo)
 {
 	size_t	i;

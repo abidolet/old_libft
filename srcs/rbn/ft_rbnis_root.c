@@ -12,6 +12,12 @@
 
 #include "libft/rbn.h"
 
+/**
+ * @brief Checks if a red-black tree node is the root.
+ * 
+ * @param rbn Pointer to the red-black tree node.
+ * @return True if it is the root, otherwise false.
+ */
 bool	ft_rbnis_root(t_rbn *rbn)
 {
 	return (ft_rbnis_nil(ft_rbnget_parent(rbn)));

@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 15:58:14 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 17:18:37 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,12 @@ static t_rbn	*attach_to_tree(t_rbt *tree, void *data)
 	return (new);
 }
 
+/**
+ * @brief [Desc]
+ * 
+ * @param [param] [Desc]
+ * @return [Return]
+ */
 void	ft_rbtinsert(t_rbt *tree, void *data)
 {
 	t_rbn	*new;

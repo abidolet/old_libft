@@ -6,13 +6,19 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:10:55 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 12:24:14 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:27:12 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/map.h"
 #include <stdlib.h>
 
+/**
+ * @brief Removes from the map container the element associated with key.
+ * 
+ * @param map Pointer to the map.
+ * @param key Key value of the element to remove.
+ */
 void	ft_maperase(t_map *map, void *key)
 {
 	t_rbn	*node;

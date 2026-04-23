@@ -6,13 +6,19 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 20:18:29 by abidolet          #+#    #+#             */
-/*   Updated: 2025/05/10 16:02:37 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:35:56 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/lst.h"
 #include <stdlib.h>
 
+/**
+ * @brief Allocates and returns a new node based on the provided content.
+ * 
+ * @param content The content to create the node with.
+ * @return t_list* The new node, or NULL if allocation fails.
+ */
 t_list	*ft_lstnew(void *content)
 {
 	t_list	*new;

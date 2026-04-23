@@ -6,12 +6,19 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:19:15 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 08:46:23 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/set.h"
 
+/**
+ * @brief Find the index of an element in the set
+ * 
+ * @param set The set to search
+ * @param data The element data to find
+ * @return ssize_t The index of the element, or -1 if not found
+ */
 ssize_t	ft_setfind(t_set *set, void *data)
 {
 	t_rbn	*node;

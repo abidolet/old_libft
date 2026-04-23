@@ -6,13 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 20:27:24 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/19 20:29:38 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:34:52 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbn.h"
-
-void	ft_rbnset_right(t_rbn *rbn, t_rbn *new)
+/**
+ * @brief Set the right child of a node
+ * 
+ * @param rbn The node to set right child for
+ * @param new The new right child node
+ * @return void
+ */void	ft_rbnset_right(t_rbn *rbn, t_rbn *new)
 {
 	rbn->node.right = &new->node;
 	if (!ft_rbnis_nil(new))

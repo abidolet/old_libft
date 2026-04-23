@@ -6,12 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 08:45:58 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 11:49:50 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbt.h"
 
+/**
+ * @brief [Desc]
+ * 
+ * @param [param] [Desc]
+ * @return [Return]
+ */
 void	ft_rbtdelete(t_rbt *tree, void *data)
 {
 	t_rbn	*node;

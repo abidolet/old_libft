@@ -6,12 +6,20 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 10:18:26 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 11:06:53 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 17:57:05 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/algo.h"
 
+/**
+ * @brief Performs a binary search on a sorted array.
+ * 
+ * @param algo	Struct containing the array information and comparison function.
+ * @param key	The value to search for.
+ * @return ssize_t The index of the found element, or -1 if not found.
+ * @note The array must be sorted according to the comparison function.
+ */
 ssize_t	ft_binary_search(t_algo algo, const void *key)
 {
 	size_t	left;
@@ -23,7 +31,7 @@ ssize_t	ft_binary_search(t_algo algo, const void *key)
 		return (-1);
 	base = (char *)algo.base;
 	left = 0;
-	right = algo.n - 1;
+	right = algo.n;
 	while (left <= right)
 	{
 		mid = left + (right - left) / 2;

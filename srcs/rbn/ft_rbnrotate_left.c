@@ -6,13 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 19:57:14 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/19 21:12:20 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:34:52 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbt.h"
-
-void	ft_rbnrotate_left(t_rbn **root, t_rbn *node)
+/**
+ * @brief Rotate a node left in the tree
+ * 
+ * @param root The root of the tree
+ * @param node The node to rotate heavily
+ * @return void
+ */void	ft_rbnrotate_left(t_rbn **root, t_rbn *node)
 {
 	t_rbn	*right;
 	t_rbn	*parent;

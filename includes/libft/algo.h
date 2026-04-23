@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 00:32:37 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 11:14:31 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:03:08 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	ft_swap(void *a, void *b, size_t size);
 ssize_t	ft_binary_search(t_algo algo, const void *key);
 ssize_t	ft_linear_search(t_algo algo, const void *key);
 void	ft_reverse(t_algo algo, size_t begin, size_t end);
-void	ft_rotate(t_algo algo, size_t k, int direction);
+void	ft_rotate(t_algo algo, size_t k, int side);
 ssize_t	ft_unique(t_algo algo);
 
 #endif

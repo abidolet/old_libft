@@ -3,15 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   ft_asprintf.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abidolet <abidolet@student.42.fr>          +#+  +:+       +#+        */
+/*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 16:02:21 by abidolet          #+#    #+#             */
-/*   Updated: 2025/09/28 19:46:59 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
+/**
+ * @brief Write formatted output to a dynamically allocated string
+ * 
+ * @param strp Pointer to string where output will be stored
+ * @param fmt Format string
+ * @return Number of characters printed, or -1 on error
+ */
 int	ft_asprintf(char **strp, const char *fmt, ...)
 {
 	va_list	ap;

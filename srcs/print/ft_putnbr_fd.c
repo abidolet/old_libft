@@ -6,12 +6,19 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 13:27:35 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/15 17:50:46 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/print.h"
 
+/**
+ * @brief Output a number to a file descriptor.
+ * 
+ * @param n ...
+ * @param fd ...
+ * @return ...
+ */
 int	ft_putnbr_fd(long n, int fd)
 {
 	if (n < 0)

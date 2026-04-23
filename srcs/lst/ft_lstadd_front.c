@@ -6,12 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/15 23:11:03 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 00:22:47 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/23 18:27:11 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/lst.h"
 
+/**
+ * @brief Adds the node 'new' at the beginning of the list.
+ * 
+ * @param lst The address of a pointer to the first link of a list.
+ * @param new The address of a pointer to the node to be added to the list.
+ */
 void	ft_lstadd_front(t_list **lst, t_list *new)
 {
 	if (!lst)
