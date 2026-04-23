@@ -16,13 +16,16 @@
 ssize_t	ft_vecfind(t_vector *vec, const void *key,
 	int (*cmp)(const void *, const void *))
 {
+	t_algo	algo;
+
 	if (!vec || !key || !cmp)
 		return (-1);
-	return (ft_linear_search((t_algo)
+	algo = (t_algo)
 	{
-		vec->data,
-		vec->size,
-		vec->elt_size,
-		cmp
-	}, key));
+		.base = vec->data,
+		.n = vec->size,
+		.size = vec->elt_size,
+		.cmp = cmp
+	};
+	return (ft_linear_search(algo, key));
 }

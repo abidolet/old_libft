@@ -40,8 +40,10 @@ SRCS_ALGO :=	ft_binary_search.c		\
 
 SRCS_PRINTF :=	run.c					\
 
-SRCS_READ :=	get_next_line.c			\
+SRCS_READ :=	ft_getdelim.c			\
+				ft_getfile.c			\
 				ft_getline.c			\
+				get_next_line.c			\
 
 SRCS_IS :=		ft_isalnum.c			\
 				ft_isalpha.c			\
