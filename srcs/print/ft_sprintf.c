@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 15:14:20 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:03:49 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 /**
  * @brief Write formatted output to a string
  * 
- * @param str Buffer to write to
- * @param format Format string
+ * @param str		Buffer to write to
+ * @param format	Format string
  * @return Number of characters printed
  */
 int	ft_sprintf(char *str, const char *format, ...)

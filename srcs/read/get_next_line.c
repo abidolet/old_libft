@@ -15,6 +15,15 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+/**
+ * @brief Finds the next newline character in the buffer
+ * 
+ * @param fd		The file descriptor to read from.
+ * @param buffer	The buffer to search in.
+ * @param line		The line buffer.
+ * @param newline	The newline character.
+ * @return char*	The pointer to the newline character, NULL if not found.
+ */
 static char	*find_newline(const int fd, char *buffer, char **line,
 	char *newline)
 {
@@ -41,6 +50,12 @@ static char	*find_newline(const int fd, char *buffer, char **line,
 	return (newline);
 }
 
+/**
+ * @brief Get the next line of a file based on the file descriptor given
+ * 
+ * @param fd The file descriptor to read from.
+ * @return char* The next line, NULL if an error occurs or EOF is reached.
+ */
 char	*get_next_line(int fd)
 {
 	static char	buffer[FD_MAX][BUFFER_SIZE + 1];

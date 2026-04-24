@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 16:02:30 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:04:33 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,11 @@
 #include <stdlib.h>
 
 /**
- * @brief Write formatted output to a dynamically allocated string using a va_list
+ * @brief Write formatted output to a dynamically allocated string
  * 
- * @param strp Pointer to string where output will be stored
- * @param fmt Format string
- * @param ap Variadic argument list
+ * @param strp	Pointer to string where output will be stored
+ * @param fmt	Format string
+ * @param ap	Variadic argument list
  * @return Number of characters printed, or -1 on error
  */
 int	ft_vasprintf(char **strp, const char *fmt, va_list ap)

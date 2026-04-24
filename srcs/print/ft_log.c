@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 00:35:15 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:02:09 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,8 @@
 /**
  * @brief Print a formatted log message
  * 
- * @param log Log configuration structure
- * @param format Format string
- * @return None
+ * @param log		Log configuration structure
+ * @param format	Format string
  */
 void	ft_log(t_log log, const char *format, ...)
 {

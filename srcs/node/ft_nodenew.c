@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/17 20:40:21 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:27:11 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:00:06 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 /**
  * @brief Allocates and returns a new empty node.
  * 
- * @return t_node* Pointer to the newly allocated node, or NULL if allocation fails.
+ * @return t_node* Pointer to the newly allocated node, NULL if allocation fails.
  */
 t_node	*ft_nodenew(void)
 {

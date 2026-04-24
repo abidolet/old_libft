@@ -6,14 +6,14 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:11:08 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:27:12 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 08:59:33 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/map.h"
 
 /**
- * @brief Searches the map for an element with a key equivalent to key and returns a pointer to it if found.
+ * @brief Searches the map for an element based on the provided key.
  * 
  * @param map Pointer to the map.
  * @param key Key to be searched for.

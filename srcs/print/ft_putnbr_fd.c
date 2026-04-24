@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 13:27:35 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:03:25 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 /**
  * @brief Output a number to a file descriptor.
  * 
- * @param n ...
- * @param fd ...
- * @return ...
+ * @param n		The number to output.
+ * @param fd	The file descriptor to write to.
+ * @return The number of bytes written.
  */
 int	ft_putnbr_fd(long n, int fd)
 {

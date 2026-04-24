@@ -6,17 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 19:03:26 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 11:47:58 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbt.h"
 
 /**
- * @brief [Desc]
+ * @brief Finds a node in the red-black tree that matches the given data.
  * 
- * @param [param] [Desc]
- * @return [Return]
+ * @param tree The red-black tree to search in.
+ * @param data The data to search for.
+ * @return A pointer to the node containing the data, nil if not found.
  */
 t_rbn	*ft_rbtfind(t_rbt *tree, const void *data)
 {

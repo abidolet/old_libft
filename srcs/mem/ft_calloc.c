@@ -14,11 +14,11 @@
 #include <stdlib.h>
 
 /**
- * @brief Allocates memory for an array of nmemb elements of size bytes each and returns a pointer to the allocated memory. The memory is set to zero.
+ * @brief Allocates and sets to zero memory of nmemb elements of size bytes.
  * 
- * @param nmemb Number of elements to allocate.
- * @param size Size of each element.
- * @return void* Pointer to the allocated memory, or NULL if the allocation fails.
+ * @param nmemb	Number of elements to allocate.
+ * @param size	Size of each element.
+ * @return void* Pointer to the allocated memory, NULL if the allocation fails.
  */
 void	*ft_calloc(size_t nmemb, size_t size)
 {

@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 15:16:28 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:04:51 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@
 /**
  * @brief Write formatted output to a file descriptor using a va_list
  * 
- * @param fd File descriptor to write to
- * @param str Format string
- * @param ap Variadic argument list
+ * @param fd	File descriptor to write to
+ * @param str	Format string
+ * @param ap	Variadic argument list
  * @return Number of characters printed, or -1 on error
  */
 int	ft_vdprintf(int fd, const char *str, va_list ap)

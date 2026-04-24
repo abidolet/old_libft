@@ -6,17 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 15:41:20 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:52 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:26:54 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbn.h"
 
 /**
- * @brief Checks if a node and its parent form a line (both are left children or both are right children).
+ * @brief Checks if a node and its parent form a line.
  * 
  * @param rbn Pointer to the red-black tree node.
  * @return True if they form a line, otherwise false.
+ * @note A line is when the node and its parent are both left or right children.
  */
 bool	ft_rbnis_line(t_rbn *rbn)
 {

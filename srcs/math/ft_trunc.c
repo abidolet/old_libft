@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 23:26:02 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:27:12 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 09:12:37 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "libft/limits.h"
 
 /**
- * @brief Rounds x toward zero, returning the nearest integral value that is not larger in magnitude than x.
+ * @brief Rounds a double to the nearest integer toward zero.
  * 
  * @param x The double value to truncate.
  * @return double The truncated value.

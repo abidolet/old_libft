@@ -26,7 +26,8 @@ void	ft_vecclear(t_vector *vec)
 		i = 0;
 		while (i < vec->size)
 		{
-			vec->del((void *)(data + i * vec->elt_size));
+			if (vec->del)
+				vec->del((void *)(data + i * vec->elt_size));
 			i++;
 		}
 	}

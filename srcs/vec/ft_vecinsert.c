@@ -13,7 +13,7 @@
 #include "libft/mem.h"
 #include "libft/vec.h"
 
-void	ft_vecinsert(t_vector *vec, size_t index, void *element)
+bool	ft_vecinsert(t_vector *vec, size_t index, void *element)
 {
 	const char	*data;
 	void		*dest;
@@ -21,16 +21,16 @@ void	ft_vecinsert(t_vector *vec, size_t index, void *element)
 	size_t		n;
 
 	if (!vec || index > vec->size || !element)
-		return ;
+		return (false);
 	if (vec->size >= vec->capacity)
 	{
 		if (vec->capacity == 0)
-			ft_vecreserve(vec, 1);
+			n = 1;
 		else
-			ft_vecreserve(vec, vec->capacity * 2);
+			n = vec->capacity * 2;
+		if (!ft_vecreserve(vec, n))
+			return (false);
 	}
-	if (!vec->data)
-		return ;
 	data = (const char *)vec->data;
 	dest = (void *)(data + (index + 1) * vec->elt_size);
 	src = (void *)(data + index * vec->elt_size);
@@ -39,4 +39,5 @@ void	ft_vecinsert(t_vector *vec, size_t index, void *element)
 	dest = (void *)(data + index * vec->elt_size);
 	ft_memcpy(dest, element, vec->elt_size);
 	vec->size++;
+	return (true);
 }

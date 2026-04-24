@@ -6,17 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 08:45:58 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 11:59:59 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbt.h"
 
 /**
- * @brief [Desc]
+ * @brief Deletes the node with the given data from the tree, if it exists.
  * 
- * @param [param] [Desc]
- * @return [Return]
+ * @param tree The tree to delete from.
+ * @param data The data of the node to delete.
+ * @note If no node with the given data exists, the tree is not modified.
  */
 void	ft_rbtdelete(t_rbt *tree, void *data)
 {

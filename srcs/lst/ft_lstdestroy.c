@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/15 23:10:57 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:27:11 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 08:42:27 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <stdlib.h>
 
 /**
- * @brief Destroys completely a list and its nodes without using a delete function for the content.
+ * @brief Destroys a list and its nodes.
  * 
  * @param lst The address of a pointer to a node.
  */

@@ -15,10 +15,11 @@
 /**
  * @brief Create a new node
  * 
- * @param nil The nil node
- * @param data The data to store in the node
+ * @param nil	The nil node
+ * @param data	The data to store in the node
  * @return The new node
- */t_rbn	*ft_rbnnew(t_rbn *nil, void *data)
+ */
+t_rbn	*ft_rbnnew(t_rbn *nil, void *data)
 {
 	t_rbn	*rbn;
 
@@ -31,6 +32,6 @@
 	rbn->node.right = &nil->node;
 	rbn->node.parent = &nil->node;
 	rbn->data = data;
-	rbn->color = R;
+	rbn->color = RBT_RED;
 	return (rbn);
 }

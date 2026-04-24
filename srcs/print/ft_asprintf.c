@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 16:02:21 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:00:28 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 /**
  * @brief Write formatted output to a dynamically allocated string
  * 
- * @param strp Pointer to string where output will be stored
- * @param fmt Format string
+ * @param strp	Pointer to string where output will be stored
+ * @param fmt	Format string
  * @return Number of characters printed, or -1 on error
  */
 int	ft_asprintf(char **strp, const char *fmt, ...)

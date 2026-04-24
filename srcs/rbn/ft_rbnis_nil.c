@@ -17,6 +17,7 @@
  * 
  * @param rbn Pointer to the red-black tree node.
  * @return True if nil, otherwise false.
+ * @note The nil sentinel replace NULL in a red-black tree.
  */
 bool	ft_rbnis_nil(t_rbn *rbn)
 {

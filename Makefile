@@ -40,11 +40,6 @@ SRCS_ALGO :=	ft_binary_search.c		\
 
 SRCS_PRINTF :=	run.c					\
 
-SRCS_READ :=	ft_getdelim.c			\
-				ft_getfile.c			\
-				ft_getline.c			\
-				get_next_line.c			\
-
 SRCS_IS :=		ft_isalnum.c			\
 				ft_isalpha.c			\
 				ft_isascii.c			\
@@ -210,6 +205,7 @@ SRCS_RBT :=		ft_rbtat.c				\
 				ft_rbtempty.c			\
 				ft_rbterase.c			\
 				ft_rbtfind.c			\
+				ft_rbtheight.c			\
 				ft_rbtinit.c			\
 				ft_rbtinsert.c			\
 				ft_rbtiter.c			\
@@ -218,6 +214,13 @@ SRCS_RBT :=		ft_rbtat.c				\
 				ft_rbtnew.c				\
 				ft_rbtsize.c			\
 				ft_rbttransplant.c		\
+
+SRCS_READ :=	ft_checkextension.c		\
+				ft_getdelim.c			\
+				ft_getfile.c			\
+				ft_getline.c			\
+				ft_readfile.c			\
+				get_next_line.c			\
 
 SRCS_SET := 	ft_setat.c				\
 				ft_setback.c			\

@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 16:05:42 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 02:30:58 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 13:47:57 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 #include "libft/vec.h"
 #include <stdlib.h>
 
-void	ft_vecshrink_to_fit(t_vector *vec)
+bool	ft_vecshrink_to_fit(t_vector *vec)
 {
 	void	*new_data;
 
 	if (!vec)
-		return ;
+		return (false);
 	if (vec->capacity > vec->size)
 	{
 		if (vec->size == 0)
@@ -30,7 +30,7 @@ void	ft_vecshrink_to_fit(t_vector *vec)
 			if (!new_data)
 			{
 				ft_vecclear(vec);
-				return ;
+				return (false);
 			}
 			ft_memcpy(new_data, vec->data, vec->elt_size * vec->size);
 		}
@@ -38,4 +38,5 @@ void	ft_vecshrink_to_fit(t_vector *vec)
 		vec->data = new_data;
 		vec->capacity = vec->size;
 	}
+	return (true);
 }

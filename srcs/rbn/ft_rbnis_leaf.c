@@ -13,10 +13,11 @@
 #include "libft/rbn.h"
 
 /**
- * @brief Checks if a red-black tree node is a leaf (both children are nil).
+ * @brief Checks if a red-black tree node is a leaf.
  * 
  * @param rbn Pointer to the red-black tree node.
  * @return True if leaf, otherwise false.
+ * @note Here a leaf is defined as a node whose left and right children are nil.
  */
 bool	ft_rbnis_leaf(t_rbn *rbn)
 {

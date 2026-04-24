@@ -14,8 +14,9 @@
 #include "libft/vec.h"
 #include <stdint.h>
 
-void	ft_vecpush_back(t_vector *vec, void *element)
+bool	ft_vecpush_back(t_vector *vec, void *element)
 {
-	if (vec)
-		ft_vecinsert(vec, vec->size, element);
+	if (!vec)
+		return (false);
+	return (ft_vecinsert(vec, vec->size, element));
 }

@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 09:05:56 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 11:51:02 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
  * @param rbn Pointer to the red-black tree node.
  * @return The color of the node.
  */
-t_color	ft_rbnget_color(t_rbn *rbn)
+t_rbtcolor	ft_rbnget_color(t_rbn *rbn)
 {
 	return (rbn->color);
 }

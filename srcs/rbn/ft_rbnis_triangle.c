@@ -6,17 +6,17 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 15:41:20 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:52 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:30:45 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbn.h"
 
 /**
- * @brief Checks if a node and its parent form a triangle (one is a left child and the other is a right child).
- * 
+ * @brief Checks if a node and its parent form a triangle.
  * @param rbn Pointer to the red-black tree node.
  * @return True if they form a triangle, otherwise false.
+ * @note A triangle is when the node is the opposite child of its parent
  */
 bool	ft_rbnis_triangle(t_rbn *rbn)
 {

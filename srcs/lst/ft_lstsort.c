@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 01:00:17 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:27:11 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 08:56:44 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,13 @@ static t_list	*merge(t_list *a, t_list *b, int (*cmp)(void *, void *))
 	return (res);
 }
 
+/**
+ * @brief Sorts a linked list using the merge sort algorithm.
+ * @internal
+ * @param lst	The list to be sorted.
+ * @param front	The address of the first half of the list.
+ * @param back 	The address of the second half of the list.
+ */
 static void	split(t_list *lst, t_list **front, t_list **back)
 {
 	t_list	*slow;
@@ -62,6 +69,12 @@ static void	split(t_list *lst, t_list **front, t_list **back)
 	slow->next = NULL;
 }
 
+/**
+ * @brief Sorts a linked list in place using the merge sort algorithm.
+ * 
+ * @param lst	The list to be sorted.
+ * @param cmp	The comparison function to determine the order of the elements.
+ */
 void	ft_lstsort(t_list **lst, int (*cmp)(void *, void *))
 {
 	t_list	*a;

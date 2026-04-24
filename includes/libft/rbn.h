@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 15:48:28 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 16:21:36 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 11:51:17 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,17 +22,17 @@ typedef enum e_side
 	RIGHT
 }	t_side;
 
-typedef enum e_color
+typedef enum e_rbtcolor
 {
-	R = 0,
-	B
-}	t_color;
+	RBT_BLACK = 0,
+	RBT_RED
+}	t_rbtcolor;
 
 typedef struct s_rbn
 {
 	t_node	node;
 	void	*data;
-	t_color	color;
+	t_rbtcolor	color;
 }	t_rbn;
 
 t_rbn	*ft_rbnnew(t_rbn *nil, void *data);
@@ -51,7 +51,7 @@ t_rbn	*ft_rbnget_left(t_rbn *rbn);
 t_rbn	*ft_rbnget_right(t_rbn *rbn);
 t_rbn	*ft_rbnget_parent(t_rbn *rbn);
 void	*ft_rbnget_data(t_rbn *rbn);
-t_color	ft_rbnget_color(t_rbn *rbn);
+t_rbtcolor	ft_rbnget_color(t_rbn *rbn);
 t_rbn	*ft_rbnget_child(t_rbn *node, t_side side);
 t_rbn	*ft_rbnget_grandparent(t_rbn *rbn);
 t_rbn	*ft_rbnget_sibling(t_rbn *rbn);
@@ -60,7 +60,7 @@ void	ft_rbnset_left(t_rbn *rbn, t_rbn *new);
 void	ft_rbnset_right(t_rbn *rbn, t_rbn *new);
 void	ft_rbnset_parent(t_rbn *rbn, t_rbn *new);
 void	ft_rbnset_data(t_rbn *rbn, void *data);
-void	ft_rbnset_color(t_rbn *rbn, t_color color);
+void	ft_rbnset_color(t_rbn *rbn, t_rbtcolor color);
 void	ft_rbnrotate(t_rbn **root, t_rbn *node, t_side side);
 void	ft_rbnrotate_left(t_rbn **root, t_rbn *node);
 void	ft_rbnrotate_right(t_rbn **root, t_rbn *node);

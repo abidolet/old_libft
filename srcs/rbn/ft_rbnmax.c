@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/19 18:58:29 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:52 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:32:52 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,8 @@
  * 
  * @param node The node to start searching from
  * @return The maximum node
- */t_rbn	*ft_rbnmax(t_rbn *node)
+ */
+t_rbn	*ft_rbnmax(t_rbn *node)
 {
 	t_rbn	*right;
 

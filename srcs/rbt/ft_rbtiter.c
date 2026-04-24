@@ -6,17 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 15:52:17 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 12:40:37 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbt.h"
 
 /**
- * @brief [Desc]
+ * @brief Iterates the tree and applies a function on the content of each node.
  * 
- * @param [param] [Desc]
- * @return [Return]
+ * @param tree	The red-black tree to iterate.
+ * @param f		The function to apply on each node's data.
+ * @note The function is applied in order.
  */
 void	ft_rbtiter(t_rbt *tree, void (*f)(void *))
 {

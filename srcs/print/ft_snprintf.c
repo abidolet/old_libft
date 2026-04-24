@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 15:58:53 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:39:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:03:43 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 /**
  * @brief Write formatted output to a sized buffer
  * 
- * @param str Buffer to write to
- * @param size Maximum number of bytes to write
- * @param format Format string
+ * @param str		Buffer to write to
+ * @param size		Maximum number of bytes to write
+ * @param format	Format string
  * @return Number of characters that would have been printed
  */
 int	ft_snprintf(char *str, size_t size, const char *format, ...)

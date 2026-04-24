@@ -15,9 +15,9 @@
 /**
  * @brief Copy memory area. The memory areas may overlap.
  * 
- * @param dest Pointer to the destination array where the content is to be copied.
- * @param src Pointer to the source of data to be copied.
- * @param n Number of bytes to copy.
+ * @param dest	Pointer to the destination array.
+ * @param src	Pointer to the source of data to be copied.
+ * @param n		Number of bytes to copy.
  * @return void* A pointer to the destination area dest.
  */
 void	*ft_memmove(void *dest, const void *src, size_t n)

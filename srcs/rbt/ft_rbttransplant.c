@@ -6,17 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 14:04:20 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 12:46:53 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/rbt.h"
 
 /**
- * @brief [Desc]
+ * @brief Replaces one subtree as a child of its parent with another subtree.
  * 
- * @param [param] [Desc]
- * @return [Return]
+ * @param tree	The tree to transplant in.
+ * @param old	The subtree to be replaced.
+ * @param new	The subtree to replace with.
  */
 void	ft_rbttransplant(t_rbt *tree, t_rbn *old, t_rbn *new)
 {

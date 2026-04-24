@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 20:19:16 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:27:11 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 09:56:38 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
  * @brief Fill memory with a constant byte.
  * 
  * @param s Pointer to the block of memory to fill.
- * @param c Value to be set. The value is passed as an int, but the function fills the block of memory using the unsigned char conversion of this value.
+ * @param c Value to be set.
  * @param n Number of bytes to be set to the value.
  * @return void* A pointer to the memory area s.
  */

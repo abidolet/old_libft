@@ -6,57 +6,66 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 16:03:38 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 17:00:00 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 19:38:49 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/read.h"
 #include "libft/mem.h"
+#include "libft/math.h"
+#include "libft/str.h"
 #include <unistd.h>
+#include <stdlib.h>
 
-static int	expand_buffer(char **lineptr, size_t *n, size_t i)
-{
-	char	*new_ptr;
-	size_t	new_size;
-
-	if (!*lineptr || i + 1 >= *n)
-	{
-		if (*n == 0)
-			new_size = 128;
-		else
-			new_size = *n * 2;
-		new_ptr = ft_realloc(*lineptr, new_size);
-		if (!new_ptr)
-			return (0);
-		*lineptr = new_ptr;
-		*n = new_size;
-	}
-	return (1);
-}
-
+/**
+ * @brief Reads the entire contents of a file into a buffer, stopping at delim.
+ * 
+ * @param lineptr       A pointer to a buffer where the read line will be stored.
+ * @param n                     The size of the buffer pointed to by lineptr.
+ * @param delim         The delimiter character to stop reading at.
+ * @param fd            The file descriptor to read from.
+ * @return ssize_t The number of bytes read, or -1 on error or EOF.
+ * @note If lineptr is NULL or too small, a new buffer will be allocated.
+ */
 ssize_t	ft_getdelim(char **lineptr, size_t *n, int delim, int fd)
 {
-	size_t	i;
-	char	c;
-	ssize_t	ret;
+	static char	buffer[FD_MAX][BUFFER_SIZE + 1];
+	size_t		pos;
+	char		*newline;
+	ssize_t		bytes_read;
+	size_t		len;
 
-	if (!lineptr || !n || fd < 0)
+	if (!lineptr || !n || fd < 0 || fd >= FD_MAX || BUFFER_SIZE <= 0)
 		return (-1);
-	if (!expand_buffer(lineptr, n, 0))
-		return (-1);
-	i = 0;
-	ret = read(fd, &c, 1);
-	while (ret > 0)
+	pos = 0;
+	while (1)
 	{
-		if (!expand_buffer(lineptr, n, i))
+		if (*n <= pos + BUFFER_SIZE + 1)
+		{
+			*n = ft_zumax(*n * 2, pos + BUFFER_SIZE + 1);
+			*lineptr = ft_realloc(*lineptr, *n, pos);
+		}
+		newline = ft_strchr(buffer[fd], delim);
+		if (newline)
+		{
+			len = (size_t)(newline - buffer[fd] + 1);
+			ft_memcpy(*lineptr + pos, buffer[fd], len);
+			pos += len;
+			ft_memmove(buffer[fd], buffer[fd] + len, ft_strlen(buffer[fd] + len) + 1);
+			(*lineptr)[pos] = '\0';
+			return ((ssize_t)pos);
+		}
+		len = ft_strlen(buffer[fd]);
+		ft_memcpy(*lineptr + pos, buffer[fd], len);
+		pos += len;
+		buffer[fd][0] = '\0';
+		bytes_read = read(fd, buffer[fd], BUFFER_SIZE);
+		if (bytes_read < 0)
 			return (-1);
-		(*lineptr)[i++] = c;
-		if (c == (char)delim)
+		else if (bytes_read == 0)
 			break ;
-		ret = read(fd, &c, 1);
+		buffer[fd][bytes_read] = '\0';
 	}
-	if (i == 0 || ret < 0)
-		return (-1);
-	(*lineptr)[i] = '\0';
-	return ((ssize_t)i);
+	(*lineptr)[pos] = '\0';
+	return ((ssize_t)pos);
 }

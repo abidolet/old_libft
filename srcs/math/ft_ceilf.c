@@ -6,14 +6,14 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 23:25:28 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:27:12 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 09:06:02 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/math.h"
 
 /**
- * @brief Returns the smallest integer value greater than or equal to x.
+ * @brief Smallest integral value not less than argument of a float
  * 
  * @param x The float value to round up.
  * @return float The ceiling of x.

@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/20 18:04:31 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:52 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 10:32:44 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,8 @@
  * @param new The new node
  * @param del Function to delete the old node's data
  * @return void
- */void	ft_rbnreplace(t_rbn *old, t_rbn *new, void (*del)(void *))
+ */
+void	ft_rbnreplace(t_rbn *old, t_rbn *new, void (*del)(void *))
 {
 	t_rbn	*parent;
 
