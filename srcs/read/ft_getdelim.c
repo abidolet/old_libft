@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 16:03:38 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 19:38:49 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/24 20:02:42 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,8 @@ ssize_t	ft_getdelim(char **lineptr, size_t *n, int delim, int fd)
 			len = (size_t)(newline - buffer[fd] + 1);
 			ft_memcpy(*lineptr + pos, buffer[fd], len);
 			pos += len;
-			ft_memmove(buffer[fd], buffer[fd] + len, ft_strlen(buffer[fd] + len) + 1);
 			(*lineptr)[pos] = '\0';
+			ft_memmove(buffer[fd], buffer[fd] + len, ft_strlen(buffer[fd] + len) + 1);
 			return ((ssize_t)pos);
 		}
 		len = ft_strlen(buffer[fd]);
