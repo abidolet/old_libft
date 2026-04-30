@@ -11,15 +11,23 @@
 /* ************************************************************************** */
 
 #include "libft/str.h"
-#include <stddef.h>
 
+/**
+ * @brief Finds the first occurrence of a substring, up to a specified length.
+ * 
+ * @param haystack The string to search in.
+ * @param needle The substring to search for.
+ * @param len The maximum number of characters to search.
+ * @return char* A pointer to the first occurrence.
+ * @return NULL if the substring is not found or if either input string is NULL.
+ */
 char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 {
 	size_t	i;
 	size_t	j;
 
 	if (!haystack || !needle)
-		return (NULL);
+		return (0);
 	else if (!*needle)
 		return ((char *)haystack);
 	i = 0;
@@ -32,5 +40,5 @@ char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
 			return ((char *)(haystack + i));
 		i++;
 	}
-	return (NULL);
+	return (0);
 }

@@ -12,6 +12,12 @@
 
 #include "libft/vec.h"
 
+/**
+ * @brief Checks if the vector is empty.
+ * 
+ * @param vec The vector to check.
+ * @return true if the vector is empty, false otherwise.
+ */
 bool	ft_vecempty(t_vector *vec)
 {
 	return (!vec || vec->size == 0);

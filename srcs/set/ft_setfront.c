@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:23:35 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:26:57 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,8 @@
  * @brief Get the minimum element in the set
  * 
  * @param set The set to access
- * @return void* The minimum element data, or NULL if empty
+ * @return void* The minimum element data.
+ * @return NULL if the set is empty or if the set is NULL.
  */
 void	*ft_setfront(t_set *set)
 {

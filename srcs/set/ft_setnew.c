@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:29:39 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:27:12 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:27:11 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,10 @@
 /**
  * @brief Creates a new set.
  * 
- * @param cmp A pointer to the comparison function used to order the set elements.
- * @param del A pointer to the deletion function used to destroy the set elements.
+ * @param cmp A pointer to the comparison function used to order the elements.
+ * @param del A pointer to the deletion function used to destroy the elements.
  * @return A block of memory allocated for the new set.
+ * @return NULL if the allocation fails or if cmp is NULL.
  */
 t_set	*ft_setnew(
 	int (*cmp)(const void *, const void *), void (*del)(void *))

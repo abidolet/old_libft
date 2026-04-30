@@ -12,11 +12,13 @@
 
 #include "libft/vec.h"
 
+/**
+ * @brief Returns a pointer to the element after the last element in the vector.
+ * 
+ * @param vec The vector to access.
+ * @return void* A pointer to the last element + 1, NULL if the vector is empty.
+ */
 void	*ft_vecend(t_vector *vec)
 {
-	const char	*data = (const char*)vec->data;
-
-	if (!vec)
-		return (NULL);
-	return ((void *)(data + vec->size * vec->elt_size));
+	return ((char *)ft_vecback(vec) + vec->elt_size);
 }

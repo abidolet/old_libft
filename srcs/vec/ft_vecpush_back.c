@@ -14,6 +14,14 @@
 #include "libft/vec.h"
 #include <stdint.h>
 
+/**
+ * @brief Pushes an element to the back of the vector.
+ * 
+ * @param vec The vector to which to push the element.
+ * @param element The element to push.
+ * @return true If the element was successfully pushed.
+ * @return false If the operation failed.
+ */
 bool	ft_vecpush_back(t_vector *vec, void *element)
 {
 	if (!vec)

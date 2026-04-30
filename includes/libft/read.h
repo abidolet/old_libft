@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/13 13:16:59 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 19:21:29 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:33:24 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 # include <sys/types.h>
 # include <stdbool.h>
-#include "libft/vec.h"
+# include "libft/vec.h"
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42

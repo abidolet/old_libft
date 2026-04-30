@@ -13,6 +13,12 @@
 #include "libft/vec.h"
 #include "libft/mem.h"
 
+/**
+ * @brief Removes the element at the specified index from the vector.
+ * 
+ * @param vec The vector from which to remove the element.
+ * @param index The index of the element to remove.
+ */
 void	ft_vecerase(t_vector *vec, size_t index)
 {
 	const char	*data;

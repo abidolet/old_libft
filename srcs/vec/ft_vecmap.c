@@ -6,13 +6,21 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/16 01:34:08 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 02:52:09 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 17:18:00 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/vec.h"
 #include <stdlib.h>
 
+/**
+ * @brief Create a vector by applying a function to each element.
+ * 
+ * @param vec The input vector to be mapped.
+ * @param f The function to apply to each element of the vector.
+ * @return t_vector* The vector resulting from applying f to each element of vec.
+ * @return NULL If vec is NULL, f is NULL, or if a memory allocation fails.
+ */
 t_vector	*ft_vecmap(t_vector *vec, void *(*f)(void *))
 {
 	t_vector	*res;

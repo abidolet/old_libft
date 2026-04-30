@@ -14,6 +14,11 @@
 #include "libft/mem.h"
 #include <stdlib.h>
 
+/**
+ * @brief Clears the contents of a vector.
+ * 
+ * @param vec The vector to clear.
+ */
 void	ft_vecclear(t_vector *vec)
 {
 	const char	*data = (const char *)vec->data;

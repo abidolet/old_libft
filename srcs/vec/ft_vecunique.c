@@ -6,13 +6,19 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/23 11:12:10 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 11:14:16 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 17:26:31 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/vec.h"
 #include "libft/algo.h"
 
+/**
+ * @brief Removes duplicate elements from a sorted vector in place.
+ * 
+ * @param vec The sorted vector from which to remove duplicates.
+ * @param cmp The comparison function to use for identifying duplicates.
+ */
 void	ft_vecunique(t_vector *vec, int (*cmp)(const void *, const void *))
 {
 	ssize_t	size;

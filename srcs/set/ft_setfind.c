@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 19:19:15 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/23 18:34:51 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:26:49 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@
  * 
  * @param set The set to search
  * @param data The element data to find
- * @return ssize_t The index of the element, or -1 if not found
+ * @return ssize_t The index of the element.
+ * @return -1 if the element is not found or if the set is NULL or empty.
  */
 ssize_t	ft_setfind(t_set *set, void *data)
 {

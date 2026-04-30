@@ -10,9 +10,16 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
 #include "libft/str.h"
+#include <stdlib.h>
 
+/**
+ * @brief Counts the number of words in a string separated by a delimiter.
+ * 
+ * @param s The input string.
+ * @param c The delimiter character.
+ * @return size_t The number of words.
+ */
 static size_t	count_words(const char *s, char c)
 {
 	size_t	res;
@@ -29,6 +36,12 @@ static size_t	count_words(const char *s, char c)
 	return (res);
 }
 
+/**
+ * @brief Frees a NULL-terminated array of strings and sets the pointer to NULL.
+ * 
+ * @param arr The array of strings to free.
+ * @return void* NULL.
+ */
 void	*free_arr(void **arr)
 {
 	size_t	i;
@@ -43,6 +56,14 @@ void	*free_arr(void **arr)
 	return (NULL);
 }
 
+/**
+ * @brief Splits a string into an array of strings separated by a delimiter.
+ * 
+ * @param s The input string.
+ * @param c The delimiter character.
+ * @return char** A NULL-terminated array of strings.
+ * @return NULL if the input string is NULL or if memory allocation fails.
+ */
 char	**ft_split(const char *s, char c)
 {
 	char		**res;

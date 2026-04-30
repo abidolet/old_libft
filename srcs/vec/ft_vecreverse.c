@@ -13,6 +13,11 @@
 #include "libft/vec.h"
 #include "libft/algo.h"
 
+/**
+ * @brief Reverses the order of elements in the vector.
+ * 
+ * @param vec The vector to reverse.
+ */
 void	ft_vecreverse(t_vector *vec)
 {
 	if (!vec || !vec->data || vec->size <= 1)

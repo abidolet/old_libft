@@ -13,6 +13,14 @@
 #include "libft/str.h"
 #include <stdlib.h>
 
+/**
+ * @brief Maps a function over each character of a string.
+ * 
+ * @param s The input string.
+ * @param f The function to apply to each character.
+ * @return char* A string with the function applied to each char.
+ * @return NULL if the string or function is NULL, or if an allocation fails.
+ */
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
 	char			*res;

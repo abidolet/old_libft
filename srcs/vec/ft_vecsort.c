@@ -13,6 +13,12 @@
 #include "libft/vec.h"
 #include "libft/algo.h"
 
+/**
+ * @brief Sorts the elements of a vector in place using the cmp function.
+ * 
+ * @param vec The vector to sort.
+ * @param cmp The comparison function to use for sorting.
+ */
 void	ft_vecsort(t_vector *vec, int (*cmp)(const void *, const void *))
 {
 	if (!vec || !cmp)

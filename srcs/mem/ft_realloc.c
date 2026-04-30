@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:06:52 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 19:37:50 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:23:04 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
  * @param ptr	Pointer to a memory block previously allocated.
  * @param size	New size for the memory block, in bytes.
  * @return void* A pointer to the reallocated memory.
+ * @return NULL if the new size equals zero if the allocation fails.
  * @note If ptr is NULL, the function behaves like malloc(size).
  * @note If size is zero the function behaves like free(ptr) and returns NULL.
  */

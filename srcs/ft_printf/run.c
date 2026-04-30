@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 20:27:47 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/15 22:19:58 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 18:26:22 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -294,7 +294,7 @@ static void	parse_flags(char *str, t_data *data)
 		else if (*str == '.')
 		{
 			data->flags.type |= DOT;
-			data->flags.precision = (size_t)ft_strtol(++str, &str, 10);
+			data->flags.precision = (size_t)ft_strtol(++str, &str);
 			continue ;
 		}
 		else if (*str == '#')
@@ -305,7 +305,7 @@ static void	parse_flags(char *str, t_data *data)
 			data->flags.type |= PLUS;
 		else if (ft_isdigit(*str))
 		{
-			data->flags.width = (size_t)ft_strtol(str, &str, 10);
+			data->flags.width = (size_t)ft_strtol(str, &str);
 			continue ;
 		}
 		else

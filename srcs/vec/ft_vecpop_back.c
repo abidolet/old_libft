@@ -12,6 +12,11 @@
 
 #include "libft/vec.h"
 
+/**
+ * @brief Removes the last element from the vector.
+ * 
+ * @param vec The vector from which to remove the element.
+ */
 void	ft_vecpop_back(t_vector *vec)
 {
 	if (vec && vec->size > 0)

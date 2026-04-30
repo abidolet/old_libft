@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 16:05:42 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 13:47:57 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 17:25:34 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,13 @@
 #include "libft/vec.h"
 #include <stdlib.h>
 
+/**
+ * @brief Reduces the capacity of the vector to fit its current size.
+ * 
+ * @param vec The vector to shrink.
+ * @return true if the operation was successful.
+ * @return false if the vector is NULL or if memory allocation fails.
+ */
 bool	ft_vecshrink_to_fit(t_vector *vec)
 {
 	void	*new_data;

@@ -6,32 +6,22 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:41:40 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/15 18:01:18 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:15:35 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/to.h"
-#include "libft/is.h"
 
+/**
+ * @brief Convert a string to a long integer.
+ * 
+ * @param nptr The string to convert.
+ * @return long The converted long integer.
+ * @return -1 if the string is not a valid long integer or if it overflows.
+ */
 long	ft_atol(const char *nptr)
 {
-	long long	res;
-	int			sign;
+	char	*endptr;
 
-	if (!nptr)
-		return (-1);
-	res = 0;
-	sign = 1;
-	while (ft_isspace(*nptr))
-		nptr++;
-	if (*nptr == '-' || *nptr == '+')
-		if (*nptr++ == '-')
-			sign = -1;
-	while (ft_isdigit(*nptr))
-	{
-		res = res * 10 + *nptr++ - '0';
-		if (res * sign != (long)(res * sign))
-			return (-1);
-	}
-	return ((long)(res * sign));
+	return (ft_strtol(nptr, &endptr));
 }

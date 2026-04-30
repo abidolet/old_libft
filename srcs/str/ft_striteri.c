@@ -12,6 +12,12 @@
 
 #include "libft/str.h"
 
+/**
+ * @brief Applies the function f to each character of a string.
+ * 
+ * @param s The string to iterate over.
+ * @param f The function to apply to each character.
+ */
 void	ft_striteri(char *s, void (*f)(unsigned int, char*))
 {
 	unsigned int	i;

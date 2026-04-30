@@ -13,6 +13,14 @@
 #include "libft/vec.h"
 #include "libft/algo.h"
 
+/**
+ * @brief Finds the index of a key in a vector using linear search.
+ * 
+ * @param vec The vector to search.
+ * @param key The key to find.
+ * @param cmp The comparison function.
+ * @return ssize_t The index of the key if found, -1 otherwise.
+ */
 ssize_t	ft_vecfind(t_vector *vec, const void *key,
 	int (*cmp)(const void *, const void *))
 {

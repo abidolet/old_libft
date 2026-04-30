@@ -13,6 +13,12 @@
 #include "libft/to.h"
 #include "libft/is.h"
 
+/**
+ * @brief Convert an uppercase letter to lowercase.
+ * 
+ * @param c The character to convert.
+ * @return int The converted character.
+ */
 int	ft_tolower(int c)
 {
 	if (ft_isupper(c))

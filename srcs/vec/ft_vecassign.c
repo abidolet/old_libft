@@ -13,6 +13,12 @@
 #include "libft/vec.h"
 #include "libft/mem.h"
 
+/**
+ * @brief Assigns the contents of one vector to another.
+ * 
+ * @param dest The destination vector.
+ * @param src The source vector.
+ */
 void	ft_vecassign(t_vector *dest, t_vector *src)
 {
 	if (!dest || !src)

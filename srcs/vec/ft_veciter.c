@@ -6,12 +6,18 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/16 02:17:56 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/22 09:37:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 16:55:08 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/vec.h"
 
+/**
+ * @brief Applies the function f to each element of the vector vec.
+ * 
+ * @param vec The vector to iterate over.
+ * @param f The function to apply to each element.
+ */
 void	ft_veciter(t_vector *vec, void (*f)(void *))
 {
 	char	*data;

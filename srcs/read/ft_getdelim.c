@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 16:03:38 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 20:02:42 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:24:48 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@
  * @param n                     The size of the buffer pointed to by lineptr.
  * @param delim         The delimiter character to stop reading at.
  * @param fd            The file descriptor to read from.
- * @return ssize_t The number of bytes read, or -1 on error or EOF.
+ * @return ssize_t The number of bytes read.
+ * @return -1 if an allocation fails or if an error occurs while reading.
  * @note If lineptr is NULL or too small, a new buffer will be allocated.
  */
 ssize_t	ft_getdelim(char **lineptr, size_t *n, int delim, int fd)
@@ -40,10 +41,12 @@ ssize_t	ft_getdelim(char **lineptr, size_t *n, int delim, int fd)
 	pos = 0;
 	while (1)
 	{
-		if (*n <= pos + BUFFER_SIZE + 1)
+		if (!*lineptr || *n <= pos + BUFFER_SIZE + 1)
 		{
 			*n = ft_zumax(*n * 2, pos + BUFFER_SIZE + 1);
 			*lineptr = ft_realloc(*lineptr, *n, pos);
+			if (!*lineptr)
+				return (-1);
 		}
 		newline = ft_strchr(buffer[fd], delim);
 		if (newline)
@@ -52,7 +55,8 @@ ssize_t	ft_getdelim(char **lineptr, size_t *n, int delim, int fd)
 			ft_memcpy(*lineptr + pos, buffer[fd], len);
 			pos += len;
 			(*lineptr)[pos] = '\0';
-			ft_memmove(buffer[fd], buffer[fd] + len, ft_strlen(buffer[fd] + len) + 1);
+			ft_memmove(buffer[fd], buffer[fd] + len,
+				ft_strlen(buffer[fd] + len) + 1);
 			return ((ssize_t)pos);
 		}
 		len = ft_strlen(buffer[fd]);

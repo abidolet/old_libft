@@ -13,6 +13,14 @@
 #include "libft/str.h"
 #include <stdlib.h>
 
+/**
+ * @brief Allocates and returns the result of the concatenation of s1 and s2.
+ * 
+ * @param s1 The first string to concatenate.
+ * @param s2 The second string to concatenate.
+ * @return char* A pointer to the allocated concatenated string.
+ * @return NULL if the allocation fails or if both input strings are NULL.
+ */
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char	*res;

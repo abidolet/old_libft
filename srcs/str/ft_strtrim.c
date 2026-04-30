@@ -13,6 +13,14 @@
 #include "libft/str.h"
 #include <stdlib.h>
 
+/**
+ * @brief Trims the whitespace from the beginning and end of a string.
+ * 
+ * @param s1 The string to trim.
+ * @param set The set of characters to trim.
+ * @return char* A pointer to the trimmed string.
+ * @return NULL if the input string is NULL or if memory allocation fails.
+ */
 char	*ft_strtrim(char const *s1, char const *set)
 {
 	size_t	start;

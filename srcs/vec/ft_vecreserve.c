@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 16:04:33 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 13:47:25 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 17:23:33 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,14 @@
 #include "libft/vec.h"
 #include <stdlib.h>
 
+/**
+ * @brief Reserves memory for at least new_capacity elements in the vector.
+ * 
+ * @param vec The vector for which to reserve memory.
+ * @param new_capacity The number of elements for which to reserve memory.
+ * @return true If memory was successfully reserved.
+ * @return false If memory allocation failed.
+ */
 bool	ft_vecreserve(t_vector *vec, size_t new_capacity)
 {
 	void	*new_data;

@@ -11,12 +11,19 @@
 /* ************************************************************************** */
 
 #include "libft/str.h"
-#include <stddef.h>
 
+/**
+ * @brief Finds the first occurrence of a character in a string.
+ * 
+ * @param s The input string.
+ * @param c The character to search for.
+ * @return char* A pointer to the first occurrence.
+ * @return NULL if the character is not found or if the input string is NULL.
+ */
 char	*ft_strchr(const char *s, int c)
 {
 	while (s && *s != (char)c)
 		if (!*s++)
-			return (NULL);
+			return (0);
 	return ((char *)s);
 }

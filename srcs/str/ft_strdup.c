@@ -13,6 +13,13 @@
 #include "libft/str.h"
 #include <stdlib.h>
 
+/**
+ * @brief Duplicates a string by allocating memory and copying the contents.
+ * 
+ * @param s The string to duplicate.
+ * @return char* A pointer to the allocated duplicate string.
+ * @return NULL if the input string is NULL or if memory allocation fails.
+ */
 char	*ft_strdup(const char *s)
 {
 	char	*res;

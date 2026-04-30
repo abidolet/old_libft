@@ -18,6 +18,7 @@
  * @param nil	The nil node
  * @param data	The data to store in the node
  * @return The new node
+ * @return NULL if the allocation fails or if nil is NULL
  */
 t_rbn	*ft_rbnnew(t_rbn *nil, void *data)
 {

@@ -54,7 +54,8 @@ static char	*find_newline(const int fd, char *buffer, char **line,
  * @brief Get the next line of a file based on the file descriptor given
  * 
  * @param fd The file descriptor to read from.
- * @return char* The next line, NULL if an error occurs or EOF is reached.
+ * @return char* The next line.
+ * @return NULL if an error occurs or if the end of the file is reached.
  */
 char	*get_next_line(int fd)
 {

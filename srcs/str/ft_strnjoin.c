@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/15 20:35:20 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 00:36:34 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:29:41 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,15 @@
 #include "libft/math.h"
 #include <stdlib.h>
 
+/**
+ * @brief Joins two strings, but only up to n characters from the second string.
+ * 
+ * @param s1 The first string.
+ * @param s2 The second string.
+ * @param n The maximum number of characters to take from the second string.
+ * @return char* A pointer to the new string.
+ * @return NULL if the allocation fails or if both input strings are NULL.
+ */
 char	*ft_strnjoin(char const *s1, char const *s2, size_t n)
 {
 	char	*res;

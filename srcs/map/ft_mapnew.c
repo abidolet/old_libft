@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 10:14:29 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 09:01:09 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:21:57 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@
  * @param cmp The comparison function for keys.
  * @param del_key The deletion function for keys.
  * @param del_value The deletion function for values.
- * @return The new map, or NULL if allocation fails.
+ * @return The new map.
+ * @return NULL if the allocation fails or if cmp is NULL.
  */
 t_map	*ft_mapnew(int (*cmp)(const void *, const void *),
 	void (*del_key)(void *), void (*del_value)(void *))

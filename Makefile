@@ -1,7 +1,7 @@
 NAME := libft.a
 MODE ?= default
 PRETTY ?= 1
-LOG_LEVEL ?= 2
+LOG_LEVEL ?= 1
 
 CC := cc
 CWARNS := -Wall -Wextra -pedantic -Wshadow -Wconversion -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Waggregate-return -Wfloat-equal -Wvla
@@ -254,8 +254,7 @@ SRCS_STR :=		ft_split.c				\
 				ft_strtrim.c			\
 				ft_substr.c				\
 
-SRCS_TO :=		ft_atoi_base.c			\
-				ft_atoi.c				\
+SRCS_TO :=		ft_atoi.c				\
 				ft_atol.c				\
 				ft_itoa.c				\
 				ft_strtoi.c				\

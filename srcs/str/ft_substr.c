@@ -14,6 +14,15 @@
 #include "libft/math.h"
 #include <stdlib.h>
 
+/**
+ * @brief Allocates and returns a substring from the given string.
+ * 
+ * @param s The original string from which to create the substring.
+ * @param start The index of the first character to include in the substring.
+ * @param len The maximum number of characters to include in the substring.
+ * @return char* A pointer to the new substring.
+ * @return NULL if the input string is NULL or if memory allocation fails.
+ */
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	size_t	size;

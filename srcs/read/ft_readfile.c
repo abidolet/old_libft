@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/24 13:01:22 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 19:56:18 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:25:35 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ static void	read_file_into_vector(t_vector *res, int fd, char **line)
  * 
  * @param fd The file descriptor to read from.
  * @return t_vector* A vector of lines, NULL if an error occurred.
+ * @return -1 if an allocation fails or if an error occurs while reading.
  */
 t_vector	*ft_readfile(int fd)
 {

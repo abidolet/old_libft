@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/19 23:37:34 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 00:33:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:29:35 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,14 @@
 #include "libft/math.h"
 #include <stdlib.h>
 
+/**
+ * @brief Duplicates up to n characters in a newly allocated string.
+ * 
+ * @param s The input string.
+ * @param n The maximum number of characters to duplicate.
+ * @return char* A pointer to the new string.
+ * @return NULL if the input string is NULL or if memory allocation fails.
+ */
 char	*ft_strndup(const char *s, size_t n)
 {
 	char	*res;

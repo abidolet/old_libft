@@ -18,7 +18,8 @@
  * 
  * @param nmemb	Number of elements to allocate.
  * @param size	Size of each element.
- * @return void* Pointer to the allocated memory, NULL if the allocation fails.
+ * @return void* Pointer to the allocated memory initialized to zero.
+ * @return NULL if the allocation fails or if nmemb or size is zero.
  */
 void	*ft_calloc(size_t nmemb, size_t size)
 {

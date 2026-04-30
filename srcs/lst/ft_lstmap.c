@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 20:18:22 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 08:53:41 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:20:37 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@
  * @param lst	The address of a pointer to a node.
  * @param f		The address of the function used to iterate on the list.
  * @param del	The address of the function used to delete the content of a node.
- * @return t_list* The new list, or NULL if the allocation fails.
+ * @return t_list* The new list resulting from the successive applications of f.
+ * @return NULL if the allocation fails.
  */
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {

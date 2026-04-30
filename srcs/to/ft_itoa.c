@@ -15,8 +15,9 @@
 
 /**
  * @brief Convert an integer to a string.
- * @param n ...
+ * @param n The integer to convert.
  * @return A newly allocated string representing the integer.
+ * @return NULL if the allocation fails.
  */
 char	*ft_itoa(int n)
 {

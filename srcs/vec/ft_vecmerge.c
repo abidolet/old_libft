@@ -6,13 +6,21 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/16 02:26:08 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/16 02:52:35 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 17:18:47 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/vec.h"
 #include <stdlib.h>
 
+/**
+ * @brief Merge the second vector into the first.
+ * 
+ * @param a The first vector.
+ * @param b The second vector.
+ * @return t_vector* The merged vector.
+ * @return NULL If the vectors are incompatible or if memory allocation fails.
+ */
 t_vector	*ft_vecmerge(t_vector *a, t_vector *b)
 {
 	t_vector	*res;

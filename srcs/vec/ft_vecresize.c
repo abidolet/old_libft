@@ -6,13 +6,21 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 16:05:06 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 13:54:07 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 17:22:52 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/vec.h"
 #include "libft/mem.h"
 
+/**
+ * @brief Resize the vector to the new size.
+ * 
+ * @param vec The vector to resize.
+ * @param new_size The new size for the vector.
+ * @return true If the vector was successfully resized.
+ * @return false If the resizing failed.
+ */
 bool	ft_vecresize(t_vector *vec, size_t new_size)
 {
 	size_t	i;

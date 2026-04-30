@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 23:39:27 by abidolet          #+#    #+#             */
-/*   Updated: 2025/06/02 11:40:58 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/04/30 19:18:06 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,21 @@
 #include "libft/limits.h"
 #include "libft/math.h"
 
-static void	get_exponent(char **endptr, double *res)
+/**
+ * @brief Get the exponent object
+ * 
+ * @param endptr A pointer to a pointer to a character.
+ * @param res A pointer to a double to store the result.
+ * @param nan A double representing NaN to return in case of overflow.
+ */
+static void	get_exponent(char **endptr, double *res, const double nan)
 {
-	int				exponent;
-	const int		max_exponent = 308;
-	int				exp_sign;
-	const double	nan = 0.0 / 0.0;
-	double			power;
+	int			exponent;
+	const int	max_exponent = 308;
+	int			exp_sign;
+	double		power;
 
+	(*endptr)++;
 	exponent = 0;
 	exp_sign = 1;
 	if (**endptr == '+' || **endptr == '-')
@@ -43,27 +50,41 @@ static void	get_exponent(char **endptr, double *res)
 		*res *= power;
 }
 
+/**
+ * @brief Get the decimal object
+ * 
+ * @param endptr A pointer to a pointer to a character.
+ * @param res A pointer to a double to store the result.
+ */
 static void	get_decimal(char **endptr, double *res)
 {
-	double			fraction;
-	const int		precision = 15;
-	int				decimal;
+	double		fraction;
+	const int	precision = 15;
+	int			decimal;
 
 	(*endptr)++;
 	fraction = 1.0;
 	decimal = 0;
-	while (ft_isdigit(**endptr) && decimal++ <= precision)
+	while (ft_isdigit(**endptr))
 	{
-		fraction /= 10.0;
-		*res += (*(*endptr)++ - '0') * fraction;
-	}
-	if (**endptr == 'e' || **endptr == 'E')
-	{
+		if (decimal++ <= precision)
+		{
+			fraction /= 10.0;
+			*res += (**endptr - '0') * fraction;
+		}
 		(*endptr)++;
-		get_exponent(endptr, res);
 	}
 }
 
+/**
+ * @brief Convert a string to a double.
+ * 
+ * @param nptr The string to convert.
+ * @param endptr A pointer to a pointer to a character.
+ * @return double The converted double.
+ * @return NaN if the string is not a valid double or if it overflows.
+ * @note endptr is set to the first character after the number in the string.
+ */
 double	ft_strtod(const char *nptr, char **endptr)
 {
 	double			res;
@@ -84,9 +105,11 @@ double	ft_strtod(const char *nptr, char **endptr)
 	{
 		if (res > (DBL_MAX - (**endptr - '0')) / 10.0)
 			return (nan);
-		res = res * 10 + *(*endptr)++ - '0';
+		res = res * 10.0 + *(*endptr)++ - '0';
 	}
 	if (**endptr == '.')
 		get_decimal(endptr, &res);
+	if (**endptr == 'e' || **endptr == 'E')
+		get_exponent(endptr, &res, nan);
 	return (res * sign);
 }

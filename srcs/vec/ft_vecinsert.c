@@ -13,6 +13,15 @@
 #include "libft/mem.h"
 #include "libft/vec.h"
 
+/**
+ * @brief Inserts an element at a specified index in the vector.
+ * 
+ * @param vec The vector to insert into.
+ * @param index The index at which to insert the element.
+ * @param element The element to insert.
+ * @return true If the element was inserted successfully.
+ * @return false If the insertion failed.
+ */
 bool	ft_vecinsert(t_vector *vec, size_t index, void *element)
 {
 	const char	*data;

@@ -12,6 +12,12 @@
 
 #include "libft/vec.h"
 
+/**
+ * @brief Get the size of the vector.
+ * 
+ * @param vec The vector to get the size of.
+ * @return size_t The size of the vector.
+ */
 size_t	ft_vecsize(t_vector *vec)
 {
 	if (!vec)
