@@ -24,8 +24,8 @@
  * @param newline	The newline character.
  * @return char*	The pointer to the newline character, NULL if not found.
  */
-static char	*find_newline(const int fd, char *buffer, char **line,
-	char *newline)
+static char	*find_newline(
+	const int fd, char *buffer, char **line, char *newline)
 {
 	ssize_t	bytes_read;
 	char	*tmp;

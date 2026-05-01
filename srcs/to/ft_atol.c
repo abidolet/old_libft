@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:41:40 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/30 19:15:35 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/05/01 09:13:48 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,5 @@
  */
 long	ft_atol(const char *nptr)
 {
-	char	*endptr;
-
-	return (ft_strtol(nptr, &endptr));
+	return (ft_strtol(nptr, (char **)&nptr));
 }

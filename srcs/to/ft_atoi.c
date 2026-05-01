@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 17:12:57 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/30 19:16:12 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/05/01 09:11:32 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,5 @@
  */
 int	ft_atoi(const char *nptr)
 {
-	char	*endptr;
-
-	return (ft_strtoi(nptr, &endptr));
+	return (ft_strtoi(nptr, (char **)&nptr));
 }

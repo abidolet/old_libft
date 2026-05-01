@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/30 18:00:00 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/30 19:14:19 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/05/01 09:14:03 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,9 @@
  * 
  * @param nptr The string to convert.
  * @return float The converted float.
+ * @return nan if the string is not a valid float or if it overflows.
  */
 float	ft_atof(const char *nptr)
 {
-	char	*endptr;
-
-	return (ft_strtof(nptr, &endptr));
+	return (ft_strtof(nptr, (char **)&nptr));
 }

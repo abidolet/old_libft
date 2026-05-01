@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 23:39:27 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/30 19:15:59 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/05/01 09:13:36 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,5 @@
  */
 double	ft_atod(const char *nptr)
 {
-	char	*endptr;
-
-	return (ft_strtod(nptr, &endptr));
+	return (ft_strtod(nptr, (char **)&nptr));
 }

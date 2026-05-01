@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/02 11:41:13 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/30 18:38:02 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/05/01 09:12:15 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@
  */
 static bool	underflow(long res, int sign, int digit)
 {
-	const static long	limit_div = INT_MIN / 10;
-	const static long	limit_mod = -(INT_MIN % 10);
+	static const long	limit_div = INT_MIN / 10;
+	static const long	limit_mod = -(INT_MIN % 10);
 
 	return (sign == 1 && (res < limit_div
 			|| (res == limit_div && digit > limit_mod)));
@@ -43,8 +43,8 @@ static bool	underflow(long res, int sign, int digit)
  */
 static bool	overflow(long res, int sign, int digit)
 {
-	const static long	limit_div = INT_MIN / 10;
-	const static long	limit_mod = -(INT_MIN % 10) - 1;
+	static const long	limit_div = INT_MIN / 10;
+	static const long	limit_mod = -(INT_MIN % 10) - 1;
 
 	return (sign == -1 && (res < limit_div
 			|| (res == limit_div && digit > limit_mod)));
