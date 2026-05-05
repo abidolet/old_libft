@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 20:06:46 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/15 17:32:25 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/11/14 20:33:11 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,14 +25,14 @@ enum e_flags_type
 	PLUS = 1 << __COUNTER__,
 };
 
-typedef struct flags
+typedef struct s_flags
 {
 	char	type;
 	size_t	width;
 	size_t	precision;
 }	t_flags;
 
-typedef struct data
+typedef struct s_data
 {
 	char	*str;
 	char	*fmt;

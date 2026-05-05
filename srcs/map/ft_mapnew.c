@@ -15,7 +15,10 @@
 /**
  * @brief Creates a new map.
  * 
- * @param cmp The comparison function for keys.
+ * @param cmp The comparison function of the tree. It receives two
+ * `const t_pair *` (not the keys) and must compare their `key` fields, e.g.:
+ * int	cmp(const void *a, const void *b)
+ * {return (strcmp(((const t_pair *)a)->key, ((const t_pair *)b)->key));}
  * @param del_key The deletion function for keys.
  * @param del_value The deletion function for values.
  * @return The new map.

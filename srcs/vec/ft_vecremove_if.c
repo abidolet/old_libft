@@ -14,10 +14,26 @@
 #include "libft/mem.h"
 
 /**
+ * @brief Moves the kept element at read down to write.
+ * @internal
+ * @param vec	The vector.
+ * @param data	The vector's storage.
+ * @param read	Index of the kept element.
+ * @param write	Destination index.
+ */
+static void	keep(t_vector *vec, char *data, size_t read, size_t write)
+{
+	if (read != write)
+		ft_memmove(data + write * vec->elt_size,
+			data + read * vec->elt_size, vec->elt_size);
+}
+
+/**
  * @brief Removes all elements from the vector based on the cmp function.
  * 
  * @param vec The vector from which to remove elements.
- * @param cmp The comparison function used to determine which elements to remove.
+ * @param cmp The function that returns non-zero for the elements to remove.
+ * @note Removed elements are passed to the vector's del, if any.
  */
 void	ft_vecremove_if(t_vector *vec, int (*cmp)(void *))
 {
@@ -32,15 +48,10 @@ void	ft_vecremove_if(t_vector *vec, int (*cmp)(void *))
 	data = (char *)vec->data;
 	while (read < vec->size)
 	{
-		if (cmp(data + read * vec->elt_size) && vec->del)
+		if (!cmp(data + read * vec->elt_size))
+			keep(vec, data, read, write++);
+		else if (vec->del)
 			vec->del(data + read * vec->elt_size);
-		else
-		{
-			if (read != write)
-				ft_memmove(data + write * vec->elt_size,
-					data + read * vec->elt_size, vec->elt_size);
-			write++;
-		}
 		read++;
 	}
 	vec->size = write;

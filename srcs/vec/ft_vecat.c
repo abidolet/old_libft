@@ -21,9 +21,7 @@
  */
 void	*ft_vecat(t_vector *vec, size_t index)
 {
-	const char	*data = (const char *)vec->data;
-
 	if (!vec || index >= vec->size)
 		return (NULL);
-	return ((void *)(data + index * vec->elt_size));
+	return ((char *)vec->data + index * vec->elt_size);
 }

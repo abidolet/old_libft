@@ -53,31 +53,10 @@ static void	fixup_other_cases(t_rbn **root, t_rbn *sibling, t_rbn *parent,
 }
 
 /**
- * @brief Fixup the case 1 of the rebalancing after deletion.
- * 
- * @param root		Root of the tree.
- * @param sibling	Sibling of the node to fixup.
- * @param parent	Parent of the node to fixup.
- * @param side		Side of the node to fixup.
- * @note This function modifies sibling in place.
- */
-static void	fixup_case1(
-	t_rbn **root, t_rbn **sibling, t_rbn *parent, t_side side)
-{
-	if (ft_rbnis_red(*sibling))
-	{
-		ft_rbnrotate(root, parent, side);
-		ft_rbnset_color(*sibling, RBT_BLACK);
-		ft_rbnset_color(parent, RBT_RED);
-		*sibling = ft_rbnget_child(parent, !side);
-	}
-}
-
-/**
  * @brief Rebalance the tree after deletion.
  * 
  * @param root	Root of the tree.
- * @param node	Node to start the fixup from.
+ * @param node	Node to start the fixup from (may be nil, its parent is set).
  */
 static void	fixup(t_rbn **root, t_rbn *node)
 {
@@ -85,17 +64,23 @@ static void	fixup(t_rbn **root, t_rbn *node)
 	t_rbn	*parent;
 	t_rbn	*sibling;
 
-	if (ft_rbnis_nil(node) || ft_rbnis_root(node))
-		return ;
 	if (ft_rbnis_red(node))
 	{
 		ft_rbnset_color(node, RBT_BLACK);
 		return ;
 	}
+	if (ft_rbnis_root(node))
+		return ;
 	side = ft_rbnis_right_child(node);
 	parent = ft_rbnget_parent(node);
 	sibling = ft_rbnget_child(parent, !side);
-	fixup_case1(root, &sibling, parent, side);
+	if (ft_rbnis_red(sibling))
+	{
+		ft_rbnrotate(root, parent, side);
+		ft_rbnset_color(sibling, RBT_BLACK);
+		ft_rbnset_color(parent, RBT_RED);
+		sibling = ft_rbnget_child(parent, !side);
+	}
 	fixup_other_cases(root, sibling, parent, side);
 }
 
@@ -128,18 +113,19 @@ static t_rbn	*replace_node(t_rbt *tree, t_rbn *z, t_rbn *y)
 }
 
 /**
- * @brief Erase a node from the tree and rebalance it.
+ * @brief Unlink a node from the tree, replacing it by a child or successor.
  * 
  * @param tree	The tree to modify.
- * @param z		Node to erase.
+ * @param z		Node to unlink.
+ * @param color	Set to the color of the node that was removed from its place.
+ * @return t_rbn* The node to fixup after the unlink.
  */
-void	ft_rbterase(t_rbt *tree, t_rbn *z)
+static t_rbn	*unlink_node(t_rbt *tree, t_rbn *z, t_rbtcolor *color)
 {
-	t_rbn		*x;
-	t_rbn		*y;
-	t_rbtcolor	original_color;
+	t_rbn	*x;
+	t_rbn	*y;
 
-	original_color = z->color;
+	*color = z->color;
 	if (ft_rbnis_nil(ft_rbnget_left(z)))
 	{
 		x = ft_rbnget_right(z);
@@ -153,11 +139,28 @@ void	ft_rbterase(t_rbt *tree, t_rbn *z)
 	else
 	{
 		y = ft_rbnmin(ft_rbnget_right(z));
-		original_color = y->color;
+		*color = y->color;
 		x = replace_node(tree, z, y);
 	}
+	return (x);
+}
+
+/**
+ * @brief Erase a node from the tree and rebalance it.
+ * 
+ * @param tree	The tree to modify.
+ * @param z		Node to erase.
+ */
+void	ft_rbterase(t_rbt *tree, t_rbn *z)
+{
+	t_rbn		*x;
+	t_rbtcolor	original_color;
+
+	x = unlink_node(tree, z, &original_color);
 	ft_rbndel(z, tree->del);
 	if (original_color == RBT_BLACK)
 		fixup(&tree->root, x);
+	if (!ft_rbnis_nil(tree->root))
+		ft_rbnset_color(tree->root, RBT_BLACK);
 	tree->size--;
 }

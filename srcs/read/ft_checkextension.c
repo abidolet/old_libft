@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/24 12:54:49 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 13:02:25 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/05/01 20:04:02 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,14 +17,26 @@
  * @brief Checks if the filename has the specified extension.
  * 
  * @param filename	Name of the file to check.
- * @param extension	Extension to compare with the file's extension.
- * @return true if the filename has the specified extension, false otherwise. 
+ * @param extension	Suffix the file name must end with (e.g. ".txt").
+ * @return true if the basename is strictly longer than extension and ends
+ * with it, false otherwise.
  */
 bool	ft_checkextension(const char *filename, const char *extension)
 {
-	const char	*filename_extension = ft_strrchr(filename, '.');
+	const char	*base;
+	size_t		base_len;
+	size_t		ext_len;
 
-	if (!extension || !filename_extension)
+	if (!filename || !extension)
 		return (false);
-	return (ft_strcmp(filename_extension, extension) == 0);
+	base = ft_strrchr(filename, '/');
+	if (base)
+		base++;
+	else
+		base = filename;
+	base_len = ft_strlen(base);
+	ext_len = ft_strlen(extension);
+	if (base_len <= ext_len)
+		return (false);
+	return (ft_strcmp(base + base_len - ext_len, extension) == 0);
 }

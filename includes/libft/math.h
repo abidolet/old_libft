@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/19 23:51:25 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/30 19:34:14 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/11/14 20:33:57 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,16 +70,23 @@ float			ft_ceilf(float x);
 float			ft_roundf(float x);
 float			ft_truncf(float x);
 
-# define ABS(x) _Generic((x), \
-	char:		ft_cabs,	\
-	short:		ft_sabs,	\
-	int:		ft_abs,		\
-	long:		ft_labs,	\
-	float:		ft_fabs,	\
-	double:		ft_dabs		\
-)(x)
+# ifndef ABS
+#  define ABS(x) _Generic((x), \
+	unsigned char:	(x),					\
+	unsigned short:	(x),					\
+	unsigned int:	(x),					\
+	unsigned long:	(x),					\
+	char:			ft_cabs((char)(x)),		\
+	short:			ft_sabs((short)(x)),	\
+	int:			ft_abs((int)(x)),		\
+	long:			ft_labs((long)(x)),		\
+	float:			ft_fabs((float)(x)),	\
+	double:			ft_dabs((double)(x))	\
+)
+# endif
 
-#define CLAMP(x, min, max) _Generic((x) + (min) + (max), \
+# ifndef CLAMP
+#  define CLAMP(x, min, max) _Generic((x) + (min) + (max), \
 	char:			ft_cclamp,	\
 	unsigned char:	ft_ucclamp,	\
 	short:			ft_sclamp,	\
@@ -91,8 +98,10 @@ float			ft_truncf(float x);
 	float:			ft_fclamp,	\
 	double:			ft_dclamp	\
 )(x, min, max)
+# endif
 
-#define MAX(a, b) _Generic((a) + (b), \
+# ifndef MAX
+#  define MAX(a, b) _Generic((a) + (b), \
 	char:			ft_cmax,	\
 	unsigned char:	ft_ucmax,	\
 	short:			ft_smax,	\
@@ -104,8 +113,10 @@ float			ft_truncf(float x);
 	float:			ft_fmax,	\
 	double:			ft_dmax		\
 )(a, b)
+# endif
 
-#define MIN(a, b) _Generic((a) + (b), \
+# ifndef MIN
+#  define MIN(a, b) _Generic((a) + (b), \
 	char:			ft_cmin,	\
 	unsigned char:	ft_ucmin,	\
 	short:			ft_smin,	\
@@ -117,5 +128,6 @@ float			ft_truncf(float x);
 	float:			ft_fmin,	\
 	double:			ft_dmin		\
 )(a, b)
+# endif
 
 #endif

@@ -15,72 +15,107 @@
 #include "limits.h"
 
 /**
- * @brief Check if the result of the conversion will underflow.
+ * @brief Check if the next digit makes the conversion out of range.
  * 
- * @param res The current result of the conversion.
+ * @param res The current result of the conversion (accumulated negative).
  * @param sign The sign of the number being converted.
  * @param digit The next digit to be added to the result.
- * @return true if the conversion underflow.
- * @return false if the conversion will not underflow.
+ * @return true if the conversion would overflow or underflow.
+ * @return false if the digit can be added.
  */
-static bool	underflow(long res, int sign, int digit)
+static bool	out_of_range(long res, int sign, int digit)
 {
-	static const long	limit_div = INT_MIN / 10;
-	static const long	limit_mod = -(INT_MIN % 10);
+	long	limit_div;
+	long	limit_mod;
 
-	return (sign == 1 && (res < limit_div
-			|| (res == limit_div && digit > limit_mod)));
+	limit_div = LONG_MIN / 10;
+	limit_mod = -(LONG_MIN % 10) - (sign == -1);
+	return (res < limit_div || (res == limit_div && digit > limit_mod));
 }
 
 /**
- * @brief Check if the result of the conversion will overflow.
+ * @brief Skip the remaining digits of a number that cannot be represented.
  * 
- * @param res The current result of the conversion.
- * @param sign The sign of the number being converted.
- * @param digit The next digit to be added to the result.
- * @return true if the conversion overflow.
- * @return false if the conversion will not overflow.
- */
-static bool	overflow(long res, int sign, int digit)
-{
-	static const long	limit_div = INT_MIN / 10;
-	static const long	limit_mod = -(INT_MIN % 10) - 1;
-
-	return (sign == -1 && (res < limit_div
-			|| (res == limit_div && digit > limit_mod)));
-}
-
-/**
- * @brief Convert a string to an long.
- * 
- * @param nptr The string to convert.
  * @param endptr A pointer to a pointer to a character.
- * @return long The converted long.
- * @return -1 if the string is not a valid long or if it overflows.
- * @note endptr is set to the first character after the number in the string.
+ * @return -1 always, the error value of the conversion.
  */
-long	ft_strtol(const char *nptr, char **endptr)
+static long	skip_digits(char **endptr)
 {
-	long	res;
-	int		sign;
-	int		digit;
+	while (ft_isdigit(**endptr))
+		(*endptr)++;
+	return (-1);
+}
 
-	if (!nptr || !endptr)
-		return (-1);
-	*endptr = (char *)nptr;
-	res = 0;
+/**
+ * @brief Read the optional whitespace and sign before a number.
+ * 
+ * @param endptr A pointer to a pointer to a character.
+ * @return int 1 if the number is negative, -1 otherwise (the digits are
+ * accumulated as negative values).
+ */
+static int	read_sign(char **endptr)
+{
+	int		sign;
+
 	sign = -1;
 	while (ft_isspace(**endptr))
 		(*endptr)++;
 	if (**endptr == '-' || **endptr == '+')
 		if (*(*endptr)++ == '-')
 			sign = 1;
+	return (sign);
+}
+
+/**
+ * @brief Accumulate the digits of a number.
+ * 
+ * @param endptr A pointer to a pointer to a character.
+ * @param sign The sign returned by read_sign.
+ * @return long The value, -1 if it cannot be represented.
+ */
+static long	read_digits(char **endptr, int sign)
+{
+	long	res;
+	int		digit;
+
+	res = 0;
 	while (ft_isdigit(**endptr))
 	{
 		digit = *(*endptr)++ - '0';
-		if (overflow(res, sign, digit) || underflow(res, sign, digit))
-			return (-1);
+		if (out_of_range(res, sign, digit))
+			return (skip_digits(endptr));
 		res = res * 10 - digit;
 	}
 	return (res * sign);
+}
+
+/**
+ * @brief Convert a string to a long.
+ * 
+ * @param nptr The string to convert.
+ * @param endptr A pointer to a pointer to a character.
+ * @return long The converted long.
+ * @return -1 if the string is not a valid long or if it overflows.
+ * @note endptr is set to the first character after the number in the string,
+ * even on overflow (all the digits are consumed).
+ * @note If no digit was found, endptr is set to nptr.
+ */
+long	ft_strtol(const char *nptr, char **endptr)
+{
+	long	res;
+	int		sign;
+	char	*start;
+
+	if (!nptr || !endptr)
+		return (-1);
+	*endptr = (char *)nptr;
+	sign = read_sign(endptr);
+	start = *endptr;
+	res = read_digits(endptr, sign);
+	if (*endptr == start)
+	{
+		*endptr = (char *)nptr;
+		return (-1);
+	}
+	return (res);
 }

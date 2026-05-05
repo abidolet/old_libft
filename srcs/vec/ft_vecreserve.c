@@ -13,6 +13,7 @@
 #include "libft/mem.h"
 #include "libft/vec.h"
 #include <stdlib.h>
+#include <stdint.h>
 
 /**
  * @brief Reserves memory for at least new_capacity elements in the vector.
@@ -20,7 +21,8 @@
  * @param vec The vector for which to reserve memory.
  * @param new_capacity The number of elements for which to reserve memory.
  * @return true If memory was successfully reserved.
- * @return false If memory allocation failed.
+ * @return false If memory allocation failed or the size overflows.
+ * @note On failure the vector is left untouched.
  */
 bool	ft_vecreserve(t_vector *vec, size_t new_capacity)
 {
@@ -30,12 +32,11 @@ bool	ft_vecreserve(t_vector *vec, size_t new_capacity)
 		return (false);
 	if (new_capacity > vec->capacity)
 	{
+		if (vec->elt_size == 0 || new_capacity > SIZE_MAX / vec->elt_size)
+			return (false);
 		new_data = malloc(vec->elt_size * new_capacity);
 		if (!new_data)
-		{
-			ft_vecclear(vec);
 			return (false);
-		}
 		if (vec->data)
 		{
 			ft_memcpy(new_data, vec->data, vec->size * vec->elt_size);

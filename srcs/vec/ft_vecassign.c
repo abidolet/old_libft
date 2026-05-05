@@ -18,15 +18,17 @@
  * 
  * @param dest The destination vector.
  * @param src The source vector.
+ * @note dest is cleared first and takes src's elt_size; the elements are
+ * copied bytewise and dest keeps its own del. If the allocation fails,
+ * dest is left empty.
  */
 void	ft_vecassign(t_vector *dest, t_vector *src)
 {
-	if (!dest || !src)
+	if (!dest || !src || dest == src)
 		return ;
 	ft_vecclear(dest);
 	dest->elt_size = src->elt_size;
-	ft_vecreserve(dest, src->capacity);
-	if (!dest->data && src->capacity > 0)
+	if (!ft_vecreserve(dest, src->size))
 		return ;
 	if (src->size > 0)
 		ft_memcpy(dest->data, src->data, src->size * src->elt_size);

@@ -14,10 +14,13 @@
 #include <stdlib.h>
 
 /**
- * @brief Clear all elements from the set
+ * @brief Destroys the contents of the set: every element, the tree and its
+ * nil sentinel.
  * 
  * @param set The set to clear
- * @return void
+ * @note The t_set structure itself is not freed and set->tree is set to NULL:
+ * every set function checks it, so a cleared set is inert. Free the set
+ * afterwards.
  */
 void	ft_setclear(t_set *set)
 {
@@ -26,4 +29,5 @@ void	ft_setclear(t_set *set)
 	ft_rbtclear(set->tree);
 	free(set->tree->nil);
 	free(set->tree);
+	set->tree = NULL;
 }

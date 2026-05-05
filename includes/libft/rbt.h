@@ -30,10 +30,12 @@ void	ft_rbtdelete(t_rbt *tree, void *data);
 bool	ft_rbtempty(t_rbt *tree);
 void	ft_rbterase(t_rbt *tree, t_rbn *node);
 t_rbn	*ft_rbtfind(t_rbt *tree, const void *data);
+void	ft_rbtfind_pos(t_rbt *tree, void *data, t_rbn **current,
+			t_rbn **parent);
 size_t	ft_rbtheight(t_rbt *tree);
 void	ft_rbtinit(t_rbt *tree, t_rbn *nil,
 			int (*cmp)(const void *, const void *), void (*del)(void *));
-void	ft_rbtinsert(t_rbt *tree, void *data);
+bool	ft_rbtinsert(t_rbt *tree, void *data);
 void	ft_rbtiter(t_rbt *tree, void (*f)(void *));
 t_rbn	*ft_rbtmax(t_rbt *tree);
 t_rbn	*ft_rbtmin(t_rbt *tree);

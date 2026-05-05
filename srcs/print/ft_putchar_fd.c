@@ -18,7 +18,7 @@
  * 
  * @param c		The character to output.
  * @param fd	The file descriptor to write to.
- * @return The number of bytes written.
+ * @return The number of bytes written, or -1 on error.
  */
 int	ft_putchar_fd(char c, int fd)
 {

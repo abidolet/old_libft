@@ -21,6 +21,6 @@
 size_t	ft_zdabs(ssize_t n)
 {
 	if (n < 0)
-		return ((size_t)(-n));
+		return ((size_t)0 - (size_t)n);
 	return ((size_t)n);
 }

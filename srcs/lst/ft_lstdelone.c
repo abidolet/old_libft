@@ -18,11 +18,13 @@
  * 
  * @param lst The node to free.
  * @param del The address of the function used to delete the content.
+ * @note If del is NULL, only the node is freed.
  */
 void	ft_lstdelone(t_list *lst, void (*del)(void *))
 {
-	if (!lst || !del)
+	if (!lst)
 		return ;
-	del(lst->content);
+	if (del)
+		del(lst->content);
 	free(lst);
 }

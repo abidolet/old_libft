@@ -6,7 +6,7 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/27 13:23:44 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/30 19:34:03 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/11/14 20:32:44 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include <stdarg.h>
 # include <sys/types.h>
-# include "libft/colors.h"
 
 int		ft_putchar_fd(char c, int fd);
 int		ft_putstr_fd(char *s, int fd);

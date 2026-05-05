@@ -20,19 +20,20 @@
  * @param f The function to apply to each element of the vector.
  * @return t_vector* The vector resulting from applying f to each element of vec.
  * @return NULL If vec is NULL, f is NULL, or if a memory allocation fails.
+ * @note f returns a pointer to elt_size bytes, which are copied into the new
+ * vector. ft_vecmap does not free that pointer. The new vector uses vec's del.
  */
 t_vector	*ft_vecmap(t_vector *vec, void *(*f)(void *))
 {
 	t_vector	*res;
 	size_t		i;
 
-	if (!vec || !f || !vec->del)
+	if (!vec || !f)
 		return (NULL);
 	res = ft_vecnew(vec->elt_size, vec->del);
 	if (!res)
 		return (NULL);
-	ft_vecreserve(res, vec->size);
-	if (!res->data)
+	if (!ft_vecreserve(res, vec->size))
 	{
 		free(res);
 		return (NULL);
@@ -40,7 +41,12 @@ t_vector	*ft_vecmap(t_vector *vec, void *(*f)(void *))
 	i = 0;
 	while (i < vec->size)
 	{
-		ft_vecpush_back(res, f((char *)vec->data + i * vec->elt_size));
+		if (!ft_vecpush_back(res, f((char *)vec->data + i * vec->elt_size)))
+		{
+			ft_vecclear(res);
+			free(res);
+			return (NULL);
+		}
 		i++;
 	}
 	return (res);

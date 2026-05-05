@@ -21,6 +21,6 @@ void	ft_rbtclear(t_rbt *tree)
 {
 	if (!ft_rbnis_nil(tree->root))
 		ft_rbnclear(tree->root, tree->del);
-	tree->root = NULL;
+	tree->root = tree->nil;
 	tree->size = 0;
 }

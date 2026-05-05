@@ -11,7 +11,9 @@
 /* ************************************************************************** */
 
 #include "libft/vec.h"
+#include "libft/mem.h"
 #include <stdlib.h>
+#include <stdint.h>
 
 /**
  * @brief Merge the second vector into the first.
@@ -20,28 +22,29 @@
  * @param b The second vector.
  * @return t_vector* The merged vector.
  * @return NULL If the vectors are incompatible or if memory allocation fails.
+ * @note The elements are copied bytewise: the result shares them with a and
+ * b and does not own them, so its del is NULL.
  */
 t_vector	*ft_vecmerge(t_vector *a, t_vector *b)
 {
 	t_vector	*res;
-	size_t		i;
 
-	if (!a || !b || a->elt_size != b->elt_size)
+	if (!a || !b || a->elt_size != b->elt_size
+		|| a->size > SIZE_MAX - b->size)
 		return (NULL);
-	res = ft_vecnew(a->elt_size, a->del);
+	res = ft_vecnew(a->elt_size, NULL);
 	if (!res)
 		return (NULL);
-	ft_vecreserve(res, a->size + b->size);
-	if (!res->data)
+	if (!ft_vecreserve(res, a->size + b->size))
 	{
 		free(res);
 		return (NULL);
 	}
-	i = 0;
-	while (i < a->size)
-		ft_vecpush_back(res, (char *)a->data + a->elt_size * i++);
-	i = 0;
-	while (i < b->size)
-		ft_vecpush_back(res, (char *)b->data + b->elt_size * i++);
+	if (a->size > 0)
+		ft_memcpy(res->data, a->data, a->size * a->elt_size);
+	if (b->size > 0)
+		ft_memcpy((char *)res->data + a->size * a->elt_size, b->data,
+			b->size * b->elt_size);
+	res->size = a->size + b->size;
 	return (res);
 }

@@ -20,6 +20,7 @@
  * @param vec The vector to shrink.
  * @return true if the operation was successful.
  * @return false if the vector is NULL or if memory allocation fails.
+ * @note On failure the vector is left untouched.
  */
 bool	ft_vecshrink_to_fit(t_vector *vec)
 {
@@ -35,10 +36,7 @@ bool	ft_vecshrink_to_fit(t_vector *vec)
 		{
 			new_data = malloc(vec->elt_size * vec->size);
 			if (!new_data)
-			{
-				ft_vecclear(vec);
 				return (false);
-			}
 			ft_memcpy(new_data, vec->data, vec->elt_size * vec->size);
 		}
 		free(vec->data);

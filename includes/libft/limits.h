@@ -6,51 +6,67 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/31 20:55:53 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/30 19:33:51 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/11/14 20:28:11 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIMITS_H
 # define LIMITS_H
 
-# define INT_8_MIN (-127 - 1)
-# define INT_8_MAX 127
-# define UINT_8_MAX 255
+# ifndef CHAR_MIN
+#  define CHAR_MIN INT_8_MIN
+# endif
+# ifndef CHAR_MAX
+#  define CHAR_MAX INT_8_MAX
+# endif
+# ifndef UCHAR_MAX
+#  define UCHAR_MAX UINT_8_MAX
+# endif
 
-# define INT_16_MIN (-32767 - 1)
-# define INT_16_MAX 32767
-# define UINT_16_MAX 65535
+# ifndef SHRT_MIN
+#  define SHRT_MIN INT_16_MIN
+# endif
+# ifndef SHRT_MAX
+#  define SHRT_MAX INT_16_MAX
+# endif
+# ifndef USHRT_MAX
+#  define USHRT_MAX UINT_16_MAX
+# endif
 
-# define INT_32_MIN (-2147483647 - 1)
-# define INT_32_MAX 2147483647
-# define UINT_32_MAX 4294967295U
+# ifndef INT_MIN
+#  define INT_MIN INT_32_MIN
+# endif
+# ifndef INT_MAX
+#  define INT_MAX INT_32_MAX
+# endif
+# ifndef UINT_MAX
+#  define UINT_MAX UINT_32_MAX
+# endif
 
-# define INT_64_MIN (-9223372036854775807L - 1L)
-# define INT_64_MAX 9223372036854775807L
-# define UINT_64_MAX 18446744073709551615UL
+# ifndef LONG_MIN
+#  define LONG_MIN INT_64_MIN
+# endif
+# ifndef LONG_MAX
+#  define LONG_MAX INT_64_MAX
+# endif
+# ifndef ULONG_MAX
+#  define ULONG_MAX UINT_64_MAX
+# endif
 
-# define CHAR_MIN INT_8_MIN
-# define CHAR_MAX INT_8_MAX
-# define UCHAR_MAX UINT_8_MAX
-
-# define SHRT_MIN INT_16_MIN
-# define SHRT_MAX INT_16_MAX
-# define USHRT_MAX UINT_16_MAX
-
-# define INT_MIN INT_32_MIN
-# define INT_MAX INT_32_MAX
-# define UINT_MAX UINT_32_MAX
-
-# define LONG_MIN INT_64_MIN
-# define LONG_MAX INT_64_MAX
-# define ULONG_MAX UINT_64_MAX
-
-# define FLT_MIN 1.1754943508222875e-38F
-# define FLT_MAX 3.4028234663852886e+38F
+# ifndef FLT_MIN
+#  define FLT_MIN 1.1754943508222875e-38F
+# endif
+# ifndef FLT_MAX
+#  define FLT_MAX 3.4028234663852886e+38F
+# endif
 # define FLT_MAX_24 8.388608e+6F
 
-# define DBL_MIN 2.2250738585072014e-308
-# define DBL_MAX 1.7976931348623157e+308
+# ifndef DBL_MIN
+#  define DBL_MIN 2.2250738585072014e-308
+# endif
+# ifndef DBL_MAX
+#  define DBL_MAX 1.7976931348623157e+308
+# endif
 # define DBL_MAX_53 4.503599627370496e+15
 
 #endif

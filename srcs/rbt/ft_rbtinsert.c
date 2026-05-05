@@ -64,30 +64,20 @@ static void	fixup(t_rbt *tree, t_rbn **node, t_side side)
 }
 
 /**
- * @brief Inserts a new node with the given data into the red-black tree.
+ * @brief Links a freshly allocated node under its parent.
  * 
- * @param tree		The red-black tree to insert into.
- * @param data		The data for the new node.
- * @param current	Pointer to the current node.
- * @param parent	Pointer to the parent node.
+ * @param tree	The red-black tree to link into.
+ * @param parent	The parent node (nil if the tree is empty).
+ * @param new	The node to link.
  */
-static void	find_pos(t_rbt *tree, void *data, t_rbn **current, t_rbn **parent)
+static void	link_node(t_rbt *tree, t_rbn *parent, t_rbn *new)
 {
-	int		cmp;
-
-	*current = tree->root;
-	*parent = tree->nil;
-	while (*current != tree->nil)
-	{
-		*parent = *current;
-		cmp = tree->cmp(data, ft_rbnget_data(*current));
-		if (cmp == 0)
-			break ;
-		else if (cmp < 0)
-			*current = ft_rbnget_left(*current);
-		else
-			*current = ft_rbnget_right(*current);
-	}
+	if (ft_rbnis_nil(parent))
+		tree->root = new;
+	else if (tree->cmp(ft_rbnget_data(new), ft_rbnget_data(parent)) < 0)
+		ft_rbnattach(parent, new, LEFT);
+	else
+		ft_rbnattach(parent, new, RIGHT);
 }
 
 /**
@@ -95,32 +85,31 @@ static void	find_pos(t_rbt *tree, void *data, t_rbn **current, t_rbn **parent)
  * 
  * @param tree	The red-black tree to attach to.
  * @param data	The data for the new node.
+ * @param ok	Set to false if the allocation failed, true otherwise.
  * @return t_rbn* The new node if it was attached, nil if not.
  */
-static t_rbn	*attach_to_tree(t_rbt *tree, void *data)
+static t_rbn	*attach_to_tree(t_rbt *tree, void *data, bool *ok)
 {
 	t_rbn	*new;
 	t_rbn	*current;
 	t_rbn	*parent;
 
-	find_pos(tree, data, &current, &parent);
+	*ok = true;
+	ft_rbtfind_pos(tree, data, &current, &parent);
 	if (current != tree->nil)
 	{
+		if (tree->del && ft_rbnget_data(current) != data)
+			tree->del(ft_rbnget_data(current));
 		ft_rbnset_data(current, data);
 		return (tree->nil);
 	}
 	new = ft_rbnnew(tree->nil, data);
 	if (!new)
 	{
-		ft_rbtclear(tree);
+		*ok = false;
 		return (tree->nil);
 	}
-	if (ft_rbnis_nil(parent))
-		tree->root = new;
-	else if (tree->cmp(data, ft_rbnget_data(parent)) < 0)
-		ft_rbnattach(parent, new, LEFT);
-	else
-		ft_rbnattach(parent, new, RIGHT);
+	link_node(tree, parent, new);
 	return (new);
 }
 
@@ -129,18 +118,25 @@ static t_rbn	*attach_to_tree(t_rbt *tree, void *data)
  * 
  * @param tree	The red-black tree to insert into.
  * @param data	The data for the new node.
- * @note If a node with the given data already exists, its data is updated.
- * @note If a malloc fails, the tree is cleared. Please free nil then the tree.
+ * @return true on success (inserted or updated), false if the allocation of
+ * the node failed.
+ * @note If a node with the given data already exists, its old data is
+ * released with the tree's del function (if any and if the pointers differ)
+ * and replaced by the new data.
+ * @note If the allocation fails, the tree is left untouched and the caller
+ * keeps ownership of data.
  */
-void	ft_rbtinsert(t_rbt *tree, void *data)
+bool	ft_rbtinsert(t_rbt *tree, void *data)
 {
 	t_rbn	*new;
+	bool	ok;
 
-	new = attach_to_tree(tree, data);
+	new = attach_to_tree(tree, data, &ok);
 	if (ft_rbnis_nil(new))
-		return ;
+		return (ok);
 	while (!ft_rbnis_root(new) && ft_rbnis_red(ft_rbnget_parent(new)))
 		fixup(tree, &new, !ft_rbnis_left_child(ft_rbnget_parent(new)));
 	ft_rbnset_color(tree->root, RBT_BLACK);
 	tree->size++;
+	return (true);
 }

@@ -5,10 +5,10 @@ LOG_LEVEL ?= 1
 
 CC := cc
 CWARNS := -Wall -Wextra -pedantic -Wshadow -Wconversion -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Waggregate-return -Wfloat-equal -Wvla
-CFLAGS := -Werror $(CWARNS) -Iincludes -MD -DPRETTY=$(PRETTY) -DLOG_LEVEL=$(LOG_LEVEL)
+CFLAGS := -Werror $(CWARNS) -Iincludes -MD -MP -DPRETTY=$(PRETTY) -DLOG_LEVEL=$(LOG_LEVEL)
 
 ifeq ($(MODE), debug)
-	CFLAGS := $(CWARNS) -Iincludes -MD -DPRETTY=$(PRETTY) -DLOG_LEVEL=$(LOG_LEVEL) -g3
+	CFLAGS := $(CWARNS) -Iincludes -MD -MP -DPRETTY=$(PRETTY) -DLOG_LEVEL=$(LOG_LEVEL) -g3
 endif
 
 VPATH :=	srcs/algo		\
@@ -29,6 +29,15 @@ VPATH :=	srcs/algo		\
 			:srcs/vec		\
 
 BUILD_DIR := .build-$(MODE)
+FLAGS_STAMP := .build-$(MODE).flags
+ARCHIVE_STAMP := .build-archive.flags
+STAMP_DATA := $(MODE) $(CFLAGS)
+ifneq ($(shell cat $(FLAGS_STAMP) 2>/dev/null), $(STAMP_DATA))
+$(file >$(FLAGS_STAMP),$(STAMP_DATA))
+endif
+ifneq ($(shell cat $(ARCHIVE_STAMP) 2>/dev/null), $(STAMP_DATA))
+$(file >$(ARCHIVE_STAMP),$(STAMP_DATA))
+endif
 
 SRCS_ALGO :=	ft_binary_search.c		\
 				ft_linear_search.c		\
@@ -205,6 +214,7 @@ SRCS_RBT :=		ft_rbtat.c				\
 				ft_rbtempty.c			\
 				ft_rbterase.c			\
 				ft_rbtfind.c			\
+				ft_rbtfind_pos.c			\
 				ft_rbtheight.c			\
 				ft_rbtinit.c			\
 				ft_rbtinsert.c			\
@@ -254,9 +264,14 @@ SRCS_STR :=		ft_split.c				\
 				ft_strtrim.c			\
 				ft_substr.c				\
 
-SRCS_TO :=		ft_atoi.c				\
+SRCS_TO :=		ft_atod.c				\
+				ft_atof.c				\
+				ft_atoi.c				\
 				ft_atol.c				\
 				ft_itoa.c				\
+				ft_strtod.c				\
+				ft_strtod_utils.c		\
+				ft_strtof.c				\
 				ft_strtoi.c				\
 				ft_strtol.c				\
 				ft_tolower.c			\
@@ -266,6 +281,7 @@ SRCS_VEC :=		ft_vecassign.c			\
 				ft_vecat.c				\
 				ft_vecback.c			\
 				ft_vecclear.c			\
+				ft_vecclone.c			\
 				ft_vecempty.c			\
 				ft_vecend.c				\
 				ft_vecerase.c			\
@@ -322,25 +338,28 @@ all: $(NAME)
 debug:
 		$(MAKE) MODE=debug
 
-$(NAME): $(BUILD_DIR) $(OBJS)
+$(NAME): $(OBJS) $(ARCHIVE_STAMP) | $(BUILD_DIR)
+		rm -f $(NAME)
 		ar rcs $(NAME) $(OBJS)
 
 $(BUILD_DIR):
 		mkdir -p $(BUILD_DIR)
 
-$(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR)
+$(BUILD_DIR)/%.o: %.c $(FLAGS_STAMP) Makefile | $(BUILD_DIR)
 		$(CC) $(CFLAGS) -c $< -o $@
 ifeq ($(PRETTY), 1)
 	printf "$(GRAY)compiling: $(BLUE)%-40s $(GRAY)[%d/%d]$(RESET)\n" "$<" "$$(ls $(BUILD_DIR) | grep -c '\.o')" "$(words $(SRCS))"
 endif
 
 clean:
-		rm -rf .build-*
+		rm -rf .build-* $(ARCHIVE_STAMP)
 
 fclean: clean
 		rm -f $(NAME)
 
-re: fclean all
+re:
+		$(MAKE) fclean
+		$(MAKE) all
 
 bonus: all
 

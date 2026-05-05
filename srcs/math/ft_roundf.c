@@ -20,7 +20,12 @@
  */
 float	ft_roundf(float x)
 {
-	if (x >= 0)
-		return (ft_floorf(x + 0.5f));
-	return (ft_ceilf(x - 0.5f));
+	float	t;
+
+	t = ft_truncf(x);
+	if (x - t >= 0.5f)
+		t += 1.0f;
+	else if (x - t <= -0.5f)
+		t -= 1.0f;
+	return (t);
 }

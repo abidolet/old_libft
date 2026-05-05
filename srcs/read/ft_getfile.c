@@ -20,6 +20,9 @@
  * @param fd		The file descriptor to read from.
  * @return ssize_t The number of bytes read.
  * @return -1 if an allocation fails or if an error occurs while reading.
+ * @note The data may contain any byte, including NUL and 0xFF.
+ * @note Leftover bytes are kept in a static per-fd buffer: closing an fd before
+ * EOF and reusing its number for another file returns the stale bytes.
  */
 ssize_t	ft_getfile(char **fileptr, size_t *n, int fd)
 {

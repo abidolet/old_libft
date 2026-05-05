@@ -23,6 +23,12 @@
 
 # define FD_MAX 1024
 
+typedef struct s_fdbuf
+{
+	char	buf[BUFFER_SIZE + 1];
+	size_t	len;
+}	t_fdbuf;
+
 bool		ft_checkextension(const char *filename, const char *extension);
 ssize_t		ft_getdelim(char **lineptr, size_t *n, int delim, int fd);
 ssize_t		ft_getline(char **lineptr, size_t *n, int fd);

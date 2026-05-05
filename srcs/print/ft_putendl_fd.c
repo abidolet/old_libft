@@ -17,9 +17,18 @@
  * 
  * @param s		The string to output.
  * @param fd	The file descriptor to write to.
- * @return The number of bytes written.
+ * @return The number of bytes written, or -1 on error.
  */
 int	ft_putendl_fd(char *s, int fd)
 {
-	return (ft_putstr_fd(s, fd) + ft_putchar_fd('\n', fd));
+	int	len;
+	int	ret;
+
+	len = ft_putstr_fd(s, fd);
+	if (len < 0)
+		return (-1);
+	ret = ft_putchar_fd('\n', fd);
+	if (ret < 0)
+		return (-1);
+	return (len + ret);
 }

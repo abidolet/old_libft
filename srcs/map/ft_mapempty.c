@@ -22,5 +22,5 @@ bool	ft_mapempty(t_map *map)
 {
 	if (!map || !map->tree)
 		return (true);
-	return (ft_rbtempty(map->tree) == 0);
+	return (ft_rbtempty(map->tree));
 }

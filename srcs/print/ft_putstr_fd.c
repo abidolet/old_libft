@@ -19,9 +19,11 @@
  * 
  * @param s		The string to output.
  * @param fd	The file descriptor to write to.
- * @return The number of bytes written.
+ * @return The number of bytes written (0 if s is NULL), or -1 on error.
  */
 int	ft_putstr_fd(char *s, int fd)
 {
+	if (!s)
+		return (0);
 	return ((int)write(fd, s, ft_strlen(s)));
 }

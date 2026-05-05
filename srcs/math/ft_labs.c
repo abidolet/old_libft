@@ -21,6 +21,6 @@
 unsigned long	ft_labs(long n)
 {
 	if (n < 0)
-		return ((unsigned long)-n);
+		return (0UL - (unsigned long)n);
 	return ((unsigned long)n);
 }

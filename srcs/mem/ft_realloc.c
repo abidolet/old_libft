@@ -11,17 +11,21 @@
 /* ************************************************************************** */
 
 #include "libft/mem.h"
+#include "libft/math.h"
 #include <stdlib.h>
 
 /**
  * @brief Changes the size of the memory block pointed to by ptr to size bytes.
  * 
  * @param ptr	Pointer to a memory block previously allocated.
- * @param size	New size for the memory block, in bytes.
+ * @param new_size	New size for the memory block, in bytes.
+ * @param old_size	Current size of the memory block, in bytes.
  * @return void* A pointer to the reallocated memory.
  * @return NULL if the new size equals zero if the allocation fails.
- * @note If ptr is NULL, the function behaves like malloc(size).
- * @note If size is zero the function behaves like free(ptr) and returns NULL.
+ * @note If ptr is NULL, the function behaves like malloc(new_size).
+ * @note At most min(old_size, new_size) bytes are copied.
+ * @note If new_size is zero the function behaves like free(ptr) and returns
+ * NULL.
  */
 void	*ft_realloc(void *ptr, size_t new_size, size_t old_size)
 {
@@ -37,7 +41,7 @@ void	*ft_realloc(void *ptr, size_t new_size, size_t old_size)
 	res = malloc(new_size);
 	if (!res)
 		return (NULL);
-	ft_memcpy(res, ptr, old_size);
+	ft_memcpy(res, ptr, ft_zumin(old_size, new_size));
 	free(ptr);
 	return (res);
 }

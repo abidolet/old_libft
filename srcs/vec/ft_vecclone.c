@@ -11,13 +11,17 @@
 /* ************************************************************************** */
 
 #include "libft/vec.h"
+#include "libft/mem.h"
+#include <stdlib.h>
 
 /**
- * @brief Creates a deep copy of the given vector, including its elements.
+ * @brief Creates a shallow copy of the given vector.
  * 
  * @param vec The vector to clone.
  * @return t_vector* A pointer to the newly cloned vector.
  * @return NULL If the input vector is NULL or if memory allocation fails.
+ * @note The elements are copied bytewise: the clone shares them with the
+ * original and does not own them, so its del is NULL.
  */
 t_vector	*ft_vecclone(t_vector *vec)
 {
@@ -25,11 +29,10 @@ t_vector	*ft_vecclone(t_vector *vec)
 
 	if (!vec)
 		return (NULL);
-	clone = ft_vecnew(vec->elt_size, vec->del);
+	clone = ft_vecnew(vec->elt_size, NULL);
 	if (!clone)
 		return (NULL);
-	ft_vecreserve(clone, vec->capacity);
-	if (!clone->data && vec->capacity > 0)
+	if (!ft_vecreserve(clone, vec->size))
 	{
 		free(clone);
 		return (NULL);

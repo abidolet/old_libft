@@ -13,7 +13,8 @@
 #include "libft/set.h"
 
 /**
- * @brief Returns the node at the given index in the tree.
+ * @brief Returns the node at the given index in the in-order sequence (index 0
+ * is the smallest element).
  * 
  * @param tree	The tree to search in
  * @param index	The index of the node to find
@@ -23,10 +24,8 @@ t_rbn	*ft_rbtat(t_rbt *tree, size_t index)
 {
 	t_rbn	*node;
 
-	node = tree->root;
+	node = ft_rbtmin(tree);
 	while (!ft_rbnis_nil(node) && index--)
-	{
 		node = ft_rbnnext(node);
-	}
 	return (node);
 }

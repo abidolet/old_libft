@@ -22,23 +22,29 @@
  */
 static t_list	*merge(t_list *a, t_list *b, int (*cmp)(void *, void *))
 {
-	t_list	*res;
+	t_list	head;
+	t_list	*tail;
 
-	if (!a)
-		return (b);
-	else if (!b)
-		return (a);
-	if (cmp(a->content, b->content) <= 0)
+	tail = &head;
+	while (a && b)
 	{
-		res = a;
-		res->next = merge(a->next, b, cmp);
+		if (cmp(a->content, b->content) <= 0)
+		{
+			tail->next = a;
+			a = a->next;
+		}
+		else
+		{
+			tail->next = b;
+			b = b->next;
+		}
+		tail = tail->next;
 	}
+	if (a)
+		tail->next = a;
 	else
-	{
-		res = b;
-		res->next = merge(a, b->next, cmp);
-	}
-	return (res);
+		tail->next = b;
+	return (head.next);
 }
 
 /**

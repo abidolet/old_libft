@@ -21,6 +21,6 @@
 unsigned int	ft_abs(int n)
 {
 	if (n < 0)
-		return ((unsigned int)-n);
+		return (0U - (unsigned int)n);
 	return ((unsigned int)n);
 }

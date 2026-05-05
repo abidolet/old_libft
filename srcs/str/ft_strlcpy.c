@@ -18,14 +18,21 @@
  * @param dest The destination buffer where the content is to be copied.
  * @param src The string to be copied.
  * @param size The size of the destination buffer.
- * @return size_t The length of the string they tried to create.
+ * @return size_t The length of src (the string they tried to create).
+ * @return 0 if src is NULL.
+ * @note Nothing is written if dest is NULL or size is zero.
  */
 size_t	ft_strlcpy(char *dest, const char *src, size_t size)
 {
-	if (!dest || !src)
-		return (ft_strlen(src));
+	size_t	len;
+
+	if (!src)
+		return (0);
+	len = ft_strlen(src);
+	if (!dest || size == 0)
+		return (len);
 	while (*src && --size)
 		*dest++ = *src++;
 	*dest = 0;
-	return (ft_strlen(src));
+	return (len);
 }

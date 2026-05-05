@@ -6,12 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/28 16:02:30 by abidolet          #+#    #+#             */
-/*   Updated: 2026/04/24 10:04:33 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/11/14 19:56:36 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/ft_printf.h"
-#include "libft/mem.h"
 #include <stdlib.h>
 
 /**
@@ -20,20 +19,26 @@
  * @param strp	Pointer to string where output will be stored
  * @param fmt	Format string
  * @param ap	Variadic argument list
- * @return Number of characters printed, or -1 on error
+ * @return Number of characters printed,
+ * @return -1 on error
  */
 int	ft_vasprintf(char **strp, const char *fmt, va_list ap)
 {
-	t_data	data;
+	int	size;
 
 	if (!strp || !fmt)
 		return (-1);
-	ft_bzero(&data, sizeof(t_data));
-	data.fmt = (char *)fmt;
-	data.size = (size_t)-1;
-	va_copy(data.arg, ap);
-	run(&data);
-	va_end(data.arg);
-	*strp = malloc(data.n + 1);
-	return (ft_vsnprintf(*strp, data.n + 1, fmt, ap));
+	size = ft_vsnprintf(NULL, 0, fmt, ap);
+	if (size < 0)
+		return (-1);
+	*strp = malloc((size_t)size + 1);
+	if (!*strp)
+		return (-1);
+	if (ft_vsnprintf(*strp, (size_t)size + 1, fmt, ap) != size)
+	{
+		free(*strp);
+		*strp = NULL;
+		return (-1);
+	}
+	return (size);
 }

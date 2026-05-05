@@ -20,5 +20,7 @@
  */
 void	*ft_vecend(t_vector *vec)
 {
-	return ((char *)ft_vecback(vec) + vec->elt_size);
+	if (!vec || vec->size == 0)
+		return (NULL);
+	return ((char *)vec->data + vec->size * vec->elt_size);
 }

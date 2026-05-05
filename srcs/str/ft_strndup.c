@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "libft/str.h"
-#include "libft/math.h"
+#include "libft/mem.h"
 #include <stdlib.h>
 
 /**
@@ -25,13 +25,17 @@
 char	*ft_strndup(const char *s, size_t n)
 {
 	char	*res;
+	size_t	len;
 
 	if (!s)
 		return (NULL);
-	n = ft_zumin(ft_strlen(s), n) + 1;
-	res = malloc(n);
+	len = 0;
+	while (len < n && s[len])
+		len++;
+	res = malloc(len + 1);
 	if (!res)
 		return (NULL);
-	ft_strlcpy(res, s, n);
+	ft_memcpy(res, s, len);
+	res[len] = '\0';
 	return (res);
 }

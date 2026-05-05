@@ -35,7 +35,7 @@ bool	ft_mapcontains(t_map *map, void *key);
 bool	ft_mapempty(t_map *map);
 void	ft_maperase(t_map *map, void *key);
 t_pair	*ft_mapfind(t_map *map, void *key);
-void	ft_mapinsert(t_map *map, void *key, void *value);
+bool	ft_mapinsert(t_map *map, void *key, void *value);
 void	ft_mapiter(t_map *map, void (*f)(void *));
 t_map	*ft_mapnew(int (*cmp)(const void *, const void *),
 			void (*del_key)(void *), void (*del_value)(void *));

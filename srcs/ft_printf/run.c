@@ -18,26 +18,32 @@
 #include "libft/math.h"
 #include <stdlib.h>
 
-static void	putch(t_data *data, char c)
+static size_t	room(t_data *data)
 {
-	if (data->n < data->size)
-	{
-		if (data->str)
-			data->str[data->n] = c;
-		data->n++;
-	}
+	if (!data->str || data->size == 0 || data->n >= data->size - 1)
+		return (0);
+	return (data->size - 1 - data->n);
 }
 
-static void	puthex(char *s, size_t n, char c, size_t len)
+static void	putch(t_data *data, char c)
 {
-	while (len--)
-	{
-		if (n % 16 < 10)
-			s[len] = (char)(n % 16 + '0');
-		else
-			s[len] = (char)(n % 16 - 10) + c;
-		n /= 16;
-	}
+	if (room(data))
+		data->str[data->n] = c;
+	data->n++;
+}
+
+static void	fill(t_data *data, char c, size_t len)
+{
+	if (room(data))
+		ft_memset(data->str + data->n, c, ft_zumin(len, room(data)));
+	data->n += len;
+}
+
+static void	copy(t_data *data, const char *src, size_t len)
+{
+	if (room(data))
+		ft_memcpy(data->str + data->n, src, ft_zumin(len, room(data)));
+	data->n += len;
 }
 
 static size_t	nbrlen(size_t n, size_t base)
@@ -47,13 +53,35 @@ static size_t	nbrlen(size_t n, size_t base)
 	return (1 + nbrlen(n / base, base));
 }
 
-static void	putunbr(char *s, size_t n, size_t len)
+static void	putdigits(t_data *data, size_t n, size_t base, char a)
 {
-	while (len--)
+	char	buf[20];
+	size_t	len;
+	size_t	i;
+
+	len = nbrlen(n, base);
+	i = len;
+	while (i--)
 	{
-		s[len] = (char)(n % 10 + '0');
-		n /= 10;
+		if (n % base < 10)
+			buf[i] = (char)(n % base + '0');
+		else
+			buf[i] = (char)(n % base - 10) + a;
+		n /= base;
 	}
+	copy(data, buf, len);
+}
+
+static void	putnum(t_data *data, size_t n, size_t base, char a, size_t len)
+{
+	size_t	ndigits;
+
+	if (len == 0)
+		return ;
+	ndigits = nbrlen(n, base);
+	if (len > ndigits)
+		fill(data, '0', len - ndigits);
+	putdigits(data, n, base, a);
 }
 
 static void	put_padding(t_data *data, size_t len)
@@ -64,14 +92,10 @@ static void	put_padding(t_data *data, size_t len)
 		min = data->flags.width - len;
 	else
 		min = 0;
-	if (data->str)
-	{
-		if (data->flags.type & ZERO && !(data->flags.type & DOT))
-			ft_memset(data->str + data->n, '0', min);
-		else
-			ft_memset(data->str + data->n, ' ', min);
-	}
-	data->n += min;
+	if (data->flags.type & ZERO && !(data->flags.type & DOT))
+		fill(data, '0', min);
+	else
+		fill(data, ' ', min);
 }
 
 static void	puthex_flags(t_data *data, size_t n, char c)
@@ -83,7 +107,6 @@ static void	puthex_flags(t_data *data, size_t n, char c)
 		len = 0;
 	else if (data->flags.type & DOT && data->flags.precision > len)
 		len = data->flags.precision;
-	len = ft_zumin(len, data->size - data->n);
 	if (!(data->flags.type & MINUS))
 		put_padding(data, len);
 	if (data->flags.type & HASH && n != 0)
@@ -91,9 +114,7 @@ static void	puthex_flags(t_data *data, size_t n, char c)
 		putch(data, '0');
 		putch(data, c);
 	}
-	if (data->str)
-		puthex(data->str + data->n, n, c - ('x' - 'a'), len);
-	data->n += len;
+	putnum(data, n, 16, c - ('x' - 'a'), len);
 	if (data->flags.type & MINUS)
 		put_padding(data, len);
 }
@@ -107,12 +128,9 @@ static void	putunbr_flags(t_data *data, size_t n)
 		len = 0;
 	else if (data->flags.type & DOT && data->flags.precision > len)
 		len = data->flags.precision;
-	len = ft_zumin(len, data->size - data->n);
 	if (!(data->flags.type & MINUS))
 		put_padding(data, len);
-	if (data->str)
-		putunbr(data->str + data->n, n, len);
-	data->n += len;
+	putnum(data, n, 10, 'a', len);
 	if (data->flags.type & MINUS)
 		put_padding(data, len);
 }
@@ -148,11 +166,8 @@ static void	putnbr_flags(t_data *data, ssize_t n)
 		len = 0;
 	else if (data->flags.type & DOT && data->flags.precision > len)
 		len = data->flags.precision;
-	len = ft_zumin(len, data->size - data->n);
 	putnbr_flags_padding(data, n < 0, len);
-	if (data->str)
-		putunbr(data->str + data->n, ft_zdabs(n), len);
-	data->n += len;
+	putnum(data, ft_zdabs(n), 10, 'a', len);
 	if (data->flags.type & MINUS)
 		put_padding(data, len + (n < 0));
 }
@@ -169,17 +184,16 @@ static void	putstr_flags(t_data *data, char *s)
 {
 	size_t	len;
 
-	if (!s && !(data->flags.type & DOT && data->flags.precision < 6))
+	if (!s && data->flags.type & DOT && data->flags.precision < 6)
+		s = "";
+	else if (!s)
 		s = "(null)";
 	len = ft_strlen(s);
 	if (data->flags.type & DOT && data->flags.precision < len)
 		len = data->flags.precision;
-	len = ft_zumin(len, data->size - data->n);
 	if (!(data->flags.type & MINUS))
 		put_padding(data, len);
-	if (data->str)
-		ft_strlcpy(data->str + data->n, s, len + 1);
-	data->n += len;
+	copy(data, s, len);
 	if (data->flags.type & MINUS)
 		put_padding(data, len);
 }
@@ -192,15 +206,12 @@ static void	putptr_flags(t_data *data, void *ptr)
 		putstr_flags(data, "(nil)");
 	else
 	{
-		len = ft_zumin(nbrlen((size_t)ptr, 16), data->size - data->n);
+		len = nbrlen((size_t)ptr, 16);
 		if (!(data->flags.type & MINUS))
 			put_padding(data, len + 2);
-		if (data->str)
-			ft_strlcpy(data->str + data->n, "0x", 3);
-		data->n += 2;
-		if (data->str)
-			puthex(data->str + data->n, (size_t)ptr, 'a', len);
-		data->n += len;
+		putch(data, '0');
+		putch(data, 'x');
+		putdigits(data, (size_t)ptr, 16, 'a');
 		if (data->flags.type & MINUS)
 			put_padding(data, len + 2);
 	}
@@ -279,7 +290,8 @@ static void	handle_type(t_data *data)
 		*(va_arg(data->arg, int *)) = (int)data->n;
 	else
 		handle_length(data);
-	data->fmt++;
+	if (*data->fmt)
+		data->fmt++;
 }
 
 static void	parse_flags(char *str, t_data *data)
@@ -318,25 +330,16 @@ static void	parse_flags(char *str, t_data *data)
 void	run(t_data *data)
 {
 	char	*tmp;
-	size_t	min;
 
-	while (*data->fmt && data->n < data->size)
+	while (*data->fmt)
 	{
 		tmp = ft_strchr(data->fmt, '%');
 		if (!tmp)
 		{
-			if (data->str)
-				ft_strlcpy(data->str + data->n, data->fmt,
-					data->size - data->n + 1);
-			data->n = ft_zumin(data->size, data->n + ft_strlen(data->fmt));
+			copy(data, data->fmt, ft_strlen(data->fmt));
 			break ;
 		}
-		min = ft_zumin(data->size - data->n, (size_t)(tmp - data->fmt));
-		if (data->str)
-			ft_strlcpy(data->str + data->n, data->fmt, min + 1);
-		data->n += min;
-		if (data->n >= data->size)
-			break ;
+		copy(data, data->fmt, (size_t)(tmp - data->fmt));
 		parse_flags(tmp + 1, data);
 		handle_type(data);
 	}

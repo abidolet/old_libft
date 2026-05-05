@@ -20,7 +20,12 @@
  */
 double	ft_round(double x)
 {
-	if (x >= 0)
-		return (ft_floor(x + 0.5));
-	return (ft_ceil(x - 0.5));
+	double	t;
+
+	t = ft_trunc(x);
+	if (x - t >= 0.5)
+		t += 1.0;
+	else if (x - t <= -0.5)
+		t -= 1.0;
+	return (t);
 }

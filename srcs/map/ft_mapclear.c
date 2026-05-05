@@ -14,9 +14,13 @@
 #include <stdlib.h>
 
 /**
- * @brief Clears and frees all elements in the map.
+ * @brief Destroys the contents of the map: every pair (and its key and value
+ * through del_key / del_value), the tree and its nil sentinel.
  * 
  * @param map The map to clear.
+ * @note The t_map structure itself is not freed and map->tree is set to NULL:
+ * every map function checks it, so a cleared map is inert. Free the map
+ * afterwards.
  */
 void	ft_mapclear(t_map *map)
 {
@@ -37,6 +41,7 @@ void	ft_mapclear(t_map *map)
 		node = ft_rbnnext(node);
 	}
 	ft_rbtclear(map->tree);
+	free(map->tree->nil);
 	free(map->tree);
-	free(map->tree);
+	map->tree = NULL;
 }
