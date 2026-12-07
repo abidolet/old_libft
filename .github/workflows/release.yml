@@ -1,0 +1,23 @@
+name: release
+
+on:
+  push:
+    branches: ['release/*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+      - run: .github/scripts/release.sh
+        env:
+          BRANCH: ${{ github.ref_name }}
