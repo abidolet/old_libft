@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - 'main'
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: norm
+            pipx: norminette
+          - check: doc
+            apt: doxygen
+          - check: tidy
+            apt: clang-tidy
+          - check: includes
+            pipx: clang-tidy==21.1.0
+          - check: analyzer
+          - check: cppcheck
+            apt: cppcheck
+          - check: makefile
+          - check: symbols
+          - check: test
+            apt: libcriterion-dev
+          - check: memory
+            apt: libcriterion-dev valgrind
+          - check: coverage
+            apt: libcriterion-dev
+          - check: scripts
+            pipx: actionlint-py
+    steps:
+      - uses: actions/checkout@v7
+      - if: matrix.apt
+        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.apt }}
+      - if: matrix.pipx
+        run: pipx install ${{ matrix.pipx }}
+      - run: make -C .github ${{ matrix.check }}
