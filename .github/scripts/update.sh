@@ -33,32 +33,35 @@ path=$(git config -f "$work/.github/libft" --default libft --get libft.path)
 [[ ! "/$path/" =~ /(\.\.?|\.git|\.github)?/ ]] || fatal "invalid libft.path: $path"
 git -C "$work" fetch -q --depth 1 origin "$base" || fatal "no branch $base"
 git -C "$work" checkout -q -B "$HEAD_BRANCH" FETCH_HEAD
-[[ -f "$work/$path/Makefile" ]] || fatal "no libft in $path on $base, set libft.path in .github/libft"
+action=update
+[[ -e "$work/$path" ]] || action=add
+[[ $action == add || -f "$work/$path/Makefile" ]] || fatal "$path on $base is not a libft, set libft.path in .github/libft"
 
 rm -rf "${work:?}/$path"
-mkdir "$work/$path"
+mkdir -p "$work/$path"
 git archive HEAD -- . ':!.github' ':!README.md' | tar -x -C "$work/$path"
 git -C "$work" add -A -- "$path"
 if git -C "$work" diff --cached --quiet; then
 	finish "$repo: already up to date"
 fi
 git -C "$work" -c user.name='libft[bot]' -c user.email='libft[bot]@users.noreply.github.com' \
-	commit -q -m "chore(libft): update to $version"
+	commit -q -m "chore(libft): $action $version"
 git -C "$work" push -q --force origin "$HEAD_BRANCH"
 sha=$(git -C "$work" rev-parse HEAD)
 
 url=$(gh pr list -R "$repo" --head "$HEAD_BRANCH" --base "$base" --json url --jq '.[].url')
 if [[ -z "$url" ]]; then
-	url=$(gh pr create -R "$repo" --head "$HEAD_BRANCH" --base "$base" --title "chore(libft): update libft" \
-		--body "Copy of https://github.com/$GITHUB_REPOSITORY, merged once the CI passes.")
+	url=$(gh pr create -R "$repo" --head "$HEAD_BRANCH" --base "$base" --title "chore(libft): $action libft" \
+		--body "Copy of https://github.com/$GITHUB_REPOSITORY in \`$path\`. The first one is merged by hand, the next ones once the CI passes.")
 fi
+[[ $action == update ]] || finish "$repo: no libft yet, merge the first pull request yourself: $url"
 
 for ((tries = 0; tries < TRIES; )); do
 	state=$(ci_state "$sha")
 	case $state in
 		success)
 			gh pr merge "$url" -R "$repo" --squash --delete-branch --match-head-commit "$sha" \
-				--subject "chore(libft): update to $version" \
+				--subject "chore(libft): $action $version" \
 				|| fatal "CI passed but the merge was refused: $url"
 			finish "$repo: updated to $version"
 			;;

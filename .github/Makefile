@@ -39,7 +39,6 @@ SCRIPTS :=		calls.sh	\
 				makefile.sh	\
 				memory.sh	\
 				progress.sh	\
-				release.sh	\
 				steps.sh	\
 				summary.sh	\
 				symbols.sh	\
