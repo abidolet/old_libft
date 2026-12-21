@@ -37,6 +37,4 @@ jobs:
       - name: Install validate-branch-name
         run: npm install -D validate-branch-name
       - name: Validate branch name
-        env:
-          BRANCH: ${{ github.head_ref }}
-        run: npx validate-branch-name -t "$BRANCH"
+        run: npx validate-branch-name -t "$GITHUB_HEAD_REF"
