@@ -1,9 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches:
-      - '**'
   pull_request:
     branches:
       - 'develop'
@@ -24,3 +21,57 @@ jobs:
       - uses: actions/checkout@v7
       - run: python3 -m pip install -U norminette
       - run: norminette
+
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang-tidy
+        run: sudo apt-get update && sudo apt-get install -y clang-tidy
+      - name: Run clang-tidy
+        run: |
+          clang-tidy --warnings-as-errors='*' $(find src -name '*.c') -- -Wall -Wextra -Werror -Iinclude
+
+  tidy-review:
+    needs: tidy
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ZedThree/clang-tidy-review@v0.23.1
+        with:
+          config_file: .clang-tidy
+          clang_tidy_version: '18'
+          num_comments_as_exitcode: false
+
+  commitlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Install commitlint
+        run: npm install -D @commitlint/cli @commitlint/config-conventional
+      - name: Validate current commit
+        run: npx commitlint --last --verbose
+
+  branchlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Install validate-branch-name
+        run: npm install -D validate-branch-name
+      - name: Validate branch name
+        run: npx validate-branch-name -t "$GITHUB_HEAD_REF"
