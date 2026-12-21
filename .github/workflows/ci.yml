@@ -4,9 +4,7 @@ on:
   push:
     branches:
       - '**'
-      - !'main'
-      - !'develop'
-  pull_request::
+  pull_request:
     branches:
       - 'develop'
 
@@ -29,4 +27,3 @@ jobs:
       - uses: actions/checkout@v7
       - run: python3 -m pip install -U norminette
       - run: norminette
-
