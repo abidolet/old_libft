@@ -1,0 +1,4 @@
+{
+	"pattern": "^(main|develop)$|^(feat|fix|release|chore)/[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+	"errorMsg": "Branch name is invalid, rename it with `git branch -m <type>/<description>`"
+}
