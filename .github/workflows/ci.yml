@@ -45,6 +45,7 @@ jobs:
           config_file: .clang-tidy
           clang_tidy_version: '21'
           extra_arguments: '--extra-arg=-Wall --extra-arg=-Wextra --extra-arg=-Iinclude'
+          include_context_lines: true
 
   commitlint:
     runs-on: ubuntu-latest
