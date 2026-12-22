@@ -25,7 +25,7 @@ jobs:
   tidy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install clang-tidy
         run: sudo apt-get update && sudo apt-get install -y clang-tidy
       - name: Run clang-tidy
@@ -39,12 +39,12 @@ jobs:
     permissions:
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ZedThree/clang-tidy-review@v0.23.1
         with:
           config_file: .clang-tidy
-          clang_tidy_version: '18'
-          num_comments_as_exitcode: false
+          clang_tidy_version: '21'
+          extra_arguments: '--extra-arg=-Wall --extra-arg=-Wextra --extra-arg=-Iinclude'
 
   commitlint:
     runs-on: ubuntu-latest
