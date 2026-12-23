@@ -6,9 +6,11 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:51:16 by abidolet          #+#    #+#             */
-/*   Updated: 2026/12/22 13:40:42 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:32:48 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "str/str.h"
 
 int	ft_strlen(const char *s)
 {

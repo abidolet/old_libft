@@ -6,13 +6,14 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:51:30 by abidolet          #+#    #+#             */
-/*   Updated: 2026/12/20 15:51:42 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:44:57 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 
-int	ft_strlen(const char *s);
+# include "str/str.h"
+# include "mem/mem.h"
 
 #endif
