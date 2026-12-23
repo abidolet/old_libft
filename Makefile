@@ -4,13 +4,13 @@ PRETTY ?= 1
 
 CC := cc
 CWARNS := -Wall -Wextra
-CFLAGS := -Werror $(CWARNS) -Iincludes -MD -DPRETTY=$(PRETTY)
+CFLAGS := -Werror $(CWARNS) -Iinclude -MD -MP -DPRETTY=$(PRETTY)
 
 VPATH := src
 
 BUILD_DIR := .build-$(MODE)
 
-SRCS := ft_strlen.c
+SRCS := ft_strlen.c ft_strdup.c
 
 OBJS := $(addprefix $(BUILD_DIR)/, $(SRCS:.c=.o))
 DEPS := $(OBJS:.o=.d)

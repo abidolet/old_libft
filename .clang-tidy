@@ -3,12 +3,18 @@ Checks: >
   clang-diagnostic-*,
   clang-analyzer-*,
   bugprone-*,
+  -bugprone-easily-swappable-parameters,
   cert-*,
   misc-*,
   -misc-no-recursion,
+  -misc-use-internal-linkage,
   performance-*,
+  portability-*,
   readability-*,
   -readability-identifier-length,
+  -readability-redundant-parentheses,
+
+WarningsAsErrors: '*'
 
 HeaderFilterRegex: '.*'
 

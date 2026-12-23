@@ -4,30 +4,44 @@ on:
   pull_request:
     branches:
       - 'develop'
+  push:
+    branches:
+      - 'develop'
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  check:
+    name: ${{ matrix.check }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: norm
+            pipx: norminette
+          - check: tidy
+            apt: clang-tidy
+          - check: analyzer
+          - check: cppcheck
+            apt: cppcheck
+          - check: makefile
+          - check: symbols
+          - check: test
+            apt: libcriterion-dev
+          - check: memory
+            apt: libcriterion-dev valgrind
+          - check: scripts
+            pipx: actionlint-py
     steps:
       - uses: actions/checkout@v7
-      - run: make
-
-  norminette:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: python3 -m pip install -U norminette
-      - run: norminette
-
-  tidy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Install clang-tidy
-        run: sudo apt-get update && sudo apt-get install -y clang-tidy
-      - name: Run clang-tidy
-        run: |
-          clang-tidy --warnings-as-errors='*' $(find src -name '*.c') -- -Wall -Wextra -Werror -Iinclude
+      - if: matrix.apt
+        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.apt }}
+      - if: matrix.pipx
+        run: pipx install ${{ matrix.pipx }}
+      - run: make -C tests ${{ matrix.check }}
