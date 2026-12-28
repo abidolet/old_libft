@@ -1,0 +1,37 @@
+Checks: >
+  -*,
+  clang-diagnostic-*,
+  clang-analyzer-*,
+  -clang-analyzer-optin.portability.UnixAPI,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  cert-*,
+  misc-*,
+  -misc-no-recursion,
+  -misc-use-internal-linkage,
+  performance-*,
+  portability-*,
+  readability-*,
+  -readability-braces-around-statements,
+  -readability-inconsistent-ifelse-braces,
+  -readability-implicit-bool-conversion,
+  -readability-identifier-length,
+  -readability-redundant-parentheses,
+
+WarningsAsErrors: '*'
+
+HeaderFilterRegex: '.*'
+
+CheckOptions:
+  misc-include-cleaner.IgnoreHeaders: 'include/libft/.*;<(limits|stdint|float|math)\.h>'
+  readability-identifier-naming.GlobalFunctionCase: lower_case
+  readability-identifier-naming.GlobalFunctionPrefix: 'ft_'
+  readability-identifier-naming.GlobalFunctionIgnoredRegexp: '^(free_arr|get_next_line)$'
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.StructCase: lower_case
+  readability-identifier-naming.StructPrefix: 's_'
+  readability-identifier-naming.TypedefCase: lower_case
+  readability-identifier-naming.TypedefPrefix: 't_'
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE

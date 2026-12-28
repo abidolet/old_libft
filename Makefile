@@ -4,34 +4,35 @@ PRETTY ?= 1
 LOG_LEVEL ?= 1
 
 CC := cc
-CWARNS := -Wall -Wextra -pedantic -Wshadow -Wconversion -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Waggregate-return -Wfloat-equal -Wvla
-CFLAGS := -Werror $(CWARNS) -Iincludes -MD -MP -DPRETTY=$(PRETTY) -DLOG_LEVEL=$(LOG_LEVEL)
+CWARNS := -Wall -Wextra
+CFLAGS := -Werror $(CWARNS) -Iinclude -MD -MP -DPRETTY=$(PRETTY) -DLOG_LEVEL=$(LOG_LEVEL)
 
 ifeq ($(MODE), debug)
-	CFLAGS := $(CWARNS) -Iincludes -MD -MP -DPRETTY=$(PRETTY) -DLOG_LEVEL=$(LOG_LEVEL) -g3
+	CFLAGS := $(CWARNS) -Iinclude -MD -MP -DPRETTY=$(PRETTY) -DLOG_LEVEL=$(LOG_LEVEL) -g3
 endif
 
-VPATH :=	srcs/algo		\
-			:srcs/ft_printf	\
-			:srcs/is		\
-			:srcs/lst		\
-			:srcs/map		\
-			:srcs/math		\
-			:srcs/mem		\
-			:srcs/node		\
-			:srcs/print		\
-			:srcs/rbn		\
-			:srcs/rbt		\
-			:srcs/read		\
-			:srcs/set		\
-			:srcs/str		\
-			:srcs/to		\
-			:srcs/vec		\
+VPATH :=	src/algo		\
+			:src/ft_printf	\
+			:src/is			\
+			:src/lst		\
+			:src/map		\
+			:src/math		\
+			:src/mem		\
+			:src/node		\
+			:src/print		\
+			:src/rbn		\
+			:src/rbt		\
+			:src/read		\
+			:src/set		\
+			:src/str		\
+			:src/to			\
+			:src/vec		\
 
 BUILD_DIR := .build-$(MODE)
-FLAGS_STAMP := .build-$(MODE).flags
-ARCHIVE_STAMP := .build-archive.flags
+FLAGS_STAMP := $(BUILD_DIR).flags
+ARCHIVE_STAMP := $(dir $(NAME)).build-archive.flags
 STAMP_DATA := $(MODE) $(CFLAGS)
+
 ifneq ($(shell cat $(FLAGS_STAMP) 2>/dev/null), $(STAMP_DATA))
 $(file >$(FLAGS_STAMP),$(STAMP_DATA))
 endif
@@ -47,7 +48,25 @@ SRCS_ALGO :=	ft_binary_search.c		\
 				ft_swap.c				\
 				ft_unique.c				\
 
-SRCS_PRINTF :=	run.c					\
+SRCS_PRINTF :=	ft_pf_run.c				\
+				ft_pf_room.c			\
+				ft_pf_putch.c			\
+				ft_pf_fill.c			\
+				ft_pf_copy.c			\
+				ft_pf_nbrlen.c			\
+				ft_pf_has.c				\
+				ft_pf_putdigits.c		\
+				ft_pf_putnum.c			\
+				ft_pf_put_padding.c		\
+				ft_pf_puthex_flags.c	\
+				ft_pf_putunbr_flags.c	\
+				ft_pf_putnbr_flags.c	\
+				ft_pf_putdouble_flags.c	\
+				ft_pf_putstr_flags.c	\
+				ft_pf_putptr_flags.c	\
+				ft_pf_putchar_flags.c	\
+				ft_pf_handle_length.c	\
+				ft_pf_handle_type.c		\
 
 SRCS_IS :=		ft_isalnum.c			\
 				ft_isalpha.c			\
@@ -214,7 +233,7 @@ SRCS_RBT :=		ft_rbtat.c				\
 				ft_rbtempty.c			\
 				ft_rbterase.c			\
 				ft_rbtfind.c			\
-				ft_rbtfind_pos.c			\
+				ft_rbtfind_pos.c		\
 				ft_rbtheight.c			\
 				ft_rbtinit.c			\
 				ft_rbtinsert.c			\
@@ -246,6 +265,7 @@ SRCS_SET := 	ft_setat.c				\
 				ft_setsize.c			\
 
 SRCS_STR :=		ft_split.c				\
+				free_arr.c				\
 				ft_strchr.c				\
 				ft_strcmp.c				\
 				ft_strcpy.c				\
@@ -271,6 +291,7 @@ SRCS_TO :=		ft_atod.c				\
 				ft_itoa.c				\
 				ft_strtod.c				\
 				ft_strtod_utils.c		\
+				ft_scale.c				\
 				ft_strtof.c				\
 				ft_strtoi.c				\
 				ft_strtol.c				\
@@ -342,6 +363,9 @@ $(NAME): $(OBJS) $(ARCHIVE_STAMP) | $(BUILD_DIR)
 		rm -f $(NAME)
 		ar rcs $(NAME) $(OBJS)
 
+$(FLAGS_STAMP) $(ARCHIVE_STAMP):
+		$(file >$@,$(STAMP_DATA))
+
 $(BUILD_DIR):
 		mkdir -p $(BUILD_DIR)
 
@@ -352,7 +376,7 @@ ifeq ($(PRETTY), 1)
 endif
 
 clean:
-		rm -rf .build-* $(ARCHIVE_STAMP)
+		rm -rf .build-default .build-debug .build-default.flags .build-debug.flags $(ARCHIVE_STAMP)
 
 fclean: clean
 		rm -f $(NAME)
@@ -363,7 +387,16 @@ re:
 
 bonus: all
 
-.PHONY: all debug clean fclean re bonus
+check:
+		$(MAKE) -C .github
+
+check-%:
+		$(MAKE) -C .github $*
+
+coverage:
+		$(MAKE) -C .github coverage
+
+.PHONY: all debug clean fclean re bonus check coverage
 
 ifeq ($(PRETTY), 1)
 .SILENT:

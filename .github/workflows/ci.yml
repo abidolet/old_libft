@@ -25,8 +25,12 @@ jobs:
         include:
           - check: norm
             pipx: norminette
+          - check: doc
+            apt: doxygen
           - check: tidy
             apt: clang-tidy
+          - check: includes
+            pipx: clang-tidy==21.1.0
           - check: analyzer
           - check: cppcheck
             apt: cppcheck
@@ -36,6 +40,8 @@ jobs:
             apt: libcriterion-dev
           - check: memory
             apt: libcriterion-dev valgrind
+          - check: coverage
+            apt: libcriterion-dev
           - check: scripts
             pipx: actionlint-py
     steps:
@@ -44,4 +50,4 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ${{ matrix.apt }}
       - if: matrix.pipx
         run: pipx install ${{ matrix.pipx }}
-      - run: make -C tests ${{ matrix.check }}
+      - run: make check-${{ matrix.check }}
