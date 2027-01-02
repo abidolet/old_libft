@@ -1,29 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strlen.c                                        :+:      :+:    :+:   */
+/*   ft_ispunct.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/20 15:51:16 by abidolet          #+#    #+#             */
-/*   Updated: 2026/12/28 14:55:39 by abidolet         ###   ########.fr       */
+/*   Created: 2025/05/31 20:29:40 by abidolet          #+#    #+#             */
+/*   Updated: 2027/01/02 13:24:38 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "str/str.h"
+#include "libft/is.h"
 
 /**
- * @brief Calculates the length of a string.
- *
- * @param s The string to measure.
- * @return int The number of characters before the terminating NUL.
+ * @brief Checks if a character is a punctuation character.
+ * 
+ * @param c The character to check.
+ * @return true if the character is a punctuation character, false otherwise.
  */
-int	ft_strlen(const char *s)
+bool	ft_ispunct(int c)
 {
-	int	i;
-
-	i = 0;
-	while (s[i])
-		i++;
-	return (i);
+	return ((c >= '!' && c <= '/') || (c >= ':' && c <= '@')
+		|| (c >= '[' && c <= '`') || (c >= '{' && c <= '~'));
 }

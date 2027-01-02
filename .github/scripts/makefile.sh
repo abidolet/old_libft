@@ -39,19 +39,13 @@ for rule in all clean fclean re; do
 done
 
 wildcards=$(grep -nE '\$[({]wildcard|(^|[^$])\*|\$[({]shell +(find|ls)\b' Makefile || true)
-wildcards+=$(grep -nE '\$[({]wildcard|(^|[^$])\*\.[a-z]|\$[({]shell +(find|ls)\b' .github/Makefile || true)
 [[ -z "$wildcards" ]] || ko "wildcard in Makefile, list every file: $wildcards"
-
-listed=$(make -s --no-print-directory -C .github list | sort)
-existing=$(find src include .github/tests .github/scripts -name '*.[ch]' -not -name utils.h -o -name '*.sh' | sort)
-missing=$(comm -13 <(echo "$listed") <(echo "$existing") | xargs)
-[[ -z "$missing" ]] || ko "not listed in .github/Makefile: $missing"
-unknown=$(comm -23 <(echo "$listed") <(echo "$existing") | xargs)
-[[ -z "$unknown" ]] || ko "listed in .github/Makefile but missing: $unknown"
 
 make fclean > /dev/null
 compiles=$(make -n all | grep -E -- ' -c [^ ]+\.c' || true)
 [[ -n "$compiles" ]] || fatal "make all compiles nothing after fclean"
+unlisted=$(comm -13 <(grep -oP -- ' -c \K[^ ]+\.c' <<< "$compiles" | sort) <(find src -name '*.c' | sort) | xargs)
+[[ -z "$unlisted" ]] || ko "not listed in Makefile: $unlisted"
 for flag in -Wall -Wextra -Werror; do
 	if grep -qvE -- "(^|[[:space:]])$flag([[:space:]]|\$)" <<< "$compiles"; then
 		ko "missing flag: $flag"

@@ -44,8 +44,8 @@ awk -F: -v disabled="$disabled" -v pretty="${PRETTY:-1}" '
 		files[module, ++nfiles[module]] = file
 		if (length(label[file]) + 2 > width)
 			width = length(label[file]) + 2
-		test = "../.github/tests" substr(file, 4)
-		sub(/\.c$/, "/test.c", test)
+		test = "../.github/tests/" file
+		sub(/\.c$/, ".test.c", test)
 		skip = index(disabled, test)
 		last = 0
 		next
@@ -91,5 +91,5 @@ awk -F: -v disabled="$disabled" -v pretty="${PRETTY:-1}" '
 	}' || ko "some lines are never reached by the tests"
 
 echo
-echo "Tests: $(grep -c '^\[SKIP\]' "$tests" || true) skipped, $(sed -n 's/.*Passing: \([0-9]*\).*/\1/p' "$tests") passed"
+echo "Tests: $(grep -c '^\[SKIP\]' "$tests" || true) skipped, $(sed -n 's/^Tests: .*[ m]\([0-9]*\) passed.*/\1/p' "$tests") passed"
 finish "every line is covered or skipped"

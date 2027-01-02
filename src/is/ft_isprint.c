@@ -1,18 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   str.h                                              :+:      :+:    :+:   */
+/*   ft_isprint.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/23 17:00:00 by abidolet          #+#    #+#             */
-/*   Updated: 2026/12/23 17:00:00 by abidolet         ###   ########.fr       */
+/*   Created: 2024/11/20 20:17:24 by abidolet          #+#    #+#             */
+/*   Updated: 2026/04/23 18:27:11 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef STR_H
-# define STR_H
+#include "libft/is.h"
 
-int	ft_strlen(const char *s);
-
-#endif
+/**
+ * @brief Checks if a character is a printable character.
+ * 
+ * @param c The character to check.
+ * @return true if the character is printable, false otherwise.
+ */
+bool	ft_isprint(int c)
+{
+	return (' ' <= c && c <= '~');
+}

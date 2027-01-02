@@ -4,11 +4,25 @@ PRETTY ?= 1
 CC := cc
 CFLAGS := -Wall -Wextra -Werror $(CWARNS) -Iinclude -MD -MP -DPRETTY=$(PRETTY)
 
-VPATH := src
+VPATH := src/is
 
 BUILD_DIR := .build
 
-SRCS := ft_strlen.c ft_strdup.c
+SRCS_IS :=	ft_isalnum.c	\
+			ft_isalpha.c	\
+			ft_isascii.c	\
+			ft_isblank.c	\
+			ft_iscntrl.c	\
+			ft_isdigit.c	\
+			ft_isgraph.c	\
+			ft_islower.c	\
+			ft_isprint.c	\
+			ft_ispunct.c	\
+			ft_isspace.c	\
+			ft_isupper.c	\
+			ft_isxdigit.c	\
+
+SRCS := $(SRCS_IS)
 
 OBJS := $(addprefix $(BUILD_DIR)/, $(SRCS:.c=.o))
 DEPS := $(OBJS:.o=.d)
@@ -30,9 +44,10 @@ $(BUILD_DIR):
 		mkdir -p $(BUILD_DIR)
 
 $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR)
+		mkdir -p $(@D)
 		$(CC) $(CFLAGS) -c $< -o $@
 ifeq ($(PRETTY), 1)
-	printf "$(GRAY)compiling: $(BLUE)%-40s $(GRAY)[%d/%d]$(RESET)\n" "$<" "$$(ls $(BUILD_DIR) | grep -c '\.o')" "$(words $(SRCS))"
+	printf "$(GRAY)compiling: $(BLUE)%-40s $(GRAY)[%d/%d]$(RESET)\n" "$<" "$$(ls -R $(BUILD_DIR) | grep -c '\.o$$')" "$(words $(SRCS))"
 endif
 
 clean:
