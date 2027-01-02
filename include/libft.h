@@ -6,14 +6,13 @@
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:51:30 by abidolet          #+#    #+#             */
-/*   Updated: 2026/12/23 16:44:57 by abidolet         ###   ########.fr       */
+/*   Updated: 2026/12/31 13:05:07 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 
-# include "str/str.h"
-# include "mem/mem.h"
+# include "libft/is.h"
 
 #endif

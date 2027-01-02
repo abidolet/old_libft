@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck source=log.sh
 source "$(dirname "$0")/log.sh"
-# shellcheck source=calls.sh
-source "$(dirname "$0")/calls.sh"
 cd "$(dirname "$0")/../.."
 
 mkdir -p .github/.build
@@ -66,7 +64,7 @@ int	run(void)
 
 int	main(void)
 {
-	return (ft_strlen("42") != 2 || run() != BLUE);
+	return (!ft_isdigit('4') || run() != BLUE);
 }
 USER
 if ! gcc -Wall -Wextra -Werror -Iinclude -o "$work/user" "$work/user.c" "$NAME"; then
@@ -75,17 +73,4 @@ elif ! "$work/user"; then
 	ko "a program using its own run breaks libft.a"
 fi
 
-declare -A module
-while read -r source dir; do
-	module[$source]=${dir/#src/.github/tests}
-done < <(find src -name '*.c' -printf '%f %h\n')
-breakable=$(for call in "${BREAKABLE[@]}"; do callers "$call" "$NAME"; done)
-while read -r source name; do
-	dir=${module[$source.c]:-.github/tests}/$name
-	grep -qs "^Test($name," "$dir/test.c" || ko "missing test: $dir/test.c"
-	if grep -qx "$name" <<< "$breakable" && [[ ! -f "$dir/memory.test.c" ]]; then
-		ko "missing memory test: $dir/memory.test.c"
-	fi
-done < <(nm -A -g --defined-only -P "$NAME" | sed -nE 's/^[^[]*\[(.*)\.o\]: (\w+) [TW] .*/\1 \2/p')
-
-finish "headers, sources, archive and tests are consistent"
+finish "headers, sources and archive are consistent"

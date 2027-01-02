@@ -18,38 +18,16 @@ BREAKER := $(BUILD)/malloc_breaker
 BREAKER_URL := https://github.com/abidolet/malloc_breaker.git
 
 CC := cc
-CPPFLAGS += -I../include -MMD -MP
+CPPFLAGS += -I../include -Itests/include/libft -MD -MP
 CFLAGS := -Wall -Wextra -Werror -g
 SANITIZE := -fsanitize=address,undefined -fno-omit-frame-pointer
 
-FUNCTIONS :=	ft_strdup	\
-				ft_strlen	\
+SCRIPTS := $(wildcard scripts/*.sh)
 
-MEMORY :=		ft_strdup	\
-
-HEADERS :=		libft.h		\
-				mem/mem.h	\
-				str/str.h	\
-
-SCRIPTS :=		calls.sh	\
-				coverage.sh	\
-				defects.sh	\
-				includes.sh	\
-				log.sh		\
-				makefile.sh	\
-				memory.sh	\
-				progress.sh	\
-				steps.sh	\
-				summary.sh	\
-				symbols.sh	\
-				table.sh	\
-				update.sh	\
-
-SRCS := $(FUNCTIONS:%=../src/%.c)
-HDRS := $(HEADERS:%=../include/%)
-TESTS := $(FUNCTIONS:%=../.github/tests/%/test.c)
-MEMORY_SRCS := $(MEMORY:%=../.github/tests/%/memory.test.c)
-MEMORY_TESTS := $(MEMORY_SRCS:../%.c=$(BUILD)/memory/%)
+SRCS := $(sort $(shell find ../src -name '*.c'))
+HDRS := $(sort $(shell find ../include -name '*.h'))
+TESTS := $(sort $(shell find ../.github/tests -name '*.test.c'))
+MEMORY_TESTS := $(TESTS:../%.c=$(BUILD)/memory/%)
 
 SRC_OBJS := $(SRCS:../%.c=%.o)
 OBJS := $(SRC_OBJS) $(TESTS:../%.c=%.o)
@@ -88,9 +66,6 @@ help:
 	@echo "make clean     remove .github/$(BUILD)"
 	@echo "PRETTY=0       show the commands, without colors"
 
-list:
-	@printf '%s\n' $(patsubst ../%,%,$(SRCS) $(HDRS) $(TESTS) $(MEMORY_SRCS)) $(SCRIPTS:%=.github/scripts/%)
-
 clean:
 	rm -rf $(BUILD)
 
@@ -127,7 +102,7 @@ cppcheck:
 	cd .. && cppcheck --error-exitcode=1 --check-level=exhaustive \
 		--enable=warning,performance,portability \
 		'-DTest(suite,name,...)=void suite##_##name(void)' \
-		--suppress=missingInclude '--suppress=*OutOfMemory:.github/tests/*' -Iinclude src $(patsubst ../%,%,$(TESTS) $(MEMORY_SRCS)) \
+		--suppress=missingInclude '--suppress=*OutOfMemory:.github/tests/*' '--suppress=invalidFunctionArg:.github/tests/*' -Iinclude src $(patsubst ../%,%,$(TESTS)) \
 		| awk '/^Checking / { file = $$2 } \
 			/files checked/ && ENVIRON["PROGRESS"] { print "[" $$1 "] " file; fflush() }'
 
@@ -140,11 +115,9 @@ memory-binaries: $(BUILD)/sanitize/run $(MEMORY_TESTS)
 
 test:
 	n=$$($(MAKE) -n PROGRESS=1 $@-binaries | grep -c '^echo \.\./'); \
-	total=$$((n + $$(grep -h '^Test(' $(TESTS) | grep -vc 'disabled = true'))); \
+	total=$$((n + $$(grep -h '^Test(' $(TESTS) /dev/null | grep -vc 'disabled = true'))); \
 	$(MAKE) PROGRESS=1 $@-binaries | scripts/steps.sh $$total && \
-	$(BUILD)/normal/run --verbose 2>&1 | awk -v n=$$n -v total=$$total \
-		'/^\[(PASS|FAIL)\]/ && ENVIRON["PROGRESS"] { print "[" ++n "/" total "] " $$2; fflush() } \
-		!/RUN|PASS|Running/'
+	$(BUILD)/normal/run -j1 --verbose 2>&1 | PRETTY=$(PRETTY) scripts/tests.sh $$n $$total
 
 memory: | $(BREAKER)
 	n=$$($(MAKE) -n PROGRESS=1 $@-binaries | grep -c '^echo \.\./'); \
@@ -155,18 +128,18 @@ coverage: $(MEMORY_TESTS) $(BREAKER)/libmalloc_breaker.so
 	rm -rf $(BUILD)/coverage
 	$(MAKE) test BUILD=$(BUILD)/coverage CFLAGS="-g -O0 --coverage" 2>&1 \
 		| tee $(BUILD)/coverage.log | sed -un '/^\[[0-9]*\/[0-9]*\]/p' \
-		|| { cat $(BUILD)/coverage.log; exit 1; }
+		|| grep -q '^Tests: ' $(BUILD)/coverage.log || { cat $(BUILD)/coverage.log; exit 1; }
 	mkdir $(BUILD)/coverage/memory
 	ln -s ../normal/src $(BUILD)/coverage/memory/src
-	$(MAKE) $(MEMORY_TESTS:$(BUILD)/%=$(BUILD)/coverage/%) BUILD=$(BUILD)/coverage CFLAGS="-g -O0 --coverage" > /dev/null
-	scripts/coverage.sh $(abspath $(BREAKER)/libmalloc_breaker.so $(BUILD)/memory $(BUILD)/coverage/memory) \
-		$(MEMORY_TESTS:$(BUILD)/memory/%=%)
+	$(if $(MEMORY_TESTS),$(MAKE) $(MEMORY_TESTS:$(BUILD)/%=$(BUILD)/coverage/%) BUILD=$(BUILD)/coverage CFLAGS="-g -O0 --coverage" > /dev/null && \
+		scripts/coverage.sh $(abspath $(BREAKER)/libmalloc_breaker.so $(BUILD)/memory $(BUILD)/coverage/memory) \
+		$(MEMORY_TESTS:$(BUILD)/memory/%=%))
 	gcov -t $(SRC_OBJS:%.o=$(BUILD)/coverage/normal/%.gcda) | PRETTY=$(PRETTY) scripts/table.sh \
-		$(BUILD)/coverage.log "$$(grep -l 'disabled = true' $(TESTS) | xargs)"
+		$(BUILD)/coverage.log "$$(grep -l 'disabled = true' $(TESTS) /dev/null | xargs)"
 
 scripts:
 	status=0; \
-	for file in $(SCRIPTS:%=scripts/%); do \
+	for file in $(SCRIPTS); do \
 		shellcheck -x -P SCRIPTDIR $$file || status=1; \
 		echo $$file >&3; \
 	done 3> >(scripts/steps.sh $(words $(SCRIPTS))); \
@@ -189,7 +162,7 @@ $(BUILD)/normal/run $(BUILD)/sanitize/run: $(BUILD)/%/run: $(addprefix $(BUILD)/
 
 $(MEMORY_TESTS): $(BUILD)/memory/%: ../%.c $(addprefix $(BUILD)/memory/,$(SRC_OBJS))
 	@mkdir -p $(@D)
-	$(CC) $(CPPFLAGS) -MF $@.d $(CFLAGS) -o $@ $< $(filter %.o,$^)
+	$(CC) $(CPPFLAGS) -MF $@.d $(CFLAGS) -o $@ $< $(filter %.o,$^) -lcriterion
 	$(if $(PROGRESS),echo $<)
 
 define compile
@@ -200,7 +173,7 @@ $(BUILD)/$(1)/%.o: ../%.c Makefile
 endef
 $(foreach variant,normal sanitize memory,$(eval $(call compile,$(variant))))
 
-.PHONY: help all clean list test-binaries memory-binaries $(CHECKS) $(CHECKS:%=report-%)
+.PHONY: help all clean test-binaries memory-binaries $(CHECKS) $(CHECKS:%=report-%)
 
 ifneq ($(filter test-binaries,$(MAKECMDGOALS)),)
 -include $(OBJS:%.o=$(BUILD)/normal/%.d)

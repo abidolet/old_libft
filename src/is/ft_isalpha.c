@@ -1,18 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   mem.h                                              :+:      :+:    :+:   */
+/*   ft_isalpha.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abidolet <abidolet@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/23 16:38:27 by abidolet          #+#    #+#             */
-/*   Updated: 2026/12/23 16:38:45 by abidolet         ###   ########.fr       */
+/*   Created: 2024/11/20 20:16:55 by abidolet          #+#    #+#             */
+/*   Updated: 2027/01/02 13:10:58 by abidolet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MEM_H
-# define MEM_H
+#include "libft/is.h"
 
-char	*ft_strdup(const char *s);
-
-#endif
+/**
+ * @brief Checks if a character is alphabetic.
+ * 
+ * @param c The character to check.
+ * @return true if the character is alphabetic, false otherwise.
+ */
+bool	ft_isalpha(int c)
+{
+	return (ft_islower(c) || ft_isupper(c));
+}

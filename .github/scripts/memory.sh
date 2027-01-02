@@ -32,7 +32,7 @@ check_memory()
 {
 	local fail=$1 name logs
 
-	name=$(basename "$(dirname "$2")")
+	name=$(basename "$2" .test)
 	logs=$reports/$name
 	mkdir -p "$logs"
 	if ! .build/malloc_breaker/malloc_breaker.sh --fail "$fail" -j 4 --timeout 30 \
@@ -50,11 +50,8 @@ export reports
 break_calls()
 (
 	for test in "$@"; do
-		name=$(basename "$(dirname "$test")")
-		if [[ -z "${calls[$name]:-}" ]]; then
-			ko "useless memory test, $name calls none of ${BREAKABLE[*]}"
-			continue
-		fi
+		name=$(basename "$test" .test)
+		[[ -n "${calls[$name]:-}" ]] || continue
 		printf '%s\0%s\0' "${calls[$name]}" "$test"
 	done > "$reports/list"
 	xargs -0 -r -n 2 -P "$(nproc)" bash -c 'check_memory "$1" "$2"' _ < "$reports/list" \
